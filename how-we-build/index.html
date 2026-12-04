@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Build — The Tech Principle</title>
+<meta name="description" content="How The Tech Principle builds: node-based process maps with an honest percentage complete on every node, PASS gates, frozen test hypotheses, evidence snapshots, and a structure that lets several agents work in parallel without getting lost.">
+
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/information-pages.css">
+</head>
+<body>
+<header>
+  <a href="/">The Tech Principle</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/directory/">Strategy Directory</a>
+    <a href="/automation/">Automation</a>
+    <a href="/workflows/">Build Record</a>
+    <a href="/case-studies/">Case Studies</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</header>
+<main>
+  <h1>How we build</h1>
+  <p class="lede">Every build follows the same creation process, and the process is shown openly. A process map is drawn before anything is built, every step carries an honest percentage complete, and nothing counts as done until the evidence says so.</p>
+
+  <h2>The four stages</h2>
+
+  <div class="step">
+    <h3>01 · Plan</h3>
+    <p>Every task becomes a timestamped, documented record with a required evidence section built in from the start, not filled in after the fact, and moves through a real lifecycle: backlog, in progress, complete.</p>
+  </div>
+
+  <div class="step">
+    <h3>02 · Design</h3>
+    <p>Non-trivial work gets a real process map before it gets built: a top-down hierarchy of nodes, each with its own completion test, so the build has a spec to be checked against, not just a memory of what was intended.</p>
+  </div>
+
+  <div class="step">
+    <h3>03 · Build</h3>
+    <p>Multiple models can work the same codebase without corrupting each other&rsquo;s changes, coordinated through a shared, append-only message board instead of luck.</p>
+  </div>
+
+  <div class="step">
+    <h3>04 · Prove</h3>
+    <p>Every claim of &ldquo;done&rdquo; needs typed evidence attached &mdash; a test result, a live URL, a log &mdash; graded against what it actually proves. A task isn&rsquo;t complete because someone said so; it&rsquo;s complete because the evidence says so.</p>
+  </div>
+
+  <h2>What a process map is</h2>
+  <p>A process map is a node-based record of one build. Each node is a step with its own completion test and an honest percentage complete, and the percentages roll up to a top-level summary. The structure is the same every time:</p>
+  <ul>
+    <li><strong>Numbered milestone steps with PASS gates.</strong> A step passes or it does not; there is no partial credit by assertion.</li>
+    <li><strong>Controlled tests with frozen hypotheses.</strong> The hypothesis, the parameters and the success gates are fixed before the test runs, and results are measured over a 72-hour window.</li>
+    <li><strong>Commercial features gated.</strong> Anything that takes money or exposes customer data stays gated until the release is validated and real-data operation is approved.</li>
+    <li><strong>Evidence snapshots, dated.</strong> The map links to the evidence as it stood on a given date, so a claim can be checked after the fact.</li>
+    <li><strong>Work referenced back to skills and earlier patterns.</strong> Each build points at the skill it follows (SKILL.md) and the earlier work it reuses, rather than starting from a blank page.</li>
+    <li><strong>Human in the loop.</strong> Decisions &mdash; offers, releases, what gets scaled &mdash; stay with a person. The map records the decision; it does not make it.</li>
+  </ul>
+  <p>Where a step is incomplete, the map says so. A node at 50% is shown at 50%.</p>
+
+  <h2>Why the structure matters</h2>
+  <ul>
+    <li><strong>Several agents can work in parallel without getting lost.</strong> The map is the coordination layer: each agent delivers a different part of the process, the percentages roll up, and nothing gets lost.</li>
+    <li><strong>A wrong implementation is easy to isolate and address.</strong> A fault lives in one node, so it is found and fixed at that node, not unravelled from the whole build.</li>
+    <li><strong>It is live documentation.</strong> Any agent or person can pick a map up later and quickly get to grips with what was built, why, and what is still open.</li>
+  </ul>
+
+  <h2>Worked example: automated video production (EP048)</h2>
+  <p>Script in, finished MP4 out. A parser turns the script into structured scenes, ElevenLabs generates the voiceover, Pexels supplies the footage, and a MoviePy engine assembles the audio, stitches the clips to the narration and renders the final file.</p>
+  <p>Two videos went live on 9 August 2026 and were measured on click-through and average view duration over 72 hours, with hooks and titles A/B tested and the winners scaled.</p>
+  <p>The build, node by node:</p>
+  <ul>
+    <li><a href="/workflows/record/ep048/EP048_automated_video_production_process_map.html">Automated video production process map</a></li>
+    <li><a href="/workflows/record/ep048/EP048_api_connection_process_map.html">API connection: ElevenLabs and Pexels</a></li>
+    <li><a href="/workflows/record/ep048/EP048_video_source_selection_process.html">Video source selection</a></li>
+    <li><a href="/workflows/record/ep048/EP048_lead_generation_conversion_process_map.html">Lead generation and conversion</a></li>
+    <li><a href="/workflows/record/ep048/EP048_master_lifecycle_process_map.html">Master lifecycle: monetisation, inventory, production, controlled test, fixed batch, measurement</a></li>
+    <li><a href="/epics/ep_050_distribution_engine/evidence/ep050_ep048_video_handoff_link/20260817_110508/EP048_automated_video_production_process_map.html">Evidence snapshot, 17 August 2026</a></li>
+  </ul>
+
+  <h2>More maps</h2>
+  <ul>
+    <li><a href="/workflows/record/ep043/EP043_promotion_response_sub_process.html">EP043 — Promotion response</a>: tracking detects promotion opportunities, and effectiveness is measured before, during and after against a 7-day daily average.</li>
+    <li><a href="/workflows/record/ep056/EP056_collateral_process_switches_workflow.html">EP056 — Collateral process switches</a>: 14 on/off process switches with a consequence engine that recomputes the dependency chain. <a href="/workflows/record/ep056/EP056_collateral_process_switches_implementation_checklist.html">Delivery checklist</a> — all passed: 71 scenario assertions and 39 baseline assertions.</li>
+    <li><a href="/workflows/">Build Record</a> — the full hub: process maps, checklists and epics.</li>
+  </ul>
+
+  <div class="note">
+    <p>The maps are the working record, not a brochure. If a step is unfinished, gated or unproven, that is what the map shows.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="/">The Tech Principle</a> · <a href="/workflows/">Build Record</a> · <a href="/case-studies/">Case Studies</a> · <a href="/contact/">Contact</a></p>
+</footer>
+</body>
+</html>
