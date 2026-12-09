@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tariff Check</title>
+<meta name="claude:search" content="A mobile app for UK households that reads an energy bill from Gmail, pasted email text from any mail app, a PDF or a screenshot and works out the yearly cost on the current tariff, on the January 2027 price cap and on the cheapest fixed deals. It shows the saving as one large figure above a bar comparison, in a steel and red smart-meter style. Also called an energy tariff checker, bill comparison or switching calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, numerate, a good newspaper's money desk
+   IDEA: a smart-meter in-home display — one big readout, thin strips beneath
+   PICTURE: the live saving figure over a bar strip of every option
+   COLOUR and TYPE: steel panel, black, alarm red; Inter Tight 600/700 + Inter
+   LAYOUT: one column on phones; readout beside inputs above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#21262a);--ink:light-dark(#0b0d0e,#f2f4f5);--mute:light-dark(#4a535a,#a3adb4);--line:light-dark(#b9c2c9,#343b41);--red:#e8251a;--redt:light-dark(#c41d13,#ff6a5f);--bar:light-dark(#0b0d0e,#e9edf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 10px}small,.note{font-size:13px;color:var(--mute)}
+a{color:var(--redt)}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+header .lede{color:var(--mute);max-width:60ch;margin-bottom:22px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.readout{position:sticky;top:16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
+</style>
+<div class="wrap">
+<header>
+  <h1>Tariff Check</h1>
+  <p class="lede">Find your bill, and see what you'd pay on your tariff now, on the price cap from 1 January 2027, and on the cheapest fixed deals.</p>
+</header>
+
+<div class="grid">
+
+<style>
+.readout{background:#0b0d0e;color:#f2f4f5;border-radius:16px;padding:clamp(18px,3vw,28px);border:1px solid #000}
+.readout .k{font-size:13px;color:#a3adb4}
+.big{font-size:clamp(48px,13vw,84px);font-weight:700;line-height:1;margin:6px 0 4px;color:#fff;white-space:nowrap}
+.big .u{font-size:.4em;color:#a3adb4;font-weight:600;margin-left:6px}
+.verdict{font-size:17px;margin:8px 0 18px;max-width:48ch}
+.bars{display:grid;gap:10px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end}
+.row .n{font-size:14px;line-height:1.3}.row .n small{display:block;color:#8d979e;font-size:13px}
+.row .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.track{grid-column:1/-1;height:10px;background:#262b30;border-radius:5px;overflow:hidden}
+.fill{height:100%;background:#d5dbe0;border-radius:5px;transition:width .5s ease}
+.row.cap .fill{background:var(--red)}.row.best .fill{background:#fff}
+.row.best .n::after{content:"Cheapest";margin-left:8px;font-size:12px;font-weight:600;background:var(--red);color:#fff;padding:1px 7px;border-radius:9px;vertical-align:1px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px}
+.links a{color:#ff8a80}
+.advice{margin-top:18px;border-top:1px solid #2d3338;padding-top:14px}
+.advice p{font-size:15px;color:#dfe4e7;white-space:pre-wrap}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.readout .btn{background:#1d2226;border-color:#3a4248;color:#f2f4f5}
+.btn[disabled]{opacity:.55;cursor:wait}
+</style>
+<section class="readout" aria-live="polite">
+  <div class="k" id="kLabel">Estimated saving a year by fixing</div>
+  <div class="big" id="big">£0</div>
+  <p class="verdict" id="verdict">Add your usage to see your numbers.</p>
+  <div class="bars" id="bars"></div>
+  <div class="links">
+    <a href="https://www.uswitch.com/gas-electricity/" target="_blank" rel="noopener">Get exact quotes on Uswitch</a>
+    <a href="https://www.which.co.uk/switch/" target="_blank" rel="noopener">Which? Switch</a>
+    <a href="https://www.ofgem.gov.uk/energy-price-cap" target="_blank" rel="noopener">Ofgem price cap</a>
+  </div>
+  <div class="advice" id="adviceBox" hidden>
+    <button class="btn" id="adviceBtn" type="button">Ask Claude what to do</button>
+    <p id="advice" hidden></p>
+  </div>
+</section>
+
+<style>
+.src{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:10px}
+.status{font-size:14px;min-height:22px;color:var(--mute);margin:4px 0 0}
+.status.err{color:var(--redt)}
+.status a{font-weight:600}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+textarea{min-height:120px;padding:10px;border-radius:9px;border:1px solid var(--line);background:light-dark(#fff,#181c1f);color:var(--ink);width:100%;font:inherit;font-size:16px;resize:vertical}
+#pastePanel{margin:6px 0 4px}
+input,select{min-height:44px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:light-dark(#fff,#181c1f);color:var(--ink);width:100%}
+.sample{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section class="card">
+  <h2>1. Get your bill</h2>
+  <div class="src">
+    <button class="btn pri" id="gmailBtn" type="button" hidden>Find it in Gmail</button>
+    <button class="btn" id="upBtn" type="button">Upload PDF, photo or screenshot</button>
+    <button class="btn" id="pasteBtn" type="button">Paste an email</button>
+    <input type="file" id="file" accept="application/pdf,image/*" hidden>
+  </div>
+  <div id="pastePanel" hidden>
+    <label>Paste your bill email or statement text (Hotmail, Outlook, Yahoo, iCloud or any other mail app)<textarea id="pasteText" rows="6"></textarea></label>
+    <p><button class="btn pri" id="pasteGo" type="button">Read it</button></p>
+  </div>
+  <p class="status" id="status">Any email works: upload the bill PDF, a screenshot of the email, or paste its text. Or type the figures below.</p>
+
+  <fieldset>
+    <legend>Your tariff</legend>
+    <div class="f">
+      <label>Supplier<input id="supplier" autocomplete="off"></label>
+      <label>Tariff name<input id="tariff" autocomplete="off"></label>
+      <label>Tariff type<select id="kind"><option value="variable">Variable / price cap</option><option value="fixed">Fixed</option></select></label>
+      <label>Exit fee (£)<input id="exit" inputmode="decimal"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Gas</legend>
+    <div class="f">
+      <label>Yearly use (kWh)<input id="gk" inputmode="decimal"></label>
+      <label>Unit rate (p/kWh)<input id="gu" inputmode="decimal"></label>
+      <label>Standing charge (p/day)<input id="gs" inputmode="decimal"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Electricity</legend>
+    <div class="f">
+      <label>Yearly use (kWh)<input id="ek" inputmode="decimal"></label>
+      <label>Unit rate (p/kWh)<input id="eu" inputmode="decimal"></label>
+      <label>Standing charge (p/day)<input id="es" inputmode="decimal"></label>
+    </div>
+  </fieldset>
+  <p class="sample" id="sampleNote">Showing sample figures for a medium-use home until you add your own.</p>
+  <p><button class="btn" id="reset" type="button">Clear my figures</button></p>
+</section>
+</div>
+
+<style>
+.foot{margin-top:22px;font-size:13px;color:var(--mute);max-width:80ch}
+.foot details{margin-top:8px}.foot summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+</style>
+<section class="foot">
+  <p>Price cap rates are Ofgem's national averages for Direct Debit, 1 Jan–31 Mar 2027: electricity 32.69p/kWh and 54.77p/day; gas 10.96p/kWh and 29.65p/day. Rates in your region will differ slightly. Fixed deals are the cheapest listed by Which? on 26 November 2026. Deals change daily, so confirm the price on a comparison site before you switch.</p>
+  <details><summary>How the fixed-deal figures are worked out</summary>
+  <p>Which? prices each deal for low, medium and high-use homes. Tariff Check takes each deal's price as a share of the January cap at those three levels, finds where your January cap cost falls between them, and applies that share to it. These are estimates, not quotes. Electricity is VAT-free under the cap until 30 June 2027, and the fixes add 5% VAT from July 2027.</p></details>
+  <p>This is a calculator, not financial advice.</p>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" defer></script>
+<script>
+{
+const CAP={eu:32.69,es:54.77,gu:10.96,gs:29.65};
+const PROF=[1489,2166,3085]; // Jan–Mar 2027 cap, low/medium/high, per Which?
+const DEALS=[
+ {n:"So Energy · So Orangutan",len:"24 months",exit:190,p:[1262,1803,2539]},
+ {n:"Outfox Energy · Fix'd Dual 24M",len:"24 months",exit:200,p:[1304,1811,2503],note:"Family Advantage+"},
+ {n:"Fuse Energy · Fixed 16m",len:"16 months",exit:100,p:[1270,1838,2608]},
+ {n:"E.On Next · Next Fixed 12m Select",len:"12 months",exit:100,p:[1282,1854,2629]},
+ {n:"Octopus / Co-op · 18M Fixed",len:"18 months",exit:150,p:[1294,1862,2633]}
+];
+const SAMPLE={supplier:"",tariff:"Standard Variable",kind:"variable",exit:"0",gk:"11500",gu:"7.97",gs:"29.68",ek:"2700",eu:"26.32",es:"53.68"};
+const F=["supplier","tariff","kind","exit","gk","gu","gs","ek","eu","es"];
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isFinite(x)?x:0};
+const gbp=x=>"£"+Math.round(x).toLocaleString("en-GB");
+const KEY="tariffcheck.v1";
+let usingSample=true;
+
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  const d=s||SAMPLE;usingSample=!s;F.forEach(k=>{$(k).value=d[k]??""});}
+function save(){if(usingSample)return;const d={};F.forEach(k=>d[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function fill(o){if(!o)return;usingSample=false;
+  const map={supplier:o.supplier,tariff:o.tariff,kind:o.kind,exit:o.exit_fee,gk:o.gas_kwh_year,gu:o.gas_unit_p,gs:o.gas_standing_p,ek:o.elec_kwh_year,eu:o.elec_unit_p,es:o.elec_standing_p};
+  for(const[k,v]of Object.entries(map)){if(v!==null&&v!==undefined&&v!==""){$(k).value=k==="kind"?(String(v).toLowerCase().includes("fix")?"fixed":"variable"):String(v)}}
+  save();calc();}
+
+function cost(kwh,unit,sc){return kwh>0?(kwh*unit+365*sc)/100:0}
+function shareAt(c,p){const r=p.map((x,i)=>x/PROF[i]);
+  if(c<=PROF[0])return r[0];if(c>=PROF[2])return r[2];
+  const i=c<PROF[1]?0:1,t=(c-PROF[i])/(PROF[i+1]-PROF[i]);return r[i]+(r[i+1]-r[i])*t;}
+
+function calc(){
+  $("sampleNote").hidden=!usingSample;
+  const gk=num($("gk").value),ek=num($("ek").value);
+  const now=cost(gk,num($("gu").value),num($("gs").value))+cost(ek,num($("eu").value),num($("es").value));
+  const cap=cost(gk,CAP.gu,CAP.gs)+cost(ek,CAP.eu,CAP.es);
+  const bars=$("bars");
+  if(!(gk>0||ek>0)){$("big").textContent="£0";$("verdict").textContent="Add your usage to see your numbers.";bars.textContent="";$("adviceBox").hidden=true;return}
+  const variable=$("kind").value==="variable";
+  const deals=DEALS.map(d=>({...d,c:cap*shareAt(cap,d.p)})).sort((a,b)=>a.c-b.c);
+  const best=deals[0];
+  const base=variable?cap:now;
+  const save=base-best.c;
+  $("kLabel").textContent=variable?"Estimated saving a year by fixing before January":"Estimated saving a year against your current fix";
+  $("big").innerHTML=save>0?esc(gbp(save))+'<span class="u">a year</span>':"£0";
+  $("verdict").textContent=save>0
+    ?(variable?`You pay about ${gbp(now)} a year now. On variable from 1 January that rises to about ${gbp(cap)}. The cheapest fix comes to about ${gbp(best.c)}.`
+              :`Your fix costs about ${gbp(now)} a year. The cheapest fix on the market comes to about ${gbp(best.c)}. Check your exit fee before you switch.`)
+    :`Your tariff (about ${gbp(now)} a year) already beats the cheapest fixes on this list. Stay where you are, or check live quotes.`;
+  const rows=[{n:"Your tariff now",s:"at your current rates",c:now},
+    {n:"Price cap from 1 January",s:"if you stay on variable",c:cap,cls:"cap"},
+    ...deals.map((d,i)=>({n:d.n,s:`${d.len} · £${d.exit} exit fee${d.note?" · "+d.note:""}`,c:d.c,cls:i===0?"best":""}))];
+  const max=Math.max(...rows.map(r=>r.c));
+  bars.innerHTML=rows.map(r=>`<div class="row ${r.cls||""}"><div class="n">${esc(r.n)}<small>${esc(r.s)}</small></div><div class="v">${esc(gbp(r.c))}</div><div class="track"><div class="fill" style="width:${(r.c/max*100).toFixed(1)}%"></div></div></div>`).join("");
+  $("adviceBox").hidden=!sampleFn;
+  window.__last={now,cap,deals:deals.map(d=>({name:d.n,annual:Math.round(d.c),length:d.len,exit_fee:d.exit})),variable,gk,ek,supplier:$("supplier").value,tariff:$("tariff").value,exit:$("exit").value};
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function status(t,err,link){const s=$("status");s.className="status"+(err?" err":"");s.textContent=t;
+  if(link&&/^https:\/\//.test(link.href)){s.append(" ");const a=document.createElement("a");a.href=link.href;a.target="_blank";a.rel="noopener";a.textContent=link.text;s.append(a)}}
+
+F.forEach(k=>$(k).addEventListener("input",()=>{usingSample=false;save();calc()}));
+$("kind").addEventListener("change",()=>{usingSample=false;save();calc()});
+$("reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}F.forEach(k=>$(k).value=k==="kind"?"variable":"");usingSample=false;$("advice").hidden=true;status("Cleared. Add your figures or find your bill.");calc()});
+
+/* ---- Claude: read a bill ---- */
+let sampleFn=null,mcp=null;
+const SCHEMA=`Return ONLY a JSON object with these keys (numbers without units, null if not shown):
+{"supplier":string|null,"tariff":string|null,"kind":"variable"|"fixed"|null,"exit_fee":number|null,
+"gas_kwh_year":number|null,"gas_unit_p":number|null,"gas_standing_p":number|null,
+"elec_kwh_year":number|null,"elec_unit_p":number|null,"elec_standing_p":number|null,"found":string}
+Rules: unit rates in pence per kWh and standing charges in pence per day, including VAT as billed. For yearly use prefer the bill's "estimated annual usage" or "annual consumption" figure; never use one billing period's kWh as the yearly figure. "found" is one short sentence for the householder saying what you found and what is missing.`;
+function parseJSON(t){const m=String(t).match(/\{[\s\S]*\}/);if(!m)throw new Error("no json");return JSON.parse(m[0])}
+async function ask(prompt,images){const opts={modelTier:"default"};if(images)opts.images=images;const r=await sampleFn(prompt,opts);return parseJSON(r.text)}
+
+async function pdfText(file){
+  if(!window.pdfjsLib)throw new Error("PDF reader not loaded");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out="";
+  for(let i=1;i<=Math.min(doc.numPages,6);i++){const tc=await(await doc.getPage(i)).getTextContent();out+=tc.items.map(x=>x.str).join(" ")+"\n"}
+  return out.slice(0,24000);}
+
+$("upBtn").addEventListener("click",()=>$("file").click());
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(!sampleFn){status("Reading bills needs this app to be open in Claude. Type the figures in below instead.",true);return}
+  const b=$("upBtn");b.disabled=true;status("Reading your bill…");
+  try{let o;
+    if(f.type==="application/pdf"){const t=await pdfText(f);if(t.trim().length<80)throw new Error("scanned");
+      o=await ask(`Here is the text of a UK household energy bill.\n${SCHEMA}\n\nBILL TEXT:\n${t}`)}
+    else{o=await ask(`This image is a UK household energy bill.\n${SCHEMA}`,[f])}
+    fill(o);status(o.found||"Bill read. Check the figures below.");
+  }catch(err){status(err.message==="scanned"?"That PDF has no readable text. Try a photo of the bill instead.":(err.code==="rate_limited"?"Too many requests just now. Try again in a minute.":"Couldn't read that bill. Try another file, or type the figures in."),true)}
+  finally{b.disabled=false}
+});
+
+/* ---- Paste from any mail app ---- */
+$("pasteBtn").addEventListener("click",()=>{const p=$("pastePanel");p.hidden=!p.hidden;if(!p.hidden)$("pasteText").focus()});
+$("pasteGo").addEventListener("click",async()=>{
+  const t=$("pasteText").value.trim();
+  if(t.length<40){status("Paste the whole email or statement text first.",true);return}
+  if(!sampleFn){status("Reading text needs this app to be open in Claude. Type the figures in below instead.",true);return}
+  const b=$("pasteGo");b.disabled=true;status("Reading it…");
+  try{const o=await ask(`Here is text a UK householder pasted from their energy supplier's email or bill.\n${SCHEMA}\nIn "found", if usage or rates are missing, tell them to upload the PDF bill attached to the email, or a screenshot of it.\n\nTEXT:\n${t.slice(0,24000)}`);
+    fill(o);status(o.found||"Read. Check the figures below.");$("pastePanel").hidden=true}
+  catch(err){status(err.code==="rate_limited"?"Too many requests just now. Try again in a minute.":"Couldn't read that text. Upload the bill instead, or type the figures in.",true)}
+  finally{b.disabled=false}
+});
+
+/* ---- Gmail ---- */
+const Q='(energy OR electricity OR gas) (bill OR statement OR tariff OR "price cap") newer_than:1y';
+async function gmail(){
+  const b=$("gmailBtn");b.disabled=true;status("Searching your Gmail for energy bills…");
+  try{
+    const s=(await mcp.callTool("Gmail","search_threads",{query:Q,pageSize:8,view:"THREAD_VIEW_SUMMARY"})).payload||{};
+    const th=(s.threads||[]).slice(0,4);
+    if(!th.length){status("No energy emails found in the last year. Upload a bill instead.",true);return}
+    let text="",link=null;
+    for(const t of th){const g=(await mcp.callTool("Gmail","get_thread",{threadId:t.id,messageFormat:"PLAIN_TEXT"})).payload||{};
+      const m=(g.messages||[]).slice(-1)[0];if(!m)continue;
+      if(!link&&g.viewUrl)link=g.viewUrl;
+      const att=(m.attachments||[]).map(a=>a.filename).join(", ");
+      text+=`\n--- From: ${m.sender||""} | Date: ${m.date||""} | Subject: ${m.subject||""} | Attachments: ${att||"none"}\n${String(m.plaintextBody||m.snippet||"").slice(0,3500)}\n`;}
+    const o=await ask(`These are recent emails from a UK household's inbox about energy. Work out their current energy supplier and tariff, and any rates or usage the emails state. Ignore marketing figures that are not this household's own.\n${SCHEMA}\nIn "found", if usage or rates are missing, say which email has the bill attached (e.g. the PDF statement) so they can upload it.\n\nEMAILS:${text.slice(0,20000)}`);
+    fill(o);status(o.found||"Found your supplier. Upload the PDF bill for usage and rates.",false,link?{href:link,text:"Open the latest bill email"}:null);
+  }catch(err){
+    const c=err&&err.code;
+    const msg={needs_reauth:"Gmail needs reconnecting in claude.ai Settings → Connectors.",server_not_connected:"Connect Gmail in claude.ai Settings → Connectors, or upload a bill instead.",selection_required:"Choose which Gmail account to use when Claude asks, then try again.",approval_required:"This needs your OK to read Gmail. Tap the button again and allow it.",not_in_manifest:"Gmail access is turned off for this app. Upload a bill instead.",blocked_by_policy:"Gmail isn't available to this app. Upload a bill instead.",server_unavailable:"Gmail didn't respond. Try again in a moment.",held_export:"Gmail can't be used from this copy of the app. Upload a bill instead."}[c];
+    status(msg||(err&&err.message&&!c?"Couldn't read the emails. Upload a bill instead.":"Something went wrong reaching Gmail. Upload a bill instead."),true);
+  }finally{b.disabled=false}
+}
+$("gmailBtn").addEventListener("click",gmail);
+
+/* ---- Advice ---- */
+$("adviceBtn").addEventListener("click",async()=>{
+  const b=$("adviceBtn"),p=$("advice");b.disabled=true;p.hidden=false;p.textContent="Thinking…";
+  try{const r=await sampleFn(`You are helping a UK householder decide about their energy tariff. Data (annual £, estimates): ${JSON.stringify(window.__last)}. The Ofgem price cap rises 26% on 1 January 2027. Fixed deal prices are Which? listings from 26 Nov 2026 and change daily.
+Write 3 to 4 short plain sentences, no headings or lists: what they'd save, which deal suits them (weigh length and exit fee), what to check before switching (exit fee on current tariff, credit balance refunded, get a live quote for their postcode). Say it isn't financial advice in a few words. Use £ figures rounded to the nearest £10.`,{modelTier:"default",onText:({text})=>{p.textContent=text}});p.textContent=r.text}
+  catch(err){p.textContent=err.code==="rate_limited"?"Too many requests. Try again in a minute.":"Couldn't get advice just now."}
+  finally{b.disabled=false}
+});
+
+load();calc();
+if(window.claude){
+  claude.use("sample").then(s=>{sampleFn=s;calc()}).catch(()=>{});
+  claude.use("mcp").then(async m=>{if(!m)return;mcp=m;
+    try{const l=await m.listTools("Gmail");if((l.servers||[]).some(s=>s.server==="Gmail"&&(s.tools||[]).length))$("gmailBtn").hidden=false}catch(e){}
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
