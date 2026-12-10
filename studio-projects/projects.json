@@ -95,6 +95,16 @@
    "cta": "Open the demo"
   },
   {
+   "id": "ep057",
+   "name": "Cross Signal",
+   "category": "trading",
+   "status": "build",
+   "featured": false,
+   "summary": "A multi-product forex workbench: spread and signal strategies, tick replay, a trade book ledger and manual spread trading.",
+   "url": "",
+   "cta": ""
+  },
+  {
    "id": "africa-fx",
    "name": "African currency exchange",
    "category": "trading",
@@ -143,6 +153,16 @@
    "summary": "A free energy tariff calculator: enter your usage and see what you would save by switching.",
    "url": "ep_072_tariff_app/app_02_tariff_check/index.html",
    "cta": "Check a tariff"
+  },
+  {
+   "id": "ep072-bench",
+   "name": "TariffBench UK",
+   "category": "business",
+   "status": "build",
+   "featured": false,
+   "summary": "A UK energy tariff comparison tool, built alongside Tariff Check.",
+   "url": "",
+   "cta": ""
   },
   {
    "id": "ep034",
