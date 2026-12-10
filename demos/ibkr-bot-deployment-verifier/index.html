@@ -1,0 +1,287 @@
+<!doctype html>
+<!--
+  epics/ep_073_ext_projects/2026-12-10_ibkr_bot_deployment_verifier/demo.html — Standalone interactive demo for IBKR Flask Trading Bot Deployment & Reconnect Verifier.
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-10 · Initial version: explicitly simulated IB Gateway walkthrough with webhook signal submission, disconnect/reconnect toggles, CSV log export, and reset.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>IBKR Flask Bot Deployment &amp; Reconnect Verifier — Independent Practice Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #263449; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .banner { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 12px 16px; font-size: 0.9rem; color: #e0f2fe; margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 0.94rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.danger { background: #991b1b; border-color: #ef4444; }
+    button.ok { background: #166534; border-color: #22c55e; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .card .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .card .value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
+    .panel h2 { margin: 0 0 12px; font-size: 1.02rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .pill.ORDER_FILLED, .pill.GATEWAY_RECONNECTED { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .pill.DUPLICATE_SIGNAL_IGNORED { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .pill.REJECTED_DISCONNECTED, .pill.GATEWAY_DISCONNECTED, .pill.REJECTED_INVALID { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    #statusMsg { color: #7dd3fc; font-size: 0.88rem; margin-bottom: 12px; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <strong>Independent practice demonstration (SIMULATED_GATEWAY)</strong> — built from a public Flask + IBKR trading bot brief using <strong>explicitly simulated gateway events only</strong>. No live IBKR account, TWS session, or live orders are connected.
+    </div>
+    <h1>IBKR Flask Bot Deployment &amp; Reconnect Verifier</h1>
+    <p class="sub">Walk through webhook signal routing, simulated IB Gateway disconnect (error 1100), outage rejection (HTTP 503), reconnect recovery (error 1102), idempotent retry, and CSV audit export.</p>
+
+    <div class="controls">
+      <button id="btnRunScenario" class="primary">Run Full 7-Step Reconnect Scenario</button>
+      <button id="btnDisconnect" class="danger">Simulate Gateway Disconnect</button>
+      <button id="btnReconnect" class="ok">Simulate Gateway Reconnect</button>
+      <button id="btnSendSig">Send Test Signal (BUY 5 MSFT)</button>
+      <button id="btnExport">Export Verification Log CSV</button>
+      <button id="btnReset">Reset</button>
+    </div>
+    <div id="statusMsg">Click 'Run Full 7-Step Reconnect Scenario' or toggle gateway connection manually.</div>
+
+    <div class="grid" id="kpiGrid"></div>
+
+    <div class="panel">
+      <h2>Execution &amp; Reconnect Verification Log</h2>
+      <table id="logTable">
+        <thead>
+          <tr><th>#</th><th>Timestamp</th><th>Event</th><th>Signal</th><th>Order ID</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Gateway</th><th>Detail</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const FIXTURE = {
+  "steps": [
+    {
+      "action": "SIGNAL",
+      "signal_id": "SIG-001",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "qty": 25,
+      "price": 241.5,
+      "timestamp": "2026-12-10T14:30:00Z"
+    },
+    {
+      "action": "DISCONNECT",
+      "reason": "Simulated IB Gateway socket drop (error 1100)",
+      "timestamp": "2026-12-10T14:31:00Z"
+    },
+    {
+      "action": "SIGNAL",
+      "signal_id": "SIG-002",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "qty": 10,
+      "price": 428.0,
+      "timestamp": "2026-12-10T14:31:15Z"
+    },
+    {
+      "action": "RECONNECT",
+      "reason": "Simulated IB Gateway recovery (error 1102)",
+      "timestamp": "2026-12-10T14:32:00Z"
+    },
+    {
+      "action": "SIGNAL",
+      "signal_id": "SIG-002",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "qty": 10,
+      "price": 428.0,
+      "timestamp": "2026-12-10T14:32:10Z"
+    },
+    {
+      "action": "SIGNAL",
+      "signal_id": "SIG-002",
+      "symbol": "MSFT",
+      "side": "BUY",
+      "qty": 10,
+      "price": 428.0,
+      "timestamp": "2026-12-10T14:32:20Z"
+    },
+    {
+      "action": "SIGNAL",
+      "signal_id": "SIG-003",
+      "symbol": "AAPL",
+      "side": "SELL",
+      "qty": 10,
+      "price": 243.0,
+      "timestamp": "2026-12-10T14:35:00Z"
+    }
+  ]
+};
+
+    function createGateway() {
+      return {
+        mode: "SIMULATED_GATEWAY",
+        connected: true,
+        reconnectCount: 0,
+        nextOrderNum: 1001,
+        filledSignals: new Set(),
+        positions: new Map(),
+        logs: []
+      };
+    }
+
+    function appendLog(gw, ts, eventType, sigId, orderId, sym, side, qty, price, detail) {
+      const rec = {
+        seq: gw.logs.length + 1,
+        timestamp: ts,
+        event_type: eventType,
+        signal_id: sigId,
+        order_id: orderId,
+        symbol: sym,
+        side,
+        qty,
+        fill_price: price,
+        gateway_state: gw.connected ? "CONNECTED" : "DISCONNECTED",
+        detail
+      };
+      gw.logs.push(rec);
+      return rec;
+    }
+
+    function disconnectGateway(gw, reason, ts) {
+      gw.connected = false;
+      return appendLog(gw, ts, "GATEWAY_DISCONNECTED", "", "", "", "", "", "", reason);
+    }
+
+    function reconnectGateway(gw, reason, ts) {
+      gw.connected = true;
+      gw.reconnectCount += 1;
+      return appendLog(gw, ts, "GATEWAY_RECONNECTED", "", "", "", "", "", "", `${reason} (reconnect #${gw.reconnectCount})`);
+    }
+
+    function submitSignal(gw, step) {
+      const ts = step.timestamp || new Date().toISOString();
+      const sig = String(step.signal_id || "").trim();
+      const sym = String(step.symbol || "").toUpperCase();
+      const side = String(step.side || "").toUpperCase();
+      const qty = Number(step.qty);
+      const price = Number(step.price);
+
+      if (!sig || !sym || !["BUY", "SELL"].includes(side) || !(qty > 0) || !(price > 0)) {
+        return appendLog(gw, ts, "REJECTED_INVALID", sig, "", sym, side, String(qty), String(price), "Invalid signal payload");
+      }
+      if (gw.filledSignals.has(sig)) {
+        return appendLog(gw, ts, "DUPLICATE_SIGNAL_IGNORED", sig, "", sym, side, qty.toFixed(2), price.toFixed(2), `Signal ${sig} already executed; duplicate blocked`);
+      }
+      if (!gw.connected) {
+        return appendLog(gw, ts, "REJECTED_DISCONNECTED", sig, "", sym, side, qty.toFixed(2), price.toFixed(2), "IB Gateway disconnected; safe to retry after reconnect");
+      }
+
+      const orderId = `SIM-IB-${gw.nextOrderNum++}`;
+      gw.filledSignals.add(sig);
+      const prev = gw.positions.get(sym) || 0;
+      const next = side === "BUY" ? prev + qty : prev - qty;
+      gw.positions.set(sym, next);
+      return appendLog(gw, ts, "ORDER_FILLED", sig, orderId, sym, side, qty.toFixed(2), price.toFixed(2), `Simulated fill executed; position=${next}`);
+    }
+
+    function runScenario(gw, steps) {
+      for (const step of steps) {
+        const act = String(step.action || "").toUpperCase();
+        if (act === "DISCONNECT") disconnectGateway(gw, step.reason || "Simulated drop", step.timestamp);
+        else if (act === "RECONNECT") reconnectGateway(gw, step.reason || "Simulated recovery", step.timestamp);
+        else if (act === "SIGNAL") submitSignal(gw, step);
+      }
+      return gw;
+    }
+
+    function buildLogCsv(logs) {
+      const cols = ["seq","timestamp","event_type","signal_id","order_id","symbol","side","qty","fill_price","gateway_state","detail"];
+      const lines = [cols.join(",")];
+      for (const r of logs) {
+        lines.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
+      }
+      return lines.join("\n");
+    }
+
+    if (typeof window !== "undefined" && typeof document !== "undefined") {
+      let gw = createGateway();
+      let manualSeq = 1;
+
+      function render(msg) {
+        if (msg) document.getElementById("statusMsg").textContent = msg;
+        const fills = gw.logs.filter(l => l.event_type === "ORDER_FILLED").length;
+        const posStr = Array.from(gw.positions.entries()).map(([k, v]) => `${k}:${v}`).join(" · ") || "Flat";
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="card"><div class="label">Gateway State</div><div class="value">${gw.connected ? "CONNECTED" : "DISCONNECTED"}</div></div>
+          <div class="card"><div class="label">Reconnects</div><div class="value">${gw.reconnectCount}</div></div>
+          <div class="card"><div class="label">Simulated Fills</div><div class="value">${fills}</div></div>
+          <div class="card"><div class="label">Positions</div><div class="value" style="font-size:1.1rem;">${posStr}</div></div>
+        `;
+        document.querySelector("#logTable tbody").innerHTML = gw.logs.map(r => `
+          <tr>
+            <td>${r.seq}</td><td>${r.timestamp}</td><td><span class="pill ${r.event_type}">${r.event_type}</span></td>
+            <td>${r.signal_id}</td><td>${r.order_id}</td><td>${r.symbol}</td><td>${r.side}</td>
+            <td>${r.qty}</td><td>${r.fill_price}</td><td>${r.gateway_state}</td><td>${r.detail}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("btnRunScenario").addEventListener("click", () => {
+        gw = createGateway();
+        runScenario(gw, FIXTURE.steps);
+        render("Completed 7-step simulated IBKR deployment & reconnect scenario (AAPL:15, MSFT:10, 1 outage rejection, 1 duplicate blocked).");
+      });
+      document.getElementById("btnDisconnect").addEventListener("click", () => {
+        disconnectGateway(gw, "Manual simulated disconnect", new Date().toISOString());
+        render("Gateway marked DISCONNECTED. Subsequent signals will return REJECTED_DISCONNECTED.");
+      });
+      document.getElementById("btnReconnect").addEventListener("click", () => {
+        reconnectGateway(gw, "Manual simulated reconnect", new Date().toISOString());
+        render("Gateway reconnected and ready to accept signals.");
+      });
+      document.getElementById("btnSendSig").addEventListener("click", () => {
+        const rec = submitSignal(gw, { signal_id: `MAN-${manualSeq++}`, symbol: "MSFT", side: "BUY", qty: 5, price: 429.10, timestamp: new Date().toISOString() });
+        render(`Submitted test signal => ${rec.event_type}`);
+      });
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const csv = buildLogCsv(gw.logs);
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "ibkr-deployment-log.csv"; a.click();
+        URL.revokeObjectURL(url);
+        render(`Exported ${gw.logs.length} log events to ibkr-deployment-log.csv.`);
+      });
+      document.getElementById("btnReset").addEventListener("click", () => {
+        gw = createGateway();
+        render("Simulated gateway reset.");
+      });
+
+      runScenario(gw, FIXTURE.steps);
+      render("Loaded 7-step simulated IBKR deployment & reconnect scenario. Toggle disconnect/reconnect or export CSV.");
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { FIXTURE, createGateway, disconnectGateway, reconnectGateway, submitSignal, runScenario, buildLogCsv };
+    }
+  </script>
+</body>
+</html>

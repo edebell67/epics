@@ -1,0 +1,479 @@
+<!doctype html>
+<!--
+  epics/ep_073_ext_projects/2026-12-10_order_recording_replay/demo.html — Standalone interactive demo for Order Recording & Replay Analytics Platform.
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-10 · Initial version: interactive reconnect-replay walkthrough, live position/VWAP cards, audit table, CSV export, and reset.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Trading Order Replay &amp; Idempotent Analytics — Independent Practice Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.warn { background: #b45309; border-color: #f59e0b; }
+    button:hover { filter: brightness(1.1); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .card .hint { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill.ACCEPTED { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .pill.DUPLICATE_IGNORED { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .pill.CONFLICT_QUARANTINED, .pill.REJECTED_INVALID { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .pill.CANCEL_RECORDED { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    #statusMsg { color: #7dd3fc; font-size: 0.88rem; margin-bottom: 12px; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <strong>Independent practice demonstration</strong> — built from a public Freelancer brief using <strong>synthetic fixtures only</strong>. No live brokerage account, MT5 feed, or client data is connected.
+    </div>
+    <h1>Trading Order Replay &amp; Idempotent Analytics</h1>
+    <p class="sub">Acceptance proof: 100-share NVDA order fills 40 + 60. Replaying the identical 40-share fill after a simulated reconnect keeps net position at <strong>100</strong> (not 140) and preserves full fill lineage on CSV export.</p>
+
+    <div class="controls">
+      <button id="btnRunBase" class="primary">1. Load 40 + 60 NVDA Fills (100 sh)</button>
+      <button id="btnReplay40" class="warn">2. Simulate Reconnect &amp; Replay 40-Share Fill</button>
+      <button id="btnRunFull">3. Load Full Multi-Order Fixture</button>
+      <button id="btnExport">Export Audit CSV</button>
+      <button id="btnReset">Reset</button>
+    </div>
+    <div id="statusMsg">Click step 1, then step 2 to watch duplicate fill replay get quarantined without inflating position.</div>
+
+    <div class="grid" id="kpiGrid"></div>
+
+    <div class="panel">
+      <h2>Positions &amp; Lineage Summary</h2>
+      <table id="positionsTable">
+        <thead>
+          <tr>
+            <th>Symbol</th><th>Net Qty</th><th>Avg Cost</th><th>Buy VWAP</th><th>Realised P&amp;L (Net)</th><th>Accepted Exec IDs</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Execution Audit Trail</h2>
+      <table id="auditTable">
+        <thead>
+          <tr>
+            <th>Event</th><th>Broker Exec ID</th><th>Order</th><th>Symbol</th><th>Side</th><th>Type</th><th>Qty</th><th>Price</th><th>Status</th><th>Pos After</th><th>Reason</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const FIXTURE = {
+  "events": [
+    {
+      "event_id": "EVT-001",
+      "broker_exec_id": "EXEC-1001-A",
+      "order_id": "ORD-1001",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "event_type": "FILL",
+      "order_qty": "100",
+      "fill_qty": "40",
+      "fill_price": "132.50",
+      "fee": "1.20",
+      "timestamp": "2026-12-10T09:30:05Z",
+      "session_seq": "1"
+    },
+    {
+      "event_id": "EVT-002",
+      "broker_exec_id": "EXEC-1001-B",
+      "order_id": "ORD-1001",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "event_type": "FILL",
+      "order_qty": "100",
+      "fill_qty": "60",
+      "fill_price": "132.80",
+      "fee": "1.80",
+      "timestamp": "2026-12-10T09:30:12Z",
+      "session_seq": "2"
+    },
+    {
+      "event_id": "EVT-003",
+      "broker_exec_id": "EXEC-1001-A",
+      "order_id": "ORD-1001",
+      "symbol": "NVDA",
+      "side": "BUY",
+      "event_type": "REPLAY_FILL",
+      "order_qty": "100",
+      "fill_qty": "40",
+      "fill_price": "132.50",
+      "fee": "1.20",
+      "timestamp": "2026-12-10T09:31:00Z",
+      "session_seq": "3"
+    },
+    {
+      "event_id": "EVT-004",
+      "broker_exec_id": "EXEC-1002-A",
+      "order_id": "ORD-1002",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "event_type": "FILL",
+      "order_qty": "50",
+      "fill_qty": "20",
+      "fill_price": "241.10",
+      "fee": "0.60",
+      "timestamp": "2026-12-10T09:35:00Z",
+      "session_seq": "4"
+    },
+    {
+      "event_id": "EVT-005",
+      "broker_exec_id": "EXEC-1002-CXL",
+      "order_id": "ORD-1002",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "event_type": "CANCEL_REMAINDER",
+      "order_qty": "50",
+      "fill_qty": "0",
+      "fill_price": "0.00",
+      "fee": "0.00",
+      "timestamp": "2026-12-10T09:36:10Z",
+      "session_seq": "5"
+    },
+    {
+      "event_id": "EVT-006",
+      "broker_exec_id": "EXEC-1003-A",
+      "order_id": "ORD-1003",
+      "symbol": "NVDA",
+      "side": "SELL",
+      "event_type": "FILL",
+      "order_qty": "30",
+      "fill_qty": "30",
+      "fill_price": "135.20",
+      "fee": "0.90",
+      "timestamp": "2026-12-10T10:02:15Z",
+      "session_seq": "6"
+    },
+    {
+      "event_id": "EVT-007",
+      "broker_exec_id": "EXEC-1003-A",
+      "order_id": "ORD-1003",
+      "symbol": "NVDA",
+      "side": "SELL",
+      "event_type": "REPLAY_FILL",
+      "order_qty": "30",
+      "fill_qty": "30",
+      "fill_price": "135.20",
+      "fee": "0.90",
+      "timestamp": "2026-12-10T10:03:00Z",
+      "session_seq": "7"
+    }
+  ],
+  "expected_summary": {
+    "status_counts": {
+      "ACCEPTED": 4,
+      "DUPLICATE_IGNORED": 2,
+      "CANCEL_RECORDED": 1
+    },
+    "positions": {
+      "AAPL": {
+        "symbol": "AAPL",
+        "net_qty": "20",
+        "avg_cost": "241.1000",
+        "buy_vwap": "241.1000",
+        "sell_vwap": "0.0000",
+        "realised_pnl_gross": "0.00",
+        "total_fees": "0.60",
+        "realised_pnl_net": "-0.60",
+        "accepted_exec_ids": [
+          "EXEC-1002-A"
+        ]
+      },
+      "NVDA": {
+        "symbol": "NVDA",
+        "net_qty": "70",
+        "avg_cost": "132.6800",
+        "buy_vwap": "132.6800",
+        "sell_vwap": "135.2000",
+        "realised_pnl_gross": "75.60",
+        "total_fees": "3.90",
+        "realised_pnl_net": "71.70",
+        "accepted_exec_ids": [
+          "EXEC-1001-A",
+          "EXEC-1001-B",
+          "EXEC-1003-A"
+        ]
+      }
+    },
+    "audit_count": 7
+  }
+};
+
+    function createReplayState() {
+      return {
+        seen: new Map(),
+        positions: new Map(),
+        ordersFilled: new Map(),
+        ordersClosed: new Set(),
+        audit: []
+      };
+    }
+
+    function processEvent(state, raw) {
+      const symbol = String(raw.symbol || "UNKNOWN").toUpperCase();
+      if (!state.positions.has(symbol)) {
+        state.positions.set(symbol, {
+          symbol, netQty: 0, avgCost: 0, boughtQty: 0, boughtVal: 0,
+          soldQty: 0, soldVal: 0, realisedPnl: 0, fees: 0, execIds: []
+        });
+      }
+      const pos = state.positions.get(symbol);
+      const orderQty = Number(raw.order_qty);
+      const fillQty = Number(raw.fill_qty);
+      const fillPrice = Number(raw.fill_price);
+      const fee = Number(raw.fee || 0);
+      const key = `${raw.order_id}|${symbol}|${raw.side}|${fillQty}|${fillPrice}`;
+
+      const pushAudit = (status, reason) => {
+        const rec = {
+          event_id: raw.event_id,
+          broker_exec_id: raw.broker_exec_id,
+          order_id: raw.order_id,
+          symbol,
+          side: raw.side,
+          event_type: raw.event_type,
+          fill_qty: fillQty,
+          fill_price: fillPrice.toFixed(4),
+          fee: fee.toFixed(2),
+          timestamp: raw.timestamp,
+          status,
+          position_after: pos.netQty,
+          reason
+        };
+        state.audit.push(rec);
+        return rec;
+      };
+
+      if (state.seen.has(raw.broker_exec_id)) {
+        if (state.seen.get(raw.broker_exec_id) === key) {
+          return pushAudit("DUPLICATE_IGNORED", `Idempotent replay of ${raw.broker_exec_id} ignored`);
+        }
+        return pushAudit("CONFLICT_QUARANTINED", `Conflicting replay payload for ${raw.broker_exec_id}`);
+      }
+
+      if (raw.event_type === "CANCEL_REMAINDER") {
+        state.seen.set(raw.broker_exec_id, key);
+        state.ordersClosed.add(raw.order_id);
+        return pushAudit("CANCEL_RECORDED", "Remaining order quantity cancelled");
+      }
+
+      if (state.ordersClosed.has(raw.order_id)) {
+        return pushAudit("REJECTED_INVALID", `Order ${raw.order_id} already closed`);
+      }
+
+      const filledSoFar = state.ordersFilled.get(raw.order_id) || 0;
+      if (filledSoFar + fillQty > orderQty) {
+        return pushAudit("CONFLICT_QUARANTINED", "Fill exceeds order quantity");
+      }
+
+      state.seen.set(raw.broker_exec_id, key);
+      state.ordersFilled.set(raw.order_id, filledSoFar + fillQty);
+      pos.fees += fee;
+      pos.execIds.push(raw.broker_exec_id);
+
+      if (raw.side === "BUY") {
+        const nextQty = pos.netQty + fillQty;
+        if (pos.netQty >= 0 && nextQty > 0) {
+          pos.avgCost = ((pos.netQty * pos.avgCost) + (fillQty * fillPrice)) / nextQty;
+        }
+        pos.netQty = nextQty;
+        pos.boughtQty += fillQty;
+        pos.boughtVal += fillQty * fillPrice;
+      } else {
+        if (pos.netQty > 0) {
+          const closed = Math.min(pos.netQty, fillQty);
+          pos.realisedPnl += closed * (fillPrice - pos.avgCost);
+        }
+        pos.netQty -= fillQty;
+        if (pos.netQty === 0) pos.avgCost = 0;
+        pos.soldQty += fillQty;
+        pos.soldVal += fillQty * fillPrice;
+      }
+      return pushAudit("ACCEPTED", "Fill applied to position and ledger");
+    }
+
+    function buildAuditCsv(audit) {
+      const cols = ["event_id","broker_exec_id","order_id","symbol","side","event_type","fill_qty","fill_price","fee","timestamp","status","position_after","reason"];
+      const lines = [cols.join(",")];
+      for (const r of audit) {
+        lines.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
+      }
+      return lines.join("\n");
+    }
+
+    if (typeof window !== "undefined" && typeof document !== "undefined") {
+      let state = createReplayState();
+
+      function render(msg) {
+        if (msg) document.getElementById("statusMsg").textContent = msg;
+        const nvda = state.positions.get("NVDA");
+        const accepted = state.audit.filter(a => a.status === "ACCEPTED").length;
+        const dupes = state.audit.filter(a => a.status === "DUPLICATE_IGNORED").length;
+
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="card"><div class="label">NVDA Net Position</div><div class="value">${nvda ? nvda.netQty : 0}</div><div class="hint">Stays 100 on 40+60+replay40 (never 140)</div></div>
+          <div class="card"><div class="label">Accepted Fills</div><div class="value">${accepted}</div><div class="hint">Unique broker_exec_id entries applied</div></div>
+          <div class="card"><div class="label">Duplicates Quarantined</div><div class="value">${dupes}</div><div class="hint">Replayed fills blocked cleanly</div></div>
+          <div class="card"><div class="label">Total Audit Events</div><div class="value">${state.audit.length}</div><div class="hint">Full lineage preserved for export</div></div>
+        `;
+
+        const posBody = document.querySelector("#positionsTable tbody");
+        posBody.innerHTML = Array.from(state.positions.values()).map(p => {
+          const vwap = p.boughtQty > 0 ? (p.boughtVal / p.boughtQty).toFixed(4) : "0.0000";
+          const netPnl = (p.realisedPnl - p.fees).toFixed(2);
+          return `<tr><td><strong>${p.symbol}</strong></td><td>${p.netQty}</td><td>${p.avgCost.toFixed(4)}</td><td>${vwap}</td><td>${netPnl}</td><td>${p.execIds.join(", ")}</td></tr>`;
+        }).join("");
+
+        const audBody = document.querySelector("#auditTable tbody");
+        audBody.innerHTML = state.audit.map(r => `
+          <tr>
+            <td>${r.event_id}</td><td>${r.broker_exec_id}</td><td>${r.order_id}</td><td>${r.symbol}</td>
+            <td>${r.side}</td><td>${r.event_type}</td><td>${r.fill_qty}</td><td>${r.fill_price}</td>
+            <td><span class="pill ${r.status}">${r.status}</span></td><td>${r.position_after}</td><td>${r.reason}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("btnRunBase").addEventListener("click", () => {
+        state = createReplayState();
+        processEvent(state, FIXTURE.events[0]);
+        processEvent(state, FIXTURE.events[1]);
+        render("Loaded initial 40 + 60 NVDA fills. Position = 100. Now click step 2 to simulate reconnect replay.");
+      });
+
+      document.getElementById("btnReplay40").addEventListener("click", () => {
+        if (state.audit.length === 0) {
+          processEvent(state, FIXTURE.events[0]);
+          processEvent(state, FIXTURE.events[1]);
+        }
+        processEvent(state, FIXTURE.events[2]);
+        render("Simulated reconnect replayed EXEC-1001-A (40 sh): flagged DUPLICATE_IGNORED. NVDA position remains 100 (not 140).");
+      });
+
+      document.getElementById("btnRunFull").addEventListener("click", () => {
+        state = createReplayState();
+        for (const ev of FIXTURE.events) processEvent(state, ev);
+        render("Loaded full 7-event synthetic fixture (2 reconnect replays blocked, NVDA net 70 after 30-sh sell, AAPL net 20).");
+      });
+
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const csvText = buildAuditCsv(state.audit);
+        const blob = new Blob([csvText], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "order-replay-audit.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        render(`Exported ${state.audit.length} audit rows to order-replay-audit.csv.`);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state = createReplayState();
+        render("State reset. Click step 1 to begin.");
+      });
+
+      // Initialize with step 1+2 ready so first view shows acceptance proof immediately
+      processEvent(state, FIXTURE.events[0]);
+      processEvent(state, FIXTURE.events[1]);
+      render("Initial 40 + 60 NVDA fills loaded (Position = 100). Click '2. Simulate Reconnect & Replay 40-Share Fill' to verify idempotency.");
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { FIXTURE, createReplayState, processEvent, buildAuditCsv };
+    }
+  </script>
+</body>
+</html>

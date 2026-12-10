@@ -1,0 +1,295 @@
+<!doctype html>
+<!--
+  epics/ep_073_ext_projects/2026-12-10_mt5_order_safety_module/demo.html — Standalone interactive demo for NewsZonesEA MT5 Order-Handling Safety Module.
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-10 · Initial version: configurable lot-cap/cooldown controls, duplicate & oversized intent tests, rejection CSV export, and reset.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MT5 Order-Handling Safety Guard — Independent Practice Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #263449; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .banner { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 10px; padding: 12px 16px; font-size: 0.9rem; color: #fef3c7; margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 0.94rem; }
+    .config-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+    label { display: flex; flex-direction: column; font-size: 0.78rem; color: var(--muted); gap: 4px; }
+    input[type="number"] { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; width: 120px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.danger { background: #991b1b; border-color: #ef4444; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .card .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .card .value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
+    .panel h2 { margin: 0 0 12px; font-size: 1.02rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .pill.APPROVED { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .pill.APPROVED_CLAMPED { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .pill.DUPLICATE_INTENT, .pill.OVER_ORDER_LOT_CAP, .pill.OVER_SYMBOL_EXPOSURE_CAP, .pill.INVALID_LOT { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    #statusMsg { color: #7dd3fc; font-size: 0.88rem; margin-bottom: 12px; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <strong>Independent practice demonstration</strong> — isolated fixture for public MQL5 job <code>#253197</code> using <strong>synthetic intents only</strong>. Original <code>NewsZonesEA</code> source is private and no live MT5 account is connected.
+    </div>
+    <h1>MT5 Order-Handling Safety Module (<code>NewsZonesOrderGuard.mqh</code>)</h1>
+    <p class="sub">Test duplicate-intent blocking, configurable per-order and cumulative symbol lot caps, and exportable CSV rejection evidence.</p>
+
+    <div class="config-bar">
+      <label>Max Order Lots <input id="cfgMaxOrder" type="number" step="0.1" value="1.00" /></label>
+      <label>Max Symbol Exposure <input id="cfgMaxSymbol" type="number" step="0.1" value="1.50" /></label>
+      <label>Cooldown (sec) <input id="cfgCooldown" type="number" step="30" value="300" /></label>
+      <label style="flex-direction:row;align-items:center;gap:6px;padding-bottom:6px;"><input id="cfgClamp" type="checkbox" /> Clamp over-cap instead of reject</label>
+    </div>
+
+    <div class="controls">
+      <button id="btnRunFixture" class="primary">Run 7-Intent Synthetic Fixture</button>
+      <button id="btnFireDupe" class="danger">Inject Duplicate GBPUSD Intent (+15s)</button>
+      <button id="btnFireOversize" class="danger">Inject Oversized 3.00 Lot Intent</button>
+      <button id="btnExportRej">Export Rejections CSV</button>
+      <button id="btnReset">Reset</button>
+    </div>
+    <div id="statusMsg">Adjust guard limits above or run the synthetic fixture to inspect approvals vs rejections.</div>
+
+    <div class="grid" id="kpiGrid"></div>
+
+    <div class="panel">
+      <h2>All Guard Decisions</h2>
+      <table id="decisionsTable">
+        <thead>
+          <tr><th>Intent</th><th>Timestamp</th><th>Symbol</th><th>Side</th><th>Zone</th><th>Req Lots</th><th>Approved</th><th>Exp After</th><th>Decision</th><th>Reason</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const FIXTURE = {
+  "intents": [
+    {
+      "intent_id": "INT-001",
+      "timestamp": "2026-12-10T08:30:00Z",
+      "symbol": "GBPUSD",
+      "side": "BUY",
+      "zone_id": "NFP-ZONE-A",
+      "requested_lots": "0.80"
+    },
+    {
+      "intent_id": "INT-002",
+      "timestamp": "2026-12-10T08:30:30Z",
+      "symbol": "GBPUSD",
+      "side": "BUY",
+      "zone_id": "NFP-ZONE-A",
+      "requested_lots": "0.80"
+    },
+    {
+      "intent_id": "INT-003",
+      "timestamp": "2026-12-10T08:31:00Z",
+      "symbol": "GBPUSD",
+      "side": "BUY",
+      "zone_id": "NFP-ZONE-B",
+      "requested_lots": "2.50"
+    },
+    {
+      "intent_id": "INT-004",
+      "timestamp": "2026-12-10T08:31:30Z",
+      "symbol": "GBPUSD",
+      "side": "BUY",
+      "zone_id": "NFP-ZONE-C",
+      "requested_lots": "0.90"
+    },
+    {
+      "intent_id": "INT-005",
+      "timestamp": "2026-12-10T08:32:00Z",
+      "symbol": "EURUSD",
+      "side": "SELL",
+      "zone_id": "CPI-ZONE-1",
+      "requested_lots": "0.50"
+    },
+    {
+      "intent_id": "INT-006",
+      "timestamp": "2026-12-10T08:36:05Z",
+      "symbol": "GBPUSD",
+      "side": "BUY",
+      "zone_id": "NFP-ZONE-A",
+      "requested_lots": "0.60"
+    },
+    {
+      "intent_id": "INT-007",
+      "timestamp": "2026-12-10T08:37:00Z",
+      "symbol": "EURUSD",
+      "side": "SELL",
+      "zone_id": "CPI-ZONE-2",
+      "requested_lots": "-0.10"
+    }
+  ]
+};
+
+    function createGuard(cfg) {
+      return {
+        maxOrderLots: Number(cfg.maxOrderLots),
+        maxSymbolLots: Number(cfg.maxSymbolLots),
+        cooldownSeconds: Number(cfg.cooldownSeconds),
+        clampOverCap: Boolean(cfg.clampOverCap),
+        seen: new Map(),
+        exposure: new Map(),
+        decisions: [],
+        rejections: []
+      };
+    }
+
+    function evaluateIntent(g, raw) {
+      const req = Number(raw.requested_lots);
+      const sym = String(raw.symbol).toUpperCase();
+      const side = String(raw.side).toUpperCase();
+      const tsMs = Date.parse(raw.timestamp);
+      const curExp = g.exposure.get(sym) || 0;
+
+      const push = (approved, code, reason, rejected) => {
+        const rec = {
+          intent_id: raw.intent_id,
+          timestamp: raw.timestamp,
+          symbol: sym,
+          side,
+          zone_id: raw.zone_id,
+          requested_lots: req.toFixed(2),
+          approved_lots: approved.toFixed(2),
+          symbol_exposure_after: (g.exposure.get(sym) || 0).toFixed(2),
+          code,
+          reason
+        };
+        g.decisions.push(rec);
+        if (rejected) g.rejections.push(rec);
+        return rec;
+      };
+
+      if (!(req > 0)) return push(0, "INVALID_LOT", "Requested lot size must be positive", true);
+
+      const key = `${sym}|${side}|${raw.zone_id}`;
+      const prevMs = g.seen.get(key);
+      if (prevMs !== undefined && (tsMs - prevMs) / 1000 < g.cooldownSeconds) {
+        return push(0, "DUPLICATE_INTENT", `Duplicate intent ${key} blocked within ${g.cooldownSeconds}s cooldown`, true);
+      }
+
+      let candidate = req;
+      let code = "APPROVED";
+      let reason = "Intent passed duplicate and lot-cap checks";
+      if (candidate > g.maxOrderLots + 1e-9) {
+        if (g.clampOverCap) {
+          candidate = g.maxOrderLots;
+          code = "APPROVED_CLAMPED";
+          reason = `Clamped ${req.toFixed(2)} lots to MaxOrderLots ${g.maxOrderLots.toFixed(2)}`;
+        } else {
+          return push(0, "OVER_ORDER_LOT_CAP", `Requested ${req.toFixed(2)} lots exceeds MaxOrderLots ${g.maxOrderLots.toFixed(2)}`, true);
+        }
+      }
+
+      if (curExp + candidate > g.maxSymbolLots + 1e-9) {
+        return push(0, "OVER_SYMBOL_EXPOSURE_CAP", `Symbol exposure ${curExp.toFixed(2)} + ${candidate.toFixed(2)} exceeds MaxSymbolLots ${g.maxSymbolLots.toFixed(2)}`, true);
+      }
+
+      g.exposure.set(sym, curExp + candidate);
+      g.seen.set(key, tsMs);
+      return push(candidate, code, reason, false);
+    }
+
+    function buildRejectionsCsv(rows) {
+      const cols = ["intent_id","timestamp","symbol","side","zone_id","requested_lots","approved_lots","symbol_exposure_after","code","reason"];
+      const lines = [cols.join(",")];
+      for (const r of rows) {
+        lines.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
+      }
+      return lines.join("\n");
+    }
+
+    if (typeof window !== "undefined" && typeof document !== "undefined") {
+      let guard = null;
+      let extraSeq = 1;
+
+      function readCfg() {
+        return {
+          maxOrderLots: document.getElementById("cfgMaxOrder").value,
+          maxSymbolLots: document.getElementById("cfgMaxSymbol").value,
+          cooldownSeconds: document.getElementById("cfgCooldown").value,
+          clampOverCap: document.getElementById("cfgClamp").checked
+        };
+      }
+
+      function render(msg) {
+        if (msg) document.getElementById("statusMsg").textContent = msg;
+        const approved = guard.decisions.length - guard.rejections.length;
+        const gbpExp = (guard.exposure.get("GBPUSD") || 0).toFixed(2);
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="card"><div class="label">Approved Intents</div><div class="value">${approved}</div></div>
+          <div class="card"><div class="label">Rejected Intents</div><div class="value">${guard.rejections.length}</div></div>
+          <div class="card"><div class="label">GBPUSD Exposure</div><div class="value">${gbpExp} lots</div></div>
+          <div class="card"><div class="label">Total Evaluated</div><div class="value">${guard.decisions.length}</div></div>
+        `;
+        document.querySelector("#decisionsTable tbody").innerHTML = guard.decisions.map(d => `
+          <tr>
+            <td>${d.intent_id}</td><td>${d.timestamp}</td><td>${d.symbol}</td><td>${d.side}</td>
+            <td>${d.zone_id}</td><td>${d.requested_lots}</td><td>${d.approved_lots}</td>
+            <td>${d.symbol_exposure_after}</td><td><span class="pill ${d.code}">${d.code}</span></td><td>${d.reason}</td>
+          </tr>
+        `).join("");
+      }
+
+      function runFixture() {
+        guard = createGuard(readCfg());
+        for (const row of FIXTURE.intents) evaluateIntent(guard, row);
+        render(`Evaluated ${FIXTURE.intents.length} synthetic intents: ${guard.decisions.length - guard.rejections.length} approved, ${guard.rejections.length} rejected.`);
+      }
+
+      document.getElementById("btnRunFixture").addEventListener("click", runFixture);
+      document.getElementById("btnFireDupe").addEventListener("click", () => {
+        if (!guard) guard = createGuard(readCfg());
+        evaluateIntent(guard, { intent_id: `INJ-D${extraSeq++}`, timestamp: "2026-12-10T08:30:15Z", symbol: "GBPUSD", side: "BUY", zone_id: "NFP-ZONE-A", requested_lots: "0.80" });
+        render("Injected duplicate GBPUSD BUY NFP-ZONE-A intent inside cooldown window.");
+      });
+      document.getElementById("btnFireOversize").addEventListener("click", () => {
+        if (!guard) guard = createGuard(readCfg());
+        evaluateIntent(guard, { intent_id: `INJ-L${extraSeq++}`, timestamp: "2026-12-10T08:40:00Z", symbol: "USDJPY", side: "BUY", zone_id: "BOJ-ZONE-1", requested_lots: "3.00" });
+        render("Injected oversized 3.00 lot USDJPY intent against MaxOrderLots guard.");
+      });
+      document.getElementById("btnExportRej").addEventListener("click", () => {
+        const csv = buildRejectionsCsv(guard.rejections);
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "newszones-order-rejections.csv"; a.click();
+        URL.revokeObjectURL(url);
+        render(`Exported ${guard.rejections.length} rejected intents to newszones-order-rejections.csv.`);
+      });
+      document.getElementById("btnReset").addEventListener("click", () => {
+        guard = createGuard(readCfg());
+        render("Guard state reset.");
+      });
+
+      runFixture();
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { FIXTURE, createGuard, evaluateIntent, buildRejectionsCsv };
+    }
+  </script>
+</body>
+</html>
