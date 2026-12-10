@@ -208,31 +208,31 @@
    "id": "ep073-replay",
    "name": "Order Recording & Replay",
    "category": "client",
-   "status": "build",
+   "status": "live",
    "featured": false,
    "summary": "Records orders and fills so a replay after a reconnect never doubles a position, with an audit export.",
-   "url": "",
-   "cta": ""
+   "url": "demos/order-recording-replay/index.html",
+   "cta": "Try the replay demo"
   },
   {
    "id": "ep073-mt5",
    "name": "MT5 Order Safety Module",
    "category": "client",
-   "status": "build",
+   "status": "live",
    "featured": false,
    "summary": "An MQL5 guard that blocks duplicate and oversized orders and logs each rejection.",
-   "url": "",
-   "cta": ""
+   "url": "demos/mt5-order-safety-module/index.html",
+   "cta": "Try the guard demo"
   },
   {
    "id": "ep073-ibkr",
    "name": "IBKR Bot Verifier",
    "category": "client",
-   "status": "build",
+   "status": "live",
    "featured": false,
    "summary": "Takes a simulated bot from signal to order through a broker disconnect and reconnect, with no duplicate fills.",
-   "url": "",
-   "cta": ""
+   "url": "demos/ibkr-bot-deployment-verifier/index.html",
+   "cta": "Try the verifier demo"
   },
   {
    "id": "ep050",
