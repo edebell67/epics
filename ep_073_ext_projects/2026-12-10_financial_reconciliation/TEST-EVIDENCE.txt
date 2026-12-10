@@ -1,0 +1,19 @@
+test_ambiguity_in_both_directions (test_reconcile.Checks.test_ambiguity_in_both_directions) ... ok
+test_bad_input (test_reconcile.Checks.test_bad_input) ... ok
+test_currencies_do_not_cross (test_reconcile.Checks.test_currencies_do_not_cross) ... ok
+test_decimal_exact (test_reconcile.Checks.test_decimal_exact) ... ok
+test_formula_text (test_reconcile.Checks.test_formula_text) ... ok
+test_missing_headers (test_reconcile.Checks.test_missing_headers) ... ok
+test_one_per_source (test_reconcile.Checks.test_one_per_source) ... ok
+test_review_recorded (test_reconcile.Checks.test_review_recorded) ... ok
+test_sample (test_reconcile.Checks.test_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.024s
+
+OK
+{"Discrepancy": 1, "Duplicate": 3, "Matched": 4, "Review": 1, "Unmatched": 7}
+{"Discrepancy": 1, "Duplicate": 3, "Matched": 4, "Review": 1, "Unmatched": 7}
+PASS: desktop source syntax only; graphical Windows run outstanding.
+PASS: demo JavaScript review, export and reset with a simulated DOM; no visual/browser claim.
+Browser visual smoke outstanding: local Chromium executable unavailable; separate browser could not reach local preview.

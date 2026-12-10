@@ -1,0 +1,7 @@
+reference,date,amount,currency,description
+A100,2026-11-02,1200.00,GBP,Northwind materials
+A101,2026-11-02,450.00,GBP,Hilltop deposit
+B202,2026-11-04,275.00,GBP,Riverside services
+A103,2026-11-03,92.00,GBP,Harbour tools
+A103,2026-11-03,92.00,GBP,Harbour tools
+B999,2026-11-05,225.00,GBP,Unallocated receipt
