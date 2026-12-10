@@ -1,0 +1,248 @@
+{
+ "_readme": "Single source for the Studio Projects section (homepage) and /studio-projects/. Add or edit an entry here, then run: python studio-projects/build.py. status: live | prototype | waitlist | build. featured: shown on the homepage. Links are site-relative to the repo root, or absolute. Leave url empty for work that is not public yet.",
+ "categories": {
+  "trading": "Trading",
+  "business": "Business apps & agents",
+  "web": "Websites & assistants",
+  "client": "Client-brief builds",
+  "platform": "Platforms"
+ },
+ "statuses": {
+  "live": "Live demo",
+  "prototype": "Prototype",
+  "waitlist": "Waitlist",
+  "build": "In build"
+ },
+ "projects": [
+  {
+   "id": "ep051",
+   "name": "Strategy Directory",
+   "category": "trading",
+   "status": "live",
+   "featured": true,
+   "summary": "9,000+ forex and crypto strategies from our own trade engine, ranked on closed-trade profit after real costs.",
+   "url": "directory/index.html",
+   "cta": "Open the directory"
+  },
+  {
+   "id": "ep062",
+   "name": "Strategy Explorer",
+   "category": "trading",
+   "status": "live",
+   "featured": true,
+   "summary": "Race one strategy against similar, opposite and top performers and replay what switching would have done.",
+   "url": "epic/ep062/index.html",
+   "cta": "Open the explorer"
+  },
+  {
+   "id": "ep066",
+   "name": "Scenario Explorer",
+   "category": "trading",
+   "status": "live",
+   "featured": false,
+   "summary": "Rankings and curves for a dated directory snapshot, viewed through lenses such as top net, win rate and intraday leaders.",
+   "url": "epic/ep066/index.html",
+   "cta": "Open the scenarios"
+  },
+  {
+   "id": "ep053",
+   "name": "Strategy Finder AI",
+   "category": "trading",
+   "status": "live",
+   "featured": false,
+   "summary": "Describe what you need, pick a matching directory strategy and hand it to an agent in the Arena.",
+   "url": "ep_053_strategy_finder_AI/index.html",
+   "cta": "Try the finder"
+  },
+  {
+   "id": "ep052",
+   "name": "Agentic Arena",
+   "category": "trading",
+   "status": "build",
+   "featured": false,
+   "summary": "AI agents trade directory strategies against one ledger, and every decision is recorded and replayable.",
+   "url": "case-studies/ep052-agentic-arena.html",
+   "cta": "Read the case study"
+  },
+  {
+   "id": "ep054",
+   "name": "Strategy Fantasy Challenge",
+   "category": "trading",
+   "status": "live",
+   "featured": false,
+   "summary": "Pick 3 to 10 verified directory strategies, enter from a fixed baseline and challenge a friend on rank.",
+   "url": "ep_054_strategy_fantasy_challenge/index.html",
+   "cta": "Play the challenge"
+  },
+  {
+   "id": "ep054b",
+   "name": "Strategy Echo",
+   "category": "trading",
+   "status": "live",
+   "featured": false,
+   "summary": "A mobile game: mimic a completed historical strategy, with penalty points and no advice or execution.",
+   "url": "ep_054_strategy_reconstruction_challenge/index.html",
+   "cta": "Play Strategy Echo"
+  },
+  {
+   "id": "ep064-apexguard",
+   "name": "Trader Risk Guard",
+   "category": "trading",
+   "status": "prototype",
+   "featured": true,
+   "summary": "A prop-firm guard for drawdown, tilt, correlated positions and news windows, with a rulebook you can replay.",
+   "url": "ep_064_business_solutions/apexguard/index.html",
+   "cta": "Open the demo"
+  },
+  {
+   "id": "africa-fx",
+   "name": "African currency exchange",
+   "category": "trading",
+   "status": "waitlist",
+   "featured": false,
+   "summary": "A preview of a new exchange for African currencies, with simulated prices and an open waitlist.",
+   "url": "african-currency-demo/index.html",
+   "cta": "See the simulation"
+  },
+  {
+   "id": "ep064-agents",
+   "name": "AI office team",
+   "category": "business",
+   "status": "prototype",
+   "featured": true,
+   "summary": "Six agents run a small firm's office: Scout, Frontdesk, Closer, Collector, Keeper and Bookkeeper.",
+   "url": "ep_064_business_solutions/agents.html",
+   "cta": "Meet the agents"
+  },
+  {
+   "id": "ep064-siteledger",
+   "name": "SiteLedger",
+   "category": "business",
+   "status": "waitlist",
+   "featured": false,
+   "summary": "Receivables, invoicing and job costing for UK sole traders, contractors and agencies.",
+   "url": "ep_064_business_solutions/siteledger/index.html",
+   "cta": "Open SiteLedger"
+  },
+  {
+   "id": "ep064-chaseup",
+   "name": "ChaseUp",
+   "category": "business",
+   "status": "prototype",
+   "featured": false,
+   "summary": "Sends reminders on overdue invoices from friendly to firm, adds late-payment interest for business clients, and shows who owes what.",
+   "url": "ep_064_business_solutions/app_01_chaseup/index.html",
+   "cta": "Open ChaseUp"
+  },
+  {
+   "id": "ep072",
+   "name": "Tariff Check",
+   "category": "business",
+   "status": "live",
+   "featured": true,
+   "summary": "A free energy tariff calculator: enter your usage and see what you would save by switching.",
+   "url": "ep_072_tariff_app/app_02_tariff_check/index.html",
+   "cta": "Check a tariff"
+  },
+  {
+   "id": "ep034",
+   "name": "Switchboard",
+   "category": "business",
+   "status": "prototype",
+   "featured": true,
+   "summary": "Answers the calls you can't take, books the job and texts the details to your phone.",
+   "url": "ep_034_lead_gen/switchboard_answering_service/index.html",
+   "cta": "See Switchboard"
+  },
+  {
+   "id": "ep043",
+   "name": "Website + AI assistant",
+   "category": "web",
+   "status": "live",
+   "featured": false,
+   "summary": "An illustrative walkthrough of a new website with an assistant as its front door, for local service businesses.",
+   "url": "new-website-ai-assistant-demo/index.html",
+   "cta": "See the demo site"
+  },
+  {
+   "id": "ep073-recon",
+   "name": "Reconciliation Workbench",
+   "category": "client",
+   "status": "live",
+   "featured": true,
+   "summary": "Compares a ledger with bank and payment exports, flags duplicates and mismatches, and exports a reviewed report.",
+   "url": "demos/financial-reconciliation/index.html",
+   "cta": "Try the workbench"
+  },
+  {
+   "id": "ep073-calendar",
+   "name": "Appointment Calendar",
+   "category": "client",
+   "status": "build",
+   "featured": true,
+   "summary": "A booking calendar for any website, with live availability, no double bookings, owner-set hours and sync to an existing system.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep073-bills",
+   "name": "PDF Bill Extractor",
+   "category": "client",
+   "status": "build",
+   "featured": true,
+   "summary": "Turns a folder of supplier PDF bills into one checked spreadsheet of header fields, line items and logos.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep073-kpi",
+   "name": "Sales & Ops KPI Report",
+   "category": "client",
+   "status": "build",
+   "featured": false,
+   "summary": "Cleans messy sales, stock and operations exports and builds revenue, turnover, fulfilment and cost KPIs.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep073-replay",
+   "name": "Order Recording & Replay",
+   "category": "client",
+   "status": "build",
+   "featured": false,
+   "summary": "Records orders and fills so a replay after a reconnect never doubles a position, with an audit export.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep073-mt5",
+   "name": "MT5 Order Safety Module",
+   "category": "client",
+   "status": "build",
+   "featured": false,
+   "summary": "An MQL5 guard that blocks duplicate and oversized orders and logs each rejection.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep073-ibkr",
+   "name": "IBKR Bot Verifier",
+   "category": "client",
+   "status": "build",
+   "featured": false,
+   "summary": "Takes a simulated bot from signal to order through a broker disconnect and reconnect, with no duplicate fills.",
+   "url": "",
+   "cta": ""
+  },
+  {
+   "id": "ep050",
+   "name": "Distribution Engine",
+   "category": "platform",
+   "status": "build",
+   "featured": false,
+   "summary": "A 37-node pipeline from demand discovery through content and distribution to lead capture.",
+   "url": "projects/distribution-engine/index.html",
+   "cta": "See the engine"
+  }
+ ]
+}
