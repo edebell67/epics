@@ -1,0 +1,175 @@
+<!--
+  module_01_workflow/index.html — standalone M01 workflow mapping shell
+
+  VERSION HISTORY
+  v1.0.0 · 2026-09-07 · Initial standalone module: local input, interactive map, inspector and exports.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M01 · Workflow Mapper</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">↗</div>
+        <div>
+          <div class="brand-name">WORKFLOW MAPPER</div>
+          <div class="brand-sub">EP056 · Module 01 · Understand the work</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-chip"><span class="status-dot"></span><span id="save-state">Local workspace</span></span>
+        <button class="button ghost" id="export-json-top">Export JSON</button>
+        <button class="button primary" id="generate-top">Generate workflow <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <nav class="sidebar" aria-label="Module navigation">
+        <div class="side-kicker">M01 / STANDALONE</div>
+        <a class="nav-link" href="#project"><span class="nav-index">00</span>Project presentation</a>
+        <a class="nav-link active" href="#input"><span class="nav-index">01</span>Input &amp; generate</a>
+        <a class="nav-link" href="#map"><span class="nav-index">02</span>Workflow map</a>
+        <a class="nav-link" href="#sources"><span class="nav-index">03</span>Sources</a>
+        <a class="nav-link" href="#exports"><span class="nav-index">04</span>Exports</a>
+        <div class="sidebar-rule"></div>
+        <div class="side-kicker">ABOUT THIS MODULE</div>
+        <p class="sidebar-note">Map how one internal process works today. Every claim remains editable and linked to the notes that produced it.</p>
+        <p class="sidebar-note subtle">No live integrations. No revenue scoring. No fabricated map on failed input.</p>
+        <div class="sidebar-bottom">
+          <span class="schema-label">PACKAGE</span>
+          <code>WorkflowPackage v1</code>
+        </div>
+      </nav>
+
+      <main class="workspace">
+        <section id="project" class="screen-section" aria-labelledby="project-heading">
+          <div class="section-heading compact"><div><div class="eyebrow">PROJECT BRIEF / PRESENTATION / MAP</div>
+          <h2 id="project-heading">Start with the project brief.</h2><p class="section-sub">Generate a project-specific presentation and policy draft. Review the policy, then use it to generate the delivery map. Uploaded briefs are processed in this browser.</p></div>
+          <button class="button ghost" type="button" id="project-example">Load synthetic brief example</button></div>
+          <div class="input-grid">
+            <label class="field"><span class="field-label">Project name <span class="optional">optional</span></span><input id="project-name" maxlength="120" placeholder="Uses the brief title if left blank"></label>
+            <label class="field"><span class="field-label">Load brief <span class="optional">PDF, TXT or Markdown</span></span><input id="project-file" type="file" accept=".pdf,application/pdf,.txt,.md,text/plain,text/markdown"></label>
+            <label class="field wide-field"><span class="field-label">Project brief</span><textarea id="project-brief" rows="8" maxlength="100000" placeholder="Paste the client brief, including required deliverables, constraints and acceptance criteria."></textarea></label>
+          </div>
+          <div class="heading-actions" style="margin-top:16px;flex-wrap:wrap">
+            <button class="button primary" type="button" id="project-generate">Generate project presentation</button>
+            <button class="button ghost" type="button" id="project-map" disabled>Open delivery map</button>
+            <button class="button ghost" type="button" id="project-html" disabled>Download HTML</button>
+            <button class="button ghost" type="button" id="project-notes" disabled>Download policy TXT</button>
+            <button class="button ghost" type="button" id="project-regular" hidden>Return to my saved workspace</button>
+          </div>
+          <p class="section-sub" id="project-status" role="status" aria-live="polite"></p>
+          <iframe id="project-preview" title="Generated project presentation" sandbox hidden style="display:none;width:100%;height:clamp(480px,72vh,820px);border:0;border-radius:12px"></iframe>
+          <details id="project-policy-panel" hidden style="margin-top:20px">
+            <summary>Review and edit the proposed delivery policy</summary>
+            <p class="section-sub">The map reads exactly this text. The policy is a draft, not an approved client document.</p>
+            <label class="field"><span class="field-label">Delivery policy</span><textarea id="project-policy" rows="16" maxlength="100000" spellcheck="false"></textarea></label>
+          </details>
+        </section>
+        <section id="input" class="screen-section intro-section">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">FIRST RELEASE · SOURCE TO MAP</div>
+              <h1>See the work as it happens.</h1>
+              <p class="lede">Paste the notes for one process. The mapper turns them into a reviewable sequence of activities, decisions, hand-offs and deliverables.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button ghost" id="load-sample">Load enquiry → quotation sample</button>
+              <button class="button ghost" id="clear-input">Clear</button>
+            </div>
+          </div>
+
+          <div id="error-banner" class="alert error" role="alert" hidden></div>
+          <div id="success-banner" class="alert success" role="status" hidden></div>
+
+          <div class="input-grid">
+            <label class="field">
+              <span class="field-label">Business name <span class="optional">optional</span></span>
+              <input id="business-name" maxlength="120" placeholder="e.g. Northstar Business Services">
+            </label>
+            <label class="field">
+              <span class="field-label">Process name</span>
+              <input id="process-name" maxlength="160" placeholder="e.g. Enquiry to quotation" required>
+            </label>
+            <label class="field file-field">
+              <span class="field-label">Load source notes <span class="optional">PDF, TXT or Markdown</span></span>
+              <input id="source-file" type="file" accept=".pdf,application/pdf,.txt,.md,text/plain,text/markdown">
+            </label>
+            <label class="field wide-field">
+              <span class="field-label">Process notes <span class="required">required</span></span>
+              <textarea id="source-text" rows="12" maxlength="100000" placeholder="Describe the process in plain language. Numbered steps, arrows and labelled notes work well.&#10;&#10;Example:&#10;1. Receive enquiry&#10;Owner: Sales coordinator&#10;System: CRM&#10;Input: Customer request&#10;Output: Qualified enquiry&#10;&#10;2. Prepare quotation&#10;..."></textarea>
+              <span class="field-help"><span id="char-count">0</span> / 100,000 characters · labelled notes improve source traceability</span>
+            </label>
+          </div>
+          <div class="input-footer">
+            <div class="fixture-note"><span class="fixture-dot"></span><span><b>Transparent extraction.</b> This release uses a local deterministic parser. A provider adapter can be connected later without changing the package contract.</span></div>
+            <button class="button primary large" id="generate">Generate workflow <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section id="map" class="screen-section map-section">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">WORKFLOW / <span id="map-process-label">NO MAP YET</span></div>
+              <h2 id="map-title">Generate a workflow to begin.</h2>
+              <p class="section-sub" id="map-subtitle">Your process map will appear here with a linear reading order and inspectable connections.</p>
+            </div>
+            <div class="heading-actions"><a class="button ghost" id="project-map-link" href="#project">View project presentation</a><div class="map-meta" id="map-meta"></div></div>
+          </div>
+          <div id="map-empty" class="empty-state">
+            <div class="empty-graphic" aria-hidden="true"><span>01</span><span>→</span><span>02</span><span>→</span><span>03</span></div>
+            <p>Nothing is hidden behind the map. Generate from notes, then click any step to see its evidence and assumptions.</p>
+          </div>
+          <div id="workflow-canvas" class="workflow-canvas" hidden></div>
+          <div id="connections-panel" class="connections-panel" hidden>
+            <div class="subsection-heading"><h3>Connections &amp; branches</h3><span class="subtle">Control flow is separate from data flow.</span></div>
+            <div id="connections-list" class="connections-list"></div>
+          </div>
+          <div id="questions-panel" class="questions-panel" hidden>
+            <div class="subsection-heading"><h3>Questions still open</h3><span class="subtle">Unknown is a useful result.</span></div>
+            <ul id="questions-list"></ul>
+          </div>
+        </section>
+
+        <section id="sources" class="screen-section sources-section">
+          <div class="section-heading compact">
+            <div><div class="eyebrow">PROVENANCE / SOURCE NOTES</div><h2>What the map came from.</h2><p class="section-sub">The original notes stay inside the package. Select a source paragraph to inspect its locator and linked claims.</p></div>
+          </div>
+          <div id="sources-empty" class="empty-state small"><p>Generate a workflow to see source paragraphs here.</p></div>
+          <div id="sources-list" class="sources-list" hidden></div>
+        </section>
+
+        <section id="exports" class="screen-section exports-section">
+          <div class="section-heading compact">
+            <div><div class="eyebrow">PORTABLE OUTPUTS</div><h2>Take the map with you.</h2><p class="section-sub">Export the exact reviewed package, or a readable summary for discussion.</p></div>
+          </div>
+          <div class="export-grid">
+            <div class="export-item"><div class="export-icon">{ }</div><div><h3>WorkflowPackage JSON</h3><p>Versioned structured record with nodes, edges, sources, decisions and unknowns.</p></div><button class="button ghost" id="export-json">Download JSON</button></div>
+            <div class="export-item"><div class="export-icon">≡</div><div><h3>Readable Markdown</h3><p>Process walkthrough with fields, evidence links, assumptions and open questions.</p></div><button class="button ghost" id="export-markdown">Download Markdown</button></div>
+            <div class="export-item"><div class="export-icon">↺</div><div><h3>Import reviewed package</h3><p>Reopen a JSON package produced by this module and continue editing it locally.</p></div><label class="button ghost file-button">Choose JSON<input id="import-json" type="file" accept="application/json,.json"></label></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="inspector" aria-label="Workflow detail inspector">
+        <div class="inspector-header"><div class="eyebrow">DETAIL INSPECTOR</div><span id="inspector-kind" class="mini-status">SELECT A STEP</span></div>
+        <div id="inspector-empty" class="inspector-empty"><div class="inspector-mark">⌁</div><h2>Inspect the work.</h2><p>Select an activity, decision or connection to see its inputs, outputs, owner, system, evidence and unknowns.</p></div>
+        <div id="inspector-content" hidden></div>
+      </aside>
+    </div>
+    <footer class="statusbar"><span id="status-message">Ready for process notes.</span><span id="package-status">No package saved</span></footer>
+  </div>
+  <script src="document-input.js"></script>
+  <script src="workflow-detail.js"></script>
+  <script src="project-presentation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
