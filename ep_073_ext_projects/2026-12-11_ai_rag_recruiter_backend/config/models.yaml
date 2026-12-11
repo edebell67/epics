@@ -1,0 +1,31 @@
+# Model used at every AI call site. Change a model here, nowhere else.
+# Prices: USD per 1M tokens from api-docs.deepseek.com/quick_start/pricing
+# (checked 2026-12-11). Peak = 01:00-04:00 and 06:00-10:00 UTC Mon-Fri;
+# off-peak is half. Embeddings: Vertex AI, USD per 1,000 input characters.
+#
+# Note: the brief names "DeepSeek V3". V3 is retired on the DeepSeek API; its
+# successor deepseek-v4-pro is used for ranking. Swap to deepseek-flash below
+# to cut ranking cost about 4x.
+
+call_sites:
+  brief_extract:    { provider: deepseek, model: deepseek-flash,   max_tokens: 600,  temperature: 0.0 }
+  followup_wording: { provider: deepseek, model: deepseek-flash,   max_tokens: 80,   temperature: 0.3 }
+  ranking:          { provider: deepseek, model: deepseek-v4-pro,  max_tokens: 1800, temperature: 0.0 }
+  reminder_copy:    { provider: deepseek, model: deepseek-flash,   max_tokens: 120,  temperature: 0.4 }
+  embed_query:      { provider: vertex,   model: text-embedding-005, task_type: RETRIEVAL_QUERY }
+  embed_document:   { provider: vertex,   model: text-embedding-005, task_type: RETRIEVAL_DOCUMENT }
+
+prices:
+  deepseek-flash:     { cache_hit: 0.006, cache_miss: 0.30, output: 1.20, offpeak_factor: 0.5 }
+  deepseek-v4-pro:    { cache_hit: 0.044, cache_miss: 1.32, output: 3.96, offpeak_factor: 0.5 }
+  text-embedding-005: { per_1k_chars: 0.000025 }
+
+peak_hours_utc: [[1, 4], [6, 10]]   # Mon-Fri only
+
+limits:
+  max_followup_questions: 6         # per brief
+  max_ai_calls_per_message: 6       # hard stop incl. JSON retries
+  retrieve_min: 30
+  retrieve_max: 50
+  shortlist_size: 10
+  embed_batch_size: 250             # Vertex max instances per request

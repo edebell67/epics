@@ -1,0 +1,52 @@
+# Render Blueprint: Dashboard > New > Blueprint > repo edebell67/epics,
+# Blueprint path: ep_073_ext_projects/2026-12-11_ai_rag_recruiter_backend/render.yaml
+# Creates the database, the API and the 15-minute reminder cron.
+# Keys marked sync:false are asked for in the Render dashboard (values from .env.example).
+databases:
+  - name: ai-recruiter-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+
+envVarGroups:
+  - name: ai-recruiter
+    envVars:
+      - { key: AI_MODE, value: auto }
+      - { key: DEEPSEEK_API_KEY, sync: false }
+      - { key: GCP_PROJECT, sync: false }
+      - { key: GCP_REGION, value: europe-west2 }
+      - { key: GCP_SERVICE_ACCOUNT_JSON, sync: false }
+      - { key: SUPABASE_JWT_SECRET, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_ANNUAL_PRICE_ID, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }
+      - { key: APP_URL, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+
+services:
+  - type: web
+    name: ai-recruiter-api
+    runtime: python
+    rootDir: ep_073_ext_projects/2026-12-11_ai_rag_recruiter_backend
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m scripts.init_db --seed 500 && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: ai-recruiter
+      - key: DATABASE_URL
+        fromDatabase: { name: ai-recruiter-db, property: connectionString }
+
+  - type: cron
+    name: ai-recruiter-reminders
+    runtime: python
+    rootDir: ep_073_ext_projects/2026-12-11_ai_rag_recruiter_backend
+    region: frankfurt
+    schedule: "*/15 * * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.reminders
+    envVars:
+      - fromGroup: ai-recruiter
+      - key: DATABASE_URL
+        fromDatabase: { name: ai-recruiter-db, property: connectionString }

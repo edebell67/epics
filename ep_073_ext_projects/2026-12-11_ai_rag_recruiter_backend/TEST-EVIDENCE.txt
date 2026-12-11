@@ -1,0 +1,45 @@
+AI recruiter backend - test evidence
+Run: 2026-12-11 17:32 UTC | Postgres 16 + pgvector 0.6.0 | Python 3.13.18 | AI_MODE=fake
+
+== pytest (14 tests) ==
+tests/test_backend.py::test_tables_are_append_only[update events set event_type='x'] PASSED [  7%]
+tests/test_backend.py::test_tables_are_append_only[delete from events] PASSED [ 14%]
+tests/test_backend.py::test_tables_are_append_only[update candidates set full_name='x'] PASSED [ 21%]
+tests/test_backend.py::test_tables_are_append_only[delete from ai_calls] PASSED [ 28%]
+tests/test_backend.py::test_tables_are_append_only[truncate events] PASSED [ 35%]
+tests/test_backend.py::test_full_pipeline_returns_top10_from_real_pool PASSED [ 42%]
+tests/test_backend.py::test_code_picks_followup_field_and_caps_at_six PASSED [ 50%]
+tests/test_backend.py::test_ai_call_budget_per_message PASSED            [ 57%]
+tests/test_backend.py::test_ranking_drops_invented_ids PASSED            [ 64%]
+tests/test_backend.py::test_ignored_candidates_are_excluded PASSED       [ 71%]
+tests/test_backend.py::test_lapsed_account_is_read_only PASSED           [ 78%]
+tests/test_backend.py::test_webhook_signature_idempotency_and_ordering PASSED [ 85%]
+tests/test_backend.py::test_connection_sequence_is_enforced PASSED       [ 92%]
+tests/test_backend.py::test_reminder_rules_and_dedupe PASSED             [100%]
+============================== 14 passed in 1.47s ==============================
+
+== Fresh build: init_db --seed 500, check_connections ==
+schema created / seeded 500 candidates / re-run skips (idempotent)
+Database OK pgvector 0.6.0; other providers 'not configured' until .env is filled
+
+== 15 test briefs end to end (scripts.run_test_briefs) ==
+Senior backend, London fintech         retrieved=34 top10=10 calls=9 cost=$0.00327  top: Lead Backend Engineer, insurance (100)
+Remote frontend React                  retrieved=50 top10=10 calls=9 cost=$0.00414  top: Senior Frontend Engineer, a SaaS scale-up (100)
+Data engineer Manchester               retrieved=50 top10=10 calls=9 cost=$0.00411  top: Senior Data Engineer, fintech (100)
+DevOps lead                            retrieved=31 top10=10 calls=9 cost=$0.00304  top: Lead DevOps Engineer, an agency (100)
+Junior full stack Bristol              retrieved=50 top10=10 calls=9 cost=$0.00423  top: Junior Full Stack Engineer, e-commerce (97)
+ML engineer                            retrieved=40 top10=10 calls=4 cost=$0.00372  top: Senior Machine Learning Engineer, fintech (95)
+Product manager Leeds                  retrieved=37 top10=10 calls=15 cost=$0.00356  top: Senior Product Manager, a marketplace start-up (100)
+Sales manager Birmingham               retrieved=50 top10=10 calls=11 cost=$0.00412  top: Mid Sales Manager, an agency (99)
+Accountant Xero                        retrieved=48 top10=10 calls=3 cost=$0.00398  top: Mid Accountant, a SaaS scale-up (97)
+Marketing SEO remote                   retrieved=31 top10=10 calls=11 cost=$0.00300  top: Senior Marketing Manager, a SaaS scale-up (89)
+Go backend Edinburgh                   retrieved=50 top10=10 calls=11 cost=$0.00421  top: Senior Backend Engineer, an agency (100)
+GCP data platform                      retrieved=43 top10=10 calls=4 cost=$0.00378  top: Lead Data Engineer, a marketplace start-up (100)
+Vague brief (tests follow-ups)         retrieved=40 top10=10 calls=15 cost=$0.00358  top: Senior Backend Engineer, health tech (100)
+Tight budget, high bar                 retrieved= 9 top10= 9 calls=3 cost=$0.00157  top: Senior Full Stack Engineer, the public sector (59)
+Next.js agency                         retrieved=43 top10=10 calls=11 cost=$0.00388  top: Senior Full Stack Engineer, fintech (100)
+
+15 briefs, average $0.00361 per brief, $0.36 per 100 briefs
+
+Costs above are priced at DeepSeek official rates from token counts estimated in fake mode.
+Re-run with live keys for measured costs.

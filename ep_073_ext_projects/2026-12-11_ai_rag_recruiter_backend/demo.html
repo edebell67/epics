@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  epics/ep_073_ext_projects/2026-12-11_ai_rag_recruiter_backend/demo.html — Standalone interactive demo of the AI recruiter shortlist pipeline (SQL filter -> pgvector -> DeepSeek ranking) with per-call cost.
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-11 · Initial version: brief form with presets, filter relaxation, ranked top 10 with fit/why/gaps, itemised cost per brief at DeepSeek official rates.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Recruiter Shortlist Pipeline — Independent Practice Demo</title>
+<meta name="claude:search" content="An interactive demo of an AI recruiter's shortlist pipeline. Set a hiring brief, run it, and watch SQL filtering, vector search and AI ranking narrow a candidate pool to a top 10 with fit scores, reasons and gaps, plus the cost of each call. Clean editorial layout in white and ultramarine.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#9a9db0);--line:light-dark(#e3e4ea,#262838);--soft:light-dark(#f4f5f8,#161827);--acc:light-dark(#1d2bd8,#8b95ff);--acc2:light-dark(#e8eafe,#1e2250);--warn:light-dark(#a2470f,#f0a36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 18px}
+header p{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
+</style>
+<header class="wrap">
+  <h1>Employer brief to top 10 for about a third of a US cent</h1>
+  <p><strong>Independent practice demo</strong> with synthetic data, not commissioned work. Set a brief and run it. Code filters the pool in SQL, vector search keeps the closest 30–50, then a DeepSeek model ranks the top 10 and explains each one. The cost of every call is itemised at DeepSeek's official rates.</p>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding-bottom:28px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px}
+.check input{width:20px;min-height:20px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{border:0;background:none;color:var(--acc);text-decoration:underline;padding:4px 2px;cursor:pointer;font-size:14px}
+.run{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:600;cursor:pointer;min-height:48px}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:600px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{border-top:3px solid var(--line);padding-top:8px;transition:border-color .3s}
+.st.on{border-color:var(--acc)}
+.st b{display:block;font-family:Spectral,serif;font-size:34px;line-height:1}
+.st span{font-size:13px;color:var(--mute)}
+.funnel{display:grid;gap:5px;margin-bottom:22px}
+.bar{height:10px;border-radius:5px;background:var(--acc);transition:width .6s ease;width:0}
+.bar.b2{opacity:.65}.bar.b3{opacity:.4}
+.relax{font-size:14px;color:var(--warn);margin:-10px 0 16px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li.c{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fit{font-family:Spectral,serif;font-size:28px;line-height:1;color:var(--acc)}
+.fit small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.nm{font-weight:600}.hd{color:var(--mute);font-size:14px}
+.why{margin:4px 0 0;font-size:15px}
+.gaps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.gaps span{font-size:13px;background:var(--acc2);border-radius:6px;padding:2px 8px}
+.empty{color:var(--mute);padding:30px 0}
+</style>
+<section class="wrap app" aria-label="Pipeline demo">
+  <form id="f">
+    <div class="presets" aria-label="Example briefs"><span class="note">Try:</span></div>
+    <label>Role<select id="role"></select></label>
+    <label>Seniority<select id="sen"><option value="">Any</option><option>junior</option><option>mid</option><option selected>senior</option><option>lead</option></select></label>
+    <div><div style="font-size:14px;font-weight:500;margin-bottom:6px">Must-have skills</div><div class="chips" id="skills"></div></div>
+    <div class="row2">
+      <label>Location<select id="loc"></select></label>
+      <label>Work mode<select id="mode"><option>hybrid</option><option>onsite</option><option>remote</option></select></label>
+    </div>
+    <div class="row2">
+      <label>Min years<input id="yrs" type="number" min="0" max="30" value="6"></label>
+      <label>Max salary £k<input id="sal" type="number" min="20" max="250" value="95"></label>
+    </div>
+    <label class="check"><input id="rtw" type="checkbox" checked>UK right to work required</label>
+    <label class="check"><input id="peak" type="checkbox">Price at peak hours (2× off-peak)</label>
+    <button class="run" type="submit">Run shortlist</button>
+    <p class="note" style="margin:0">Sample data: 400 generated UK profiles. The pipeline runs in your browser with the same rules as the backend. The ranking and embeddings are deterministic stand-ins, priced from token counts.</p>
+  </form>
+
+  <div>
+    <div class="stages">
+      <div class="st" id="s0"><b id="n0">400</b><span>in the pool</span></div>
+      <div class="st" id="s1"><b id="n1">–</b><span>pass SQL filters</span></div>
+      <div class="st" id="s2"><b id="n2">–</b><span>kept by vector search</span></div>
+      <div class="st" id="s3"><b id="n3">–</b><span>ranked shortlist</span></div>
+    </div>
+    <div class="funnel" aria-hidden="true"><div class="bar" id="b1"></div><div class="bar b2" id="b2"></div><div class="bar b3" id="b3"></div></div>
+    <p class="relax" id="relax" hidden></p>
+    <ol id="list"><li class="empty">Run a brief to see the shortlist.</li></ol>
+  </div>
+</section>
+
+<style>
+.cost{background:var(--acc);color:#fff;padding:38px 0}
+.cost h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:start;margin-top:18px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Spectral,serif;font-size:clamp(44px,7vw,72px);line-height:1}
+.cost p{margin:8px 0 0;opacity:.9}
+.crow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 84px;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:15px;align-items:center}
+.crow i{font-style:normal;opacity:.8;font-size:13px}
+.cbar{height:8px;background:rgba(255,255,255,.9);border-radius:4px}
+.crow em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+</style>
+<section class="cost" aria-label="Cost">
+  <div class="wrap">
+    <h2>Cost of this brief</h2>
+    <div class="cgrid">
+      <div>
+        <div class="big" id="tot">–</div>
+        <p id="per100">Run a brief to price it.</p>
+        <p class="note" style="color:#fff;opacity:.8">DeepSeek prices per 1M tokens, checked 11 Dec 2026. Flash: $0.30 in, $1.20 out. V4 Pro: $1.32 in, $3.96 out. Off-peak is half. text-embedding-005: $0.000025 per 1k characters.</p>
+      </div>
+      <div id="calls"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{padding:40px 0 56px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{font-size:17px;margin:0 0 6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.steps code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
+</style>
+<section class="wrap how">
+  <h2>What the AI is and isn't allowed to do</h2>
+  <div class="steps">
+    <div><h3>Code makes every decision</h3><p>SQL filters, the follow-up question to ask, reminder timing and connection status changes are all in code. The AI only extracts fields, words questions and ranks a list it was given.</p></div>
+    <div><h3>The AI never reads the database</h3><p>Ranking gets 30–50 candidates as compact JSON. Any id it returns that wasn't in that list is dropped before the shortlist is saved.</p></div>
+    <div><h3>Every call is logged and priced</h3><p>Model, cache hits and misses, output tokens, peak flag and USD per call go to <code>ai_calls</code>. The <code>brief_costs</code> view gives the total per brief.</p></div>
+  </div>
+</section>
+
+<script>
+{
+const ROLES={"Backend Engineer":["python","django","fastapi","postgres","aws","docker","go","kubernetes","sql"],"Frontend Engineer":["react","next.js","typescript","figma","node"],"Full Stack Engineer":["react","typescript","node","postgres","aws","python","next.js"],"Data Engineer":["python","sql","dbt","airflow","gcp","postgres"],"DevOps Engineer":["aws","terraform","kubernetes","docker","gcp","azure"],"Machine Learning Engineer":["python","pytorch","machine learning","gcp","sql","docker"],"Product Manager":["product management","sql","figma","hubspot"],"Sales Manager":["sales","salesforce","hubspot"],"Accountant":["accounting","xero","excel"],"Marketing Manager":["marketing","seo","hubspot","excel"]};
+const CITIES=["London","London","London","Manchester","Leeds","Bristol","Birmingham","Edinburgh","Glasgow","Cardiff"];
+const FIRST=["Amelia","Oliver","Priya","James","Sofia","Kwame","Hannah","Tom","Aisha","Daniel","Chloe","Ravi","Emily","Luca","Grace","Ben","Zara","Sam","Ella","Josh","Nadia","Ollie"];
+const LAST=["Smith","Patel","Jones","Okafor","Williams","Khan","Brown","Taylor","Nowak","Evans","Murphy","Chen","Hughes","Ali","Walker","Reid","Silva","Wright","Begum","Clarke"];
+const SECT=["fintech","e-commerce","health tech","a SaaS scale-up","a logistics firm","an agency","the public sector","a marketplace start-up","insurance","energy"];
+const WINS=["Led a team of 4.","Shipped a payments platform.","Cut infra cost 30%.","Built a data warehouse from scratch.","Mentors juniors.","Grew pipeline 2x in a year.","Owned a product line end to end."];
+let s=7;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)], ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const DIM=768;
+const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const embed=t=>{const v=new Float32Array(DIM),w=t.toLowerCase().match(/[a-z0-9.+#]+/g)||[];[...w,...w.slice(1).map((x,i)=>w[i]+" "+x)].forEach(k=>{const h=hash(k);v[h%DIM]+=(h>>12)&1?1:-1});let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
+const pool=Array.from({length:400},(_,i)=>{const [role,sk]=pick(Object.entries(ROLES)),y=ri(1,16),sen=y<3?"junior":y<6?"mid":y<11?"senior":"lead",k=Math.min(sk.length,ri(2,5)),skills=[...new Set(Array.from({length:k},()=>pick(sk)))].sort(),sector=pick(SECT),city=pick(CITIES),base={junior:32,mid:50,senior:72,lead:95}[sen];const c={id:"c"+i,name:pick(FIRST)+" "+pick(LAST),role,headline:`${sen[0].toUpperCase()+sen.slice(1)} ${role}, ${sector}`,city,remote:rnd()<.45,rtw:rnd()<.88,years:y,sen,salary:(base+ri(-6,12))*1000,skills,summary:`${role} with ${y} years' experience in ${sector}. Works mainly with ${skills.join(", ")}. Based in ${city}. ${pick(WINS)}`};c.vec=embed(`${c.headline}. ${c.summary} Skills: ${skills.join(", ")}`);return c});
+
+const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+$("role").innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");
+$("loc").innerHTML=[...new Set(CITIES)].map(c=>`<option>${c}</option>`).join("");
+let chosen=new Set(["python","postgres"]);
+const drawChips=()=>{const all=[...new Set(Object.values(ROLES).flat())];$("skills").innerHTML=ROLES[$("role").value].concat(all.filter(x=>!ROLES[$("role").value].includes(x)&&chosen.has(x))).map(k=>`<button type="button" class="chip" aria-pressed="${chosen.has(k)}" data-k="${esc(k)}">${esc(k)}</button>`).join("")};
+$("skills").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;chosen.has(k)?chosen.delete(k):chosen.add(k);drawChips()});
+$("role").addEventListener("change",()=>{chosen=new Set(ROLES[$("role").value].slice(0,2));drawChips()});
+
+const PRESETS=[["Senior backend, London","Backend Engineer","senior",["python","postgres"],"London","hybrid",6,95,true],["Remote React","Frontend Engineer","mid",["react","typescript"],"London","remote",3,65,false],["Data eng, Manchester","Data Engineer","senior",["dbt","airflow"],"Manchester","hybrid",4,75,true],["Tight budget, high bar","Backend Engineer","lead",["python","aws","kubernetes"],"London","onsite",12,60,true]];
+document.querySelector(".presets").insertAdjacentHTML("beforeend",PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join(""));
+document.querySelector(".presets").addEventListener("click",e=>{const i=e.target.dataset.i;if(i==null)return;const p=PRESETS[i];$("role").value=p[1];$("sen").value=p[2];chosen=new Set(p[3]);$("loc").value=p[4];$("mode").value=p[5];$("yrs").value=p[6];$("sal").value=p[7];$("rtw").checked=p[8];drawChips();run()});
+
+const RELAX=[["years_tolerance_3","minimum years lowered by 3"],["salary_plus_15pct","salary cap raised 15%"],["any_must_have_or_title","must-have skill filter dropped"],["any_location","location filter dropped"]];
+const filter=(b,rx)=>pool.filter(c=>(rx.has("any_must_have_or_title")||!b.skills.length||b.skills.some(k=>c.skills.includes(k)))&&(rx.has("any_location")||(b.mode==="remote"?c.remote:(c.city===b.loc||c.remote)))&&c.years>=Math.max(0,b.yrs-(rx.has("years_tolerance_3")?3:1))&&c.salary<=b.sal*(rx.has("salary_plus_15pct")?1.15:1)&&(!b.rtw||c.rtw));
+const dot=(a,b)=>{let t=0;for(let i=0;i<DIM;i++)t+=a[i]*b[i];return t};
+const tok=x=>Math.ceil(JSON.stringify(x).length/4);
+const P={flash:{i:.30,o:1.20,n:"deepseek-flash"},pro:{i:1.32,o:3.96,n:"deepseek-v4-pro"}};
+
+function run(){
+  const b={role:$("role").value,sen:$("sen").value,skills:[...chosen],loc:$("loc").value,mode:$("mode").value,yrs:+$("yrs").value||0,sal:(+$("sal").value||0)*1000,rtw:$("rtw").checked};
+  const rx=[];let passed=filter(b,new Set(rx));
+  while(passed.length<30&&rx.length<RELAX.length){rx.push(RELAX[rx.length][0]);passed=filter(b,new Set(rx))}
+  const qtext=`${b.role}. ${b.sen}. skills: ${b.skills.join(", ")}`,q=embed(qtext);
+  const kept=passed.map(c=>({c,sim:dot(q,c.vec)})).sort((x,y)=>y.sim-x.sim).slice(0,50);
+  const ranked=kept.map(({c,sim})=>{const have=b.skills.filter(k=>c.skills.includes(k)),miss=b.skills.filter(k=>!c.skills.includes(k));let sc=45+Math.round(40*have.length/Math.max(1,b.skills.length))+Math.min(10,Math.max(0,c.years-b.yrs)*2)+(c.role===b.role?12:-10)+(b.sen&&c.sen===b.sen?4:0)-12*miss.length;if(c.salary>b.sal)sc-=6;if(b.mode!=="remote"&&c.city!==b.loc)sc-=4;const gaps=miss.map(m=>"No "+m);if(c.salary>b.sal)gaps.push(`Asks £${c.salary/1000}k`);if(c.years<b.yrs)gaps.push(`${c.years} yrs, below ${b.yrs}`);if(c.role!==b.role)gaps.push(`Background is ${c.role}`);return{c,sim,fit:Math.max(0,Math.min(100,sc)),why:`${c.years} years, ${c.sen}, ${c.city}${c.remote?" (open to remote)":""}. Matches ${have.join(", ")||"no must-haves"}. ${c.summary.split(". ").pop()}`,gaps:gaps.slice(0,4)}}).sort((x,y)=>y.fit-x.fit).slice(0,10);
+
+  [["n1",passed.length],["n2",kept.length],["n3",ranked.length]].forEach(([id,v],i)=>{$(id).textContent=v;$("s"+(i+1)).classList.add("on")});
+  $("b1").style.width=(passed.length/400*100)+"%";$("b2").style.width=(kept.length/400*100)+"%";$("b3").style.width=(ranked.length/400*100)+"%";
+  const rel=$("relax");rel.hidden=!rx.length;rel.textContent=rx.length?`Fewer than 30 passed, so these were relaxed in order: ${rx.map(r=>RELAX.find(x=>x[0]===r)[1]).join("; ")}. Right to work is never relaxed.`+(kept.length<30?` Still only ${kept.length}: the brief is too tight for this pool.`:""):"";
+  $("list").innerHTML=ranked.length?ranked.map(r=>`<li class="c"><div class="fit">${r.fit}<small>fit</small></div><div><div class="nm">${esc(r.c.name)}</div><div class="hd">${esc(r.c.headline)} · similarity ${r.sim.toFixed(2)}</div><p class="why">${esc(r.why)}</p>${r.gaps.length?`<div class="gaps">${r.gaps.map(g=>`<span>${esc(g)}</span>`).join("")}</div>`:""}</div></li>`).join(""):`<li class="empty">No candidates match. Loosen the brief.</li>`;
+
+  const peak=$("peak").checked,f=peak?1:.5;
+  const rankIn=tok({k:10,brief:b,candidates:kept.map(({c})=>({id:c.id,headline:c.headline,years:c.years,seniority:c.sen,location:c.city,remote_ok:c.remote,skills:c.skills,summary:c.summary}))})+180;
+  const rankOut=tok({top:ranked.map(r=>({candidate_id:r.c.id,fit_score:r.fit,why:r.why,gaps:r.gaps}))});
+  const usd=(m,i,o)=>(i*P[m].i+o*P[m].o)/1e6*f;
+  const calls=[["Brief extraction ×4",P.flash.n,usd("flash",4*190,4*20),`${4*190} in / ${4*20} out`],["Follow-up wording ×3",P.flash.n,usd("flash",3*100,3*16),`${3*100} in / ${3*16} out`],["Query embedding","text-embedding-005",qtext.length/1000*0.000025,`${qtext.length} chars`],["Ranking "+kept.length+" candidates",P.pro.n,usd("pro",rankIn,rankOut),`${rankIn.toLocaleString()} in / ${rankOut} out`]];
+  const tot=calls.reduce((a,c)=>a+c[2],0),max=Math.max(...calls.map(c=>c[2]));
+  $("tot").textContent="$"+tot.toFixed(4);
+  $("per100").textContent=`$${(tot*100).toFixed(2)} for 100 briefs a month, ${peak?"peak":"off-peak"} pricing. Ranking is ${Math.round(calls[3][2]/tot*100)}% of the cost.`;
+  $("calls").innerHTML=calls.map(c=>`<div class="crow"><div>${esc(c[0])}<br><i>${esc(c[1])} · ${esc(c[3])}</i></div><div class="cbar" style="width:${Math.max(2,c[2]/max*100)}%"></div><em>$${c[2].toFixed(5)}</em></div>`).join("");
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();run()});
+$("peak").addEventListener("change",run);
+drawChips();run();
+}
+</script>
+</body>
