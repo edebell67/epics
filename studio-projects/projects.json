@@ -11,7 +11,8 @@
   "live": "Live demo",
   "prototype": "Prototype",
   "waitlist": "Waitlist",
-  "build": "In build"
+  "build": "In build",
+  "analysis": "Solution proposal"
  },
  "projects": [
   {
@@ -263,6 +264,66 @@
    "summary": "A 37-node pipeline from demand discovery through content and distribution to lead capture.",
    "url": "projects/distribution-engine/index.html",
    "cta": "See the engine"
+  },
+  {
+   "id": "sp-sales-crm-with-an-ai-assistant",
+   "name": "Sales CRM with an AI assistant for a property developer",
+   "category": "client",
+   "status": "analysis",
+   "featured": false,
+   "summary": "Two sales pipelines, an official WhatsApp line and a Spanish AI assistant that answers only from the approved price sheet, mapped from brief to tested processes.",
+   "url": "studio-projects/sales-crm-with-an-ai-assistant-for-a-property-developer/index.html",
+   "cta": "See the analysis"
+  },
+  {
+   "id": "sp-order-and-lifecycle-messaging-",
+   "name": "Order and lifecycle messaging for an online pet food brand",
+   "category": "client",
+   "status": "analysis",
+   "featured": false,
+   "summary": "Order updates, abandoned-cart and win-back messages by email and WhatsApp for a Shopify store, mapped from brief to tested processes.",
+   "url": "studio-projects/order-and-lifecycle-messaging-for-an-online-pet-food-brand/index.html",
+   "cta": "See the analysis"
+  },
+  {
+   "id": "sp-casework-crm-and-task-control-",
+   "name": "Casework CRM and task control for a consultancy",
+   "category": "client",
+   "status": "analysis",
+   "featured": false,
+   "summary": "A spreadsheet CRM turned into a client, case and task system with deadlines, reminders and reporting, mapped from brief to tested processes.",
+   "url": "studio-projects/casework-crm-and-task-control-for-a-consultancy/index.html",
+   "cta": "See the analysis"
+  },
+  {
+   "id": "sp-membership-community-customer-",
+   "name": "Customer engagement automation for a membership community",
+   "category": "client",
+   "status": "analysis",
+   "featured": false,
+   "summary": "Day-to-day engagement for a membership community: inbox watching, drafted replies, follow-ups and reporting, mapped from brief to tested processes.",
+   "url": "studio-projects/membership-community-customer-engagement/index.html",
+   "cta": "See the analysis"
+  },
+  {
+   "id": "sp-professional-services-ai-opera",
+   "name": "AI-first operating model for a professional services firm",
+   "category": "client",
+   "status": "analysis",
+   "featured": false,
+   "summary": "An audit of recurring work across bids, projects, finance, contracting and HR, turned into an AI-first operating model with tested processes.",
+   "url": "studio-projects/professional-services-ai-operating-model/index.html",
+   "cta": "See the analysis"
+  },
+  {
+   "id": "ep073-es-assistant",
+   "name": "Spanish Sales Assistant",
+   "category": "client",
+   "status": "live",
+   "featured": false,
+   "summary": "A Spanish WhatsApp-style assistant for a property developer that answers only from the approved price sheet, books a Zoom and hands over when unsure.",
+   "url": "demos/spanish-sales-assistant/index.html",
+   "cta": "Try the assistant"
   }
  ]
 }

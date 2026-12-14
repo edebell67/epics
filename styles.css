@@ -1339,6 +1339,7 @@ a{ color: inherit; text-decoration: none; }
 .sp-tag--prototype{ color: #8FD3FF; }
 .sp-tag--waitlist{ color: #F2C46D; }
 .sp-tag--build{ color: var(--on-ink-mute); }
+.sp-tag--analysis{ color: #C7B8FF; }
 .sp-more{ margin-top: clamp(1.75rem, 3vw, 2.5rem); display: inline-flex; }
 
 /* full repository page: paper ground */
@@ -1351,6 +1352,7 @@ a{ color: inherit; text-decoration: none; }
 .sp-repo .sp-tag--prototype{ color: #1F5F8B; }
 .sp-repo .sp-tag--waitlist{ color: #8A5A00; }
 .sp-repo .sp-tag--build{ color: var(--on-paper-mute); }
+.sp-repo .sp-tag--analysis{ color: #5B3FB0; }
 .sp-controls{ display: grid; gap: 0.9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .sp-filters{ display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .sp-chip{ font: 500 0.85rem var(--body); padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-light); background: transparent; color: var(--on-paper); cursor: pointer; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }

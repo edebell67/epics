@@ -44,7 +44,7 @@ def counts() -> dict:
 
 def stats_html() -> str:
     c = counts()
-    plural = {"live": "live demos", "prototype": "prototypes", "waitlist": "on waitlist", "build": "in build"}
+    plural = {"live": "live demos", "prototype": "prototypes", "waitlist": "on waitlist", "build": "in build", "analysis": "solution proposals"}
     items = [(len(PROJECTS), "projects")] + [(c[s], plural.get(s, STATUSES[s].lower())) for s in STATUSES if c[s]]
     return "".join(f'<li><strong>{n}</strong><span class="mono">{html.escape(label)}</span></li>' for n, label in items)
 
