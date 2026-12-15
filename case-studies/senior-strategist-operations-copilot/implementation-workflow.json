@@ -1,20 +1,16 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Operations Copilot: Senior Strategist, Enterprise case study",
+  "project": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
   "context": {
-    "systems": [
-      "Microsoft 365"
-    ],
+    "systems": [],
     "languages": [],
-    "channels": [
-      "Microsoft 365"
-    ],
+    "channels": [],
     "aiTools": [],
     "ai": true,
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Operations Copilot for a mid-size UK professional services firm: An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver. Success: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK professional services firm: Month-end close takes eight days because shared-services teams re-key and chase data by email. The Operations Copilot supports: Data collection; Draft journals; Reconciliation; Close tracker. Success: Month-end close 8 days → 4 days; Re-keyed entries 1,200 a month → 150 a month; Reconciliation breaks open at day 5 90 → 15; Staff time on recurring admin 30% → 15%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -45,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for MetricEvent, Playbook, DecisionRule, WorkflowRun, Approval and SyncRecord used by every component.",
+      "summary": "Shared definitions for MetricEvent, ProcessRecord, BaselineMeasure, Playbook, DecisionRule, WorkflowRun and Approval used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: MetricEvent, Playbook, DecisionRule, WorkflowRun, Approval, SyncRecord.",
+        "Define each entity: MetricEvent, ProcessRecord, BaselineMeasure, Playbook, DecisionRule, WorkflowRun, Approval.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -112,18 +108,18 @@
         {
           "id": "F_contract.2",
           "tag": "Entity",
-          "title": "Playbook contract",
-          "summary": "Fields, ID, owner link and status values for Playbook.",
-          "code": "app/contracts.py#Playbook",
+          "title": "ProcessRecord contract",
+          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
+          "code": "app/contracts.py#ProcessRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Playbook.",
+          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for Playbook.",
-            "Write the completion test: Valid and invalid Playbook fixtures behave as expected.",
+            "Fields, ID, owner link and status values for ProcessRecord.",
+            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Playbook fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Playbook plus the result of the completion test.",
+          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
           "deps": [
             "F_contract.1"
           ],
@@ -151,18 +147,18 @@
         {
           "id": "F_contract.3",
           "tag": "Entity",
-          "title": "DecisionRule contract",
-          "summary": "Fields, ID, owner link and status values for DecisionRule.",
-          "code": "app/contracts.py#DecisionRule",
+          "title": "BaselineMeasure contract",
+          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "code": "app/contracts.py#BaselineMeasure",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for DecisionRule.",
+          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
           "steps": [
-            "Fields, ID, owner link and status values for DecisionRule.",
-            "Write the completion test: Valid and invalid DecisionRule fixtures behave as expected.",
+            "Fields, ID, owner link and status values for BaselineMeasure.",
+            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid DecisionRule fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#DecisionRule plus the result of the completion test.",
+          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
           "deps": [
             "F_contract.2"
           ],
@@ -190,18 +186,18 @@
         {
           "id": "F_contract.4",
           "tag": "Entity",
-          "title": "WorkflowRun contract",
-          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
-          "code": "app/contracts.py#WorkflowRun",
+          "title": "Playbook contract",
+          "summary": "Fields, ID, owner link and status values for Playbook.",
+          "code": "app/contracts.py#Playbook",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
+          "purpose": "Fields, ID, owner link and status values for Playbook.",
           "steps": [
-            "Fields, ID, owner link and status values for WorkflowRun.",
-            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Playbook.",
+            "Write the completion test: Valid and invalid Playbook fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
+          "test": "Valid and invalid Playbook fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Playbook plus the result of the completion test.",
           "deps": [
             "F_contract.3"
           ],
@@ -229,18 +225,18 @@
         {
           "id": "F_contract.5",
           "tag": "Entity",
-          "title": "Approval contract",
-          "summary": "Fields, ID, owner link and status values for Approval.",
-          "code": "app/contracts.py#Approval",
+          "title": "DecisionRule contract",
+          "summary": "Fields, ID, owner link and status values for DecisionRule.",
+          "code": "app/contracts.py#DecisionRule",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "purpose": "Fields, ID, owner link and status values for DecisionRule.",
           "steps": [
-            "Fields, ID, owner link and status values for Approval.",
-            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Fields, ID, owner link and status values for DecisionRule.",
+            "Write the completion test: Valid and invalid DecisionRule fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Approval fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "test": "Valid and invalid DecisionRule fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#DecisionRule plus the result of the completion test.",
           "deps": [
             "F_contract.4"
           ],
@@ -268,20 +264,59 @@
         {
           "id": "F_contract.6",
           "tag": "Entity",
-          "title": "SyncRecord contract",
-          "summary": "Fields, ID, owner link and status values for SyncRecord.",
-          "code": "app/contracts.py#SyncRecord",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
           "steps": [
-            "Fields, ID, owner link and status values for SyncRecord.",
-            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
           "deps": [
             "F_contract.5"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.7",
+          "tag": "Entity",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "steps": [
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "deps": [
+            "F_contract.6"
           ],
           "questions": [],
           "serves": [
@@ -311,7 +346,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 6
+        "setup": 7
       }
     },
     {
@@ -320,7 +355,7 @@
       "tag": "Access",
       "title": "Accounts, access and credentials",
       "code": "config/access.md · .env.example",
-      "summary": "Confirm access to Microsoft 365 and anything else in scope.",
+      "summary": "Identify every system and account in scope and confirm access.",
       "purpose": "Have working, least-privilege access to every system before building against it; keep secrets out of code.",
       "steps": [
         "List each system and account with its owner.",
@@ -333,7 +368,7 @@
       "evidence": "Access register and smoke-test output.",
       "deps": [],
       "questions": [
-        "Are there systems in use that the brief does not name?"
+        "Which systems and accounts are used today?"
       ],
       "serves": [
         "D1",
@@ -350,18 +385,18 @@
         {
           "id": "F_access.1",
           "tag": "Credential",
-          "title": "Microsoft 365 access",
-          "summary": "Account, owner, scope and secret name for Microsoft 365.",
-          "code": "config/access.md#microsoft_365",
+          "title": "Customer channels (to confirm) access",
+          "summary": "Account, owner, scope and secret name for Customer channels (to confirm).",
+          "code": "config/access.md#customer_channels_to_confirm",
           "status": "Planned",
-          "purpose": "Account, owner, scope and secret name for Microsoft 365.",
+          "purpose": "Account, owner, scope and secret name for Customer channels (to confirm).",
           "steps": [
-            "Account, owner, scope and secret name for Microsoft 365.",
-            "Write the completion test: Read-only call to Microsoft 365 succeeds.",
+            "Account, owner, scope and secret name for Customer channels (to confirm).",
+            "Write the completion test: Read-only call to Customer channels (to confirm) succeeds.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Read-only call to Microsoft 365 succeeds.",
-          "evidence": "Code at config/access.md#microsoft_365 plus the result of the completion test.",
+          "test": "Read-only call to Customer channels (to confirm) succeeds.",
+          "evidence": "Code at config/access.md#customer_channels_to_confirm plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -621,22 +656,21 @@
     {
       "id": "D2",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "test": "Owner acceptance: Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -645,24 +679,24 @@
       "lines": [
         4
       ],
-      "label": "Conversational experience for the Operations Copilot",
+      "label": "Discovery and opportunity assessment for the Operations Copilot",
       "deps": [],
       "children": [
         {
           "id": "D2.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
           "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
           "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -682,19 +716,19 @@
         },
         {
           "id": "D2.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
+          "tag": "Measure",
+          "title": "Baseline sheet",
+          "summary": "Time, volume and error figures with sources.",
+          "code": "docs/discovery/baseline.csv",
           "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
+          "purpose": "Time, volume and error figures with sources.",
           "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
+            "Time, volume and error figures with sources.",
+            "Write the completion test: Each figure has a source.",
             "Record the code location and test result as evidence."
           ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "test": "Each figure has a source.",
+          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
           "deps": [
             "D2.1"
           ],
@@ -706,41 +740,7 @@
             4
           ],
           "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D2.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
-          "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
-          "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
-          "deps": [
-            "D2.2"
-          ],
-          "questions": [],
-          "serves": [
-            "D2"
-          ],
-          "lines": [
-            4
-          ],
-          "children": [],
-          "mode": "auto",
+          "mode": "human",
           "mix": {
             "auto": 0,
             "assist": 0,
@@ -749,11 +749,11 @@
           }
         }
       ],
-      "mode": "auto",
+      "mode": "human",
       "mix": {
-        "auto": 2,
+        "auto": 0,
         "assist": 0,
-        "human": 1,
+        "human": 2,
         "setup": 0
       }
     },
@@ -826,6 +826,7 @@
       ],
       "label": "Solution design for the Operations Copilot",
       "deps": [
+        "D2",
         "F_contract"
       ],
       "children": [
@@ -982,6 +983,145 @@
     {
       "id": "D6",
       "lane": "build",
+      "tag": "Reporting",
+      "title": "Engagement tracking and weekly report",
+      "code": "app/reporting/",
+      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
+      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "steps": [
+        "Agree the metric list and exact definitions with the owner.",
+        "Capture the events each metric needs from intake, replies, follow-up and booking.",
+        "Compute weekly figures with the previous week for comparison.",
+        "Render the report (one page) and deliver it on a fixed day.",
+        "Keep each week's figures so trends can be shown."
+      ],
+      "test": "Owner acceptance: Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel. For a test week, every figure in the report can be recomputed from the stored events.",
+      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "questions": [
+        "Which metrics matter most, and who receives the weekly report, in what format?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D6"
+      ],
+      "lines": [
+        8
+      ],
+      "label": "Conversational experience for the Operations Copilot",
+      "deps": [],
+      "children": [
+        {
+          "id": "D6.1",
+          "tag": "Contract",
+          "title": "Metric definitions",
+          "summary": "Name, formula, source events and owner per metric.",
+          "code": "config/metrics.yaml",
+          "status": "Planned",
+          "purpose": "Name, formula, source events and owner per metric.",
+          "steps": [
+            "Name, formula, source events and owner per metric.",
+            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner approves definitions before any report is sent.",
+          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.2",
+          "tag": "Data",
+          "title": "Event capture",
+          "summary": "Emit an event at each step the metrics need.",
+          "code": "app/reporting/events.py",
+          "status": "Planned",
+          "purpose": "Emit an event at each step the metrics need.",
+          "steps": [
+            "Emit an event at each step the metrics need.",
+            "Write the completion test: No metric depends on data that is not captured.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "No metric depends on data that is not captured.",
+          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "deps": [
+            "D6.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.3",
+          "tag": "Output",
+          "title": "Weekly report job",
+          "summary": "Scheduled job builds and sends the one-page report.",
+          "code": "app/reporting/weekly.py",
+          "status": "Planned",
+          "purpose": "Scheduled job builds and sends the one-page report.",
+          "steps": [
+            "Scheduled job builds and sends the one-page report.",
+            "Write the completion test: Report figures reconcile to stored events.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Report figures reconcile to stored events.",
+          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "deps": [
+            "D6.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "auto",
+      "mix": {
+        "auto": 2,
+        "assist": 0,
+        "human": 1,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D7",
+      "lane": "build",
       "tag": "Build",
       "title": "Workflow build",
       "code": "app/workflows/",
@@ -999,10 +1139,10 @@
       "questions": [],
       "status": "Planned",
       "serves": [
-        "D6"
+        "D7"
       ],
       "lines": [
-        8
+        9
       ],
       "label": "AI agents and workflows for the Operations Copilot",
       "deps": [
@@ -1021,120 +1161,13 @@
       }
     },
     {
-      "id": "D7",
-      "lane": "build",
-      "tag": "Integration",
-      "title": "Platform integration",
-      "code": "app/integrations/",
-      "summary": "Connect Microsoft 365 so data flows both ways without manual copying.",
-      "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
-      "steps": [
-        "Confirm each platform, account and the access level needed.",
-        "Map which records and events move in each direction.",
-        "Build the connection with retries and error logging.",
-        "Run a two-way test with real (test) records."
-      ],
-      "test": "Owner acceptance: Acceptance: Integration tests against each system API; audit trail for every write. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
-      "evidence": "Field mapping table and integration test log.",
-      "questions": [
-        "Which platform is the website or store built on?"
-      ],
-      "status": "Planned",
-      "serves": [
-        "D7"
-      ],
-      "lines": [
-        9
-      ],
-      "label": "Enterprise integration for the Operations Copilot",
-      "deps": [
-        "F_access",
-        "F_contract"
-      ],
-      "children": [
-        {
-          "id": "D7.1",
-          "tag": "Contract",
-          "title": "Field mapping",
-          "summary": "Source and target fields with transformation rules.",
-          "code": "docs/mapping.md",
-          "status": "Planned",
-          "purpose": "Source and target fields with transformation rules.",
-          "steps": [
-            "Source and target fields with transformation rules.",
-            "Write the completion test: Every mapped field has a test record.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Every mapped field has a test record.",
-          "evidence": "Code at docs/mapping.md plus the result of the completion test.",
-          "deps": [],
-          "questions": [],
-          "serves": [
-            "D7"
-          ],
-          "lines": [
-            9
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D7.2",
-          "tag": "Adapter",
-          "title": "Connector with retries",
-          "summary": "Authenticated client, retries and dead-letter log.",
-          "code": "app/integrations/client.py",
-          "status": "Planned",
-          "purpose": "Authenticated client, retries and dead-letter log.",
-          "steps": [
-            "Authenticated client, retries and dead-letter log.",
-            "Write the completion test: Forced failure is retried then logged.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Forced failure is retried then logged.",
-          "evidence": "Code at app/integrations/client.py plus the result of the completion test.",
-          "deps": [
-            "D7.1"
-          ],
-          "questions": [],
-          "serves": [
-            "D7"
-          ],
-          "lines": [
-            9
-          ],
-          "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        }
-      ],
-      "mode": "auto",
-      "mix": {
-        "auto": 1,
-        "assist": 0,
-        "human": 1,
-        "setup": 0
-      }
-    },
-    {
       "id": "D8",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the Operations Copilot (depends on D1–D7)",
+      "title": "Go-live of the Operations Copilot in month-end close…",
       "code": "app/go_live_of_the_operations_copilo/",
-      "summary": "Implement: Go-live of the Operations Copilot (depends on D1–D7).",
-      "purpose": "Deliver “Go-live of the Operations Copilot (depends on D1–D7)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the Operations Copilot in month-end close (depends on D1–D7).",
+      "purpose": "Deliver “Go-live of the Operations Copilot in month-end close (depends on D1–D7)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1142,7 +1175,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8. Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+      "test": "Owner acceptance: Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%. Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D8?"
@@ -1154,7 +1187,7 @@
       "lines": [
         10
       ],
-      "label": "Go-live of the Operations Copilot (depends on D1–D7)",
+      "label": "Go-live of the Operations Copilot in month-end close (depends on D1–D7)",
       "deps": [
         "F_contract"
       ],
@@ -1245,8 +1278,8 @@
           "id": "V_e2e.2",
           "tag": "D2",
           "title": "D2 scenario",
-          "summary": "Conversational experience for the Operations Copilot",
-          "purpose": "Acceptance scenario for D2: Conversational experience for the Operations Copilot",
+          "summary": "Discovery and opportunity assessment for the Operations Copilot",
+          "purpose": "Acceptance scenario for D2: Discovery and opportunity assessment for the Operations Copilot",
           "code": "tests/e2e/test_d2.py",
           "status": "Planned",
           "steps": [
@@ -1254,7 +1287,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
+          "test": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D2"
@@ -1381,8 +1414,8 @@
           "id": "V_e2e.6",
           "tag": "D6",
           "title": "D6 scenario",
-          "summary": "AI agents and workflows for the Operations Copilot",
-          "purpose": "Acceptance scenario for D6: AI agents and workflows for the Operations Copilot",
+          "summary": "Conversational experience for the Operations Copilot",
+          "purpose": "Acceptance scenario for D6: Conversational experience for the Operations Copilot",
           "code": "tests/e2e/test_d6.py",
           "status": "Planned",
           "steps": [
@@ -1390,7 +1423,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
+          "test": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D6"
@@ -1415,8 +1448,8 @@
           "id": "V_e2e.7",
           "tag": "D7",
           "title": "D7 scenario",
-          "summary": "Enterprise integration for the Operations Copilot",
-          "purpose": "Acceptance scenario for D7: Enterprise integration for the Operations Copilot",
+          "summary": "AI agents and workflows for the Operations Copilot",
+          "purpose": "Acceptance scenario for D7: AI agents and workflows for the Operations Copilot",
           "code": "tests/e2e/test_d7.py",
           "status": "Planned",
           "steps": [
@@ -1424,7 +1457,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Integration tests against each system API; audit trail for every write",
+          "test": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D7"
@@ -1449,8 +1482,8 @@
           "id": "V_e2e.8",
           "tag": "D8",
           "title": "D8 scenario",
-          "summary": "Go-live of the Operations Copilot (depends on D1–D7)",
-          "purpose": "Acceptance scenario for D8: Go-live of the Operations Copilot (depends on D1–D7)",
+          "summary": "Go-live of the Operations Copilot in month-end close (depends on D1–D7)",
+          "purpose": "Acceptance scenario for D8: Go-live of the Operations Copilot in month-end close (depends on D1–D7)",
           "code": "tests/e2e/test_d8.py",
           "status": "Planned",
           "steps": [
@@ -1458,7 +1491,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+          "test": "Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D8"
@@ -1623,8 +1656,8 @@
     },
     {
       "id": "D2",
-      "title": "Conversational experience for the Operations Copilot",
-      "accept": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
+      "title": "Discovery and opportunity assessment for the Operations Copilot",
+      "accept": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk",
       "line": 4
     },
     {
@@ -1647,20 +1680,20 @@
     },
     {
       "id": "D6",
-      "title": "AI agents and workflows for the Operations Copilot",
-      "accept": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
+      "title": "Conversational experience for the Operations Copilot",
+      "accept": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
       "line": 8
     },
     {
       "id": "D7",
-      "title": "Enterprise integration for the Operations Copilot",
-      "accept": "Acceptance: Integration tests against each system API; audit trail for every write",
+      "title": "AI agents and workflows for the Operations Copilot",
+      "accept": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
       "line": 9
     },
     {
       "id": "D8",
-      "title": "Go-live of the Operations Copilot (depends on D1–D7)",
-      "accept": "Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+      "title": "Go-live of the Operations Copilot in month-end close (depends on D1–D7)",
+      "accept": "Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%",
       "line": 10
     }
   ],

@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Trade-to-Settlement Control Tower: Business Analyst – Front Office, Energy Trading case study",
+  "project": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Trade-to-Settlement Control Tower for a mid-size UK energy trading business: One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets. Success: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK energy trading business: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for MetricEvent, WorkflowRun, Approval and SyncRecord used by every component.",
+      "summary": "Shared definitions for MetricEvent, WorkflowRun, Approval, SyncRecord, ProcessRecord, BaselineMeasure, Role and AuditEvent used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: MetricEvent, WorkflowRun, Approval, SyncRecord.",
+        "Define each entity: MetricEvent, WorkflowRun, Approval, SyncRecord, ProcessRecord, BaselineMeasure, Role, AuditEvent.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -206,6 +206,150 @@
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "F_contract.5",
+          "tag": "Entity",
+          "title": "ProcessRecord contract",
+          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
+          "code": "app/contracts.py#ProcessRecord",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
+          "steps": [
+            "Fields, ID, owner link and status values for ProcessRecord.",
+            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
+          "deps": [
+            "F_contract.4"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.6",
+          "tag": "Entity",
+          "title": "BaselineMeasure contract",
+          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "code": "app/contracts.py#BaselineMeasure",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "steps": [
+            "Fields, ID, owner link and status values for BaselineMeasure.",
+            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
+          "deps": [
+            "F_contract.5"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.7",
+          "tag": "Entity",
+          "title": "Role contract",
+          "summary": "Fields, ID, owner link and status values for Role.",
+          "code": "app/contracts.py#Role",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Role.",
+          "steps": [
+            "Fields, ID, owner link and status values for Role.",
+            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Role fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "deps": [
+            "F_contract.6"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.8",
+          "tag": "Entity",
+          "title": "AuditEvent contract",
+          "summary": "Fields, ID, owner link and status values for AuditEvent.",
+          "code": "app/contracts.py#AuditEvent",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
+          "steps": [
+            "Fields, ID, owner link and status values for AuditEvent.",
+            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
+          "deps": [
+            "F_contract.7"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
         }
       ],
       "status": "Planned",
@@ -214,7 +358,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 4
+        "setup": 8
       }
     },
     {
@@ -798,22 +942,21 @@
     {
       "id": "D5",
       "lane": "build",
-      "tag": "Component",
-      "title": "Go-live of the Trade-to-Settlement Control Tower (depends…",
-      "code": "app/go_live_of_the_trade_to_settleme/",
-      "summary": "Implement: Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4).",
-      "purpose": "Deliver “Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4)” as a component with a clear input, output and owner.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline + governance and controls",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "Confirm the expected outcome and acceptance with the owner.",
-        "Define inputs and outputs against the data contract.",
-        "Build the smallest working version.",
-        "Test against the agreed acceptance.",
-        "Document how to run it."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal. Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
-      "evidence": "Code, test result and owner sign-off.",
+      "test": "Owner acceptance: Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "What does done look like for D5?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -822,16 +965,216 @@
       "lines": [
         7
       ],
-      "label": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4)",
-      "deps": [
-        "F_contract"
+      "label": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
+      "deps": [],
+      "children": [
+        {
+          "id": "D5.1",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
+          "status": "Planned",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
+          "steps": [
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D5"
+          ],
+          "lines": [
+            7
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D5.2",
+          "tag": "Measure",
+          "title": "Baseline sheet",
+          "summary": "Time, volume and error figures with sources.",
+          "code": "docs/discovery/baseline.csv",
+          "status": "Planned",
+          "purpose": "Time, volume and error figures with sources.",
+          "steps": [
+            "Time, volume and error figures with sources.",
+            "Write the completion test: Each figure has a source.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each figure has a source.",
+          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
+          "deps": [
+            "D5.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D5"
+          ],
+          "lines": [
+            7
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D5.3",
+          "tag": "Governance",
+          "title": "Governance and controls",
+          "summary": "Who may do what, what is logged and how changes are approved.",
+          "purpose": "Make accountability explicit before anything runs unattended.",
+          "code": "docs/governance/",
+          "status": "Planned",
+          "steps": [
+            "Define roles and permissions.",
+            "Define what is logged and for how long.",
+            "Agree the change-approval route."
+          ],
+          "test": "An access test shows each role can do only what it should.",
+          "evidence": "Role matrix and access test log.",
+          "deps": [],
+          "questions": [
+            "Who signs off autonomy limits?"
+          ],
+          "serves": [
+            "D5"
+          ],
+          "lines": [
+            7
+          ],
+          "children": [
+            {
+              "id": "D5.3.1",
+              "tag": "Control",
+              "title": "Role and autonomy matrix",
+              "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "code": "docs/governance/autonomy.md",
+              "status": "Planned",
+              "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "steps": [
+                "Per workflow: what runs automatically, what needs approval, who approves.",
+                "Write the completion test: Sponsor signs the matrix.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sponsor signs the matrix.",
+              "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D5.3.2",
+              "tag": "Trace",
+              "title": "Audit logging",
+              "summary": "Every action, approval and change is logged with who and when.",
+              "code": "app/audit.py",
+              "status": "Planned",
+              "purpose": "Every action, approval and change is logged with who and when.",
+              "steps": [
+                "Every action, approval and change is logged with who and when.",
+                "Write the completion test: Sample actions are fully traceable in the log.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sample actions are fully traceable in the log.",
+              "evidence": "Code at app/audit.py plus the result of the completion test.",
+              "deps": [
+                "D5.3.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "auto",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D5.3.3",
+              "tag": "Security",
+              "title": "Least-privilege access check",
+              "summary": "Each account has only the access its role needs.",
+              "code": "docs/governance/access_review.md",
+              "status": "Planned",
+              "purpose": "Each account has only the access its role needs.",
+              "steps": [
+                "Each account has only the access its role needs.",
+                "Write the completion test: Access test shows no excess permissions.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Access test shows no excess permissions.",
+              "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+              "deps": [
+                "D5.3.2"
+              ],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
+          "mode": "human",
+          "mix": {
+            "auto": 1,
+            "assist": 0,
+            "human": 2,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
-      "mode": "assist",
+      "mode": "human",
       "mix": {
-        "auto": 0,
+        "auto": 1,
         "assist": 0,
-        "human": 0,
+        "human": 5,
         "setup": 0
       }
     },
@@ -1009,8 +1352,8 @@
           "id": "V_e2e.5",
           "tag": "D5",
           "title": "D5 scenario",
-          "summary": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4)",
-          "purpose": "Acceptance scenario for D5: Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4)",
+          "summary": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
+          "purpose": "Acceptance scenario for D5: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
           "code": "tests/e2e/test_d5.py",
           "status": "Planned",
           "steps": [
@@ -1018,7 +1361,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
+          "test": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D5"
@@ -1192,8 +1535,8 @@
     },
     {
       "id": "D5",
-      "title": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D4)",
-      "accept": "Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
+      "title": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
+      "accept": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
       "line": 7
     }
   ],

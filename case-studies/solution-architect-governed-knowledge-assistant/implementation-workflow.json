@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Governed Knowledge Assistant: Solution Architect – Unstructured Data & AI case study",
+  "project": "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Governed Knowledge Assistant for a UK bank: One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited. Success: Time to find policy answers down 80%; 100% of indexed content classified and owned. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit.",
+  "contract": "Goal: Solve this problem for a UK bank: Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one. The Governed Knowledge Assistant supports: Classify; Answer; Cite; Control access. Success: Time to find a policy 20 min → 1 min; Answers from outdated documents 15% → <1%; Documents with metadata 30% → 98%; Staff using it weekly 0 → 65%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for SyncRecord, Playbook, DecisionRule, TestCase, TestResult, Role, AuditEvent and MetricEvent used by every component.",
+      "summary": "Shared definitions for SyncRecord, Playbook, DecisionRule, ProcessRecord, BaselineMeasure, Role, AuditEvent and MetricEvent used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: SyncRecord, Playbook, DecisionRule, TestCase, TestResult, Role, AuditEvent, MetricEvent.",
+        "Define each entity: SyncRecord, Playbook, DecisionRule, ProcessRecord, BaselineMeasure, Role, AuditEvent, MetricEvent.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -178,18 +178,18 @@
         {
           "id": "F_contract.4",
           "tag": "Entity",
-          "title": "TestCase contract",
-          "summary": "Fields, ID, owner link and status values for TestCase.",
-          "code": "app/contracts.py#TestCase",
+          "title": "ProcessRecord contract",
+          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
+          "code": "app/contracts.py#ProcessRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for TestCase.",
+          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for TestCase.",
-            "Write the completion test: Valid and invalid TestCase fixtures behave as expected.",
+            "Fields, ID, owner link and status values for ProcessRecord.",
+            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid TestCase fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#TestCase plus the result of the completion test.",
+          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
           "deps": [
             "F_contract.3"
           ],
@@ -215,18 +215,18 @@
         {
           "id": "F_contract.5",
           "tag": "Entity",
-          "title": "TestResult contract",
-          "summary": "Fields, ID, owner link and status values for TestResult.",
-          "code": "app/contracts.py#TestResult",
+          "title": "BaselineMeasure contract",
+          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "code": "app/contracts.py#BaselineMeasure",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for TestResult.",
+          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
           "steps": [
-            "Fields, ID, owner link and status values for TestResult.",
-            "Write the completion test: Valid and invalid TestResult fixtures behave as expected.",
+            "Fields, ID, owner link and status values for BaselineMeasure.",
+            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid TestResult fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#TestResult plus the result of the completion test.",
+          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
           "deps": [
             "F_contract.4"
           ],
@@ -663,6 +663,7 @@
       ],
       "label": "Solution design for the Governed Knowledge Assistant",
       "deps": [
+        "D3",
         "F_contract"
       ],
       "children": [
@@ -778,21 +779,21 @@
     {
       "id": "D3",
       "lane": "build",
-      "tag": "Verification",
-      "title": "Pilot and known-answer tests",
-      "code": "tests/",
-      "summary": "Run the agreed test cases and record pass or fail with evidence.",
-      "purpose": "Prove each component works on cases with known answers before it is trusted.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "Agree the test cases and expected results with the owner.",
-        "Automate the cases where possible.",
-        "Run and record inputs, expected, actual and verdict.",
-        "Fix and re-run failures."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Acceptance: Known-answer test set with citation accuracy above the agreed threshold. All agreed cases pass, or failures are recorded with an agreed decision.",
-      "evidence": "Test case table with results.",
+      "test": "Owner acceptance: Shadow real knowledge and content work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "Who supplies the known-answer cases?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -801,24 +802,24 @@
       "lines": [
         5
       ],
-      "label": "Retrieval (RAG) for the Governed Knowledge Assistant",
+      "label": "Discovery and opportunity assessment for the Governed Knowledge Assistant",
       "deps": [],
       "children": [
         {
           "id": "D3.1",
-          "tag": "Fixture",
-          "title": "Known-answer case set",
-          "summary": "Inputs with expected outputs agreed with the owner.",
-          "code": "tests/cases/",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
           "status": "Planned",
-          "purpose": "Inputs with expected outputs agreed with the owner.",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
           "steps": [
-            "Inputs with expected outputs agreed with the owner.",
-            "Write the completion test: Owner signs off the expected answers.",
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner signs off the expected answers.",
-          "evidence": "Code at tests/cases/ plus the result of the completion test.",
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -838,19 +839,19 @@
         },
         {
           "id": "D3.2",
-          "tag": "Automation",
-          "title": "Test harness",
-          "summary": "Runs every case and compares actual with expected.",
-          "code": "tests/harness.py",
+          "tag": "Measure",
+          "title": "Baseline sheet",
+          "summary": "Time, volume and error figures with sources.",
+          "code": "docs/discovery/baseline.csv",
           "status": "Planned",
-          "purpose": "Runs every case and compares actual with expected.",
+          "purpose": "Time, volume and error figures with sources.",
           "steps": [
-            "Runs every case and compares actual with expected.",
-            "Write the completion test: Harness flags a deliberately wrong answer.",
+            "Time, volume and error figures with sources.",
+            "Write the completion test: Each figure has a source.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Harness flags a deliberately wrong answer.",
-          "evidence": "Code at tests/harness.py plus the result of the completion test.",
+          "test": "Each figure has a source.",
+          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
           "deps": [
             "D3.1"
           ],
@@ -862,41 +863,7 @@
             5
           ],
           "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D3.3",
-          "tag": "Evidence",
-          "title": "Results log",
-          "summary": "Input, expected, actual, verdict and fix per run.",
-          "code": "tests/results/",
-          "status": "Planned",
-          "purpose": "Input, expected, actual, verdict and fix per run.",
-          "steps": [
-            "Input, expected, actual, verdict and fix per run.",
-            "Write the completion test: Every failure has a fix or a recorded decision.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Every failure has a fix or a recorded decision.",
-          "evidence": "Code at tests/results/ plus the result of the completion test.",
-          "deps": [
-            "D3.2"
-          ],
-          "questions": [],
-          "serves": [
-            "D3"
-          ],
-          "lines": [
-            5
-          ],
-          "children": [],
-          "mode": "auto",
+          "mode": "human",
           "mix": {
             "auto": 0,
             "assist": 0,
@@ -905,11 +872,11 @@
           }
         }
       ],
-      "mode": "assist",
+      "mode": "human",
       "mix": {
-        "auto": 2,
+        "auto": 0,
         "assist": 0,
-        "human": 1,
+        "human": 2,
         "setup": 0
       }
     },
@@ -1195,10 +1162,10 @@
       "id": "D6",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the Governed Knowledge Assistant (depends on…",
+      "title": "Go-live of the Governed Knowledge Assistant in policy and…",
       "code": "app/go_live_of_the_governed_knowledg/",
-      "summary": "Implement: Go-live of the Governed Knowledge Assistant (depends on D1–D5).",
-      "purpose": "Deliver “Go-live of the Governed Knowledge Assistant (depends on D1–D5)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5).",
+      "purpose": "Deliver “Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1206,7 +1173,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Time to find policy answers down 80%; 100% of indexed content classified and owned. Acceptance: Time to find policy answers down 80%; 100% of indexed content classified and owned",
+      "test": "Owner acceptance: Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%. Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D6?"
@@ -1218,12 +1185,12 @@
       "lines": [
         8
       ],
-      "label": "Go-live of the Governed Knowledge Assistant (depends on D1–D5)",
+      "label": "Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5)",
       "deps": [
         "F_contract"
       ],
       "children": [],
-      "mode": "assist",
+      "mode": "human",
       "mix": {
         "auto": 0,
         "assist": 0,
@@ -1339,8 +1306,8 @@
           "id": "V_e2e.3",
           "tag": "D3",
           "title": "D3 scenario",
-          "summary": "Retrieval (RAG) for the Governed Knowledge Assistant",
-          "purpose": "Acceptance scenario for D3: Retrieval (RAG) for the Governed Knowledge Assistant",
+          "summary": "Discovery and opportunity assessment for the Governed Knowledge Assistant",
+          "purpose": "Acceptance scenario for D3: Discovery and opportunity assessment for the Governed Knowledge Assistant",
           "code": "tests/e2e/test_d3.py",
           "status": "Planned",
           "steps": [
@@ -1348,7 +1315,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Known-answer test set with citation accuracy above the agreed threshold",
+          "test": "Shadow real knowledge and content work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D3"
@@ -1441,8 +1408,8 @@
           "id": "V_e2e.6",
           "tag": "D6",
           "title": "D6 scenario",
-          "summary": "Go-live of the Governed Knowledge Assistant (depends on D1–D5)",
-          "purpose": "Acceptance scenario for D6: Go-live of the Governed Knowledge Assistant (depends on D1–D5)",
+          "summary": "Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on…",
+          "purpose": "Acceptance scenario for D6: Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5)",
           "code": "tests/e2e/test_d6.py",
           "status": "Planned",
           "steps": [
@@ -1450,7 +1417,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Time to find policy answers down 80%; 100% of indexed content classified and owned",
+          "test": "Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D6"
@@ -1615,8 +1582,8 @@
     },
     {
       "id": "D3",
-      "title": "Retrieval (RAG) for the Governed Knowledge Assistant",
-      "accept": "Acceptance: Known-answer test set with citation accuracy above the agreed threshold",
+      "title": "Discovery and opportunity assessment for the Governed Knowledge Assistant",
+      "accept": "Shadow real knowledge and content work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk",
       "line": 5
     },
     {
@@ -1633,8 +1600,8 @@
     },
     {
       "id": "D6",
-      "title": "Go-live of the Governed Knowledge Assistant (depends on D1–D5)",
-      "accept": "Acceptance: Time to find policy answers down 80%; 100% of indexed content classified and owned",
+      "title": "Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5)",
+      "accept": "Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%",
       "line": 8
     }
   ],

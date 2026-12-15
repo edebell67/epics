@@ -12,9 +12,9 @@
     ],
     "success": "Unresolved breaks at day end down 70%; same-day resolution above 95%"
   },
-  "generated": "2026-12-15T03:10:40.008Z",
+  "generated": "2026-12-15T14:25:53.416Z",
   "slug": "calypso-business-analyst-post-trade-exceptions-workbench",
-  "title": "Post-Trade Exceptions Workbench: Calypso Business Analyst case study",
+  "title": "Post-trade breaks worked in email and spreadsheets, with no trail regulators can follow",
   "role": {
     "title": "Calypso Business Analyst",
     "employer": "",
@@ -56,33 +56,101 @@
     "client": "A UK investment bank's capital markets operations",
     "sector": "Capital markets",
     "problem": [
-      "Post-trade breaks are worked in email and spreadsheets",
-      "Front-to-back data differs across Calypso and downstream systems",
-      "Regulators expect a full trail for every manual fix"
+      "Post-trade breaks worked in email and spreadsheets, with no trail regulators can follow"
     ],
     "outcomes": [
       [
-        "Unresolved breaks at day end",
-        "1,400",
-        "420"
+        "Open breaks at end of day",
+        "1,200",
+        "300"
       ],
       [
-        "Same-day resolution",
-        "78%",
-        "96%"
+        "Time to resolve a break",
+        "2 days",
+        "4 hours"
       ],
       [
-        "Manual re-keying steps",
-        "25",
-        "4"
+        "Settlement fails",
+        "3.1%",
+        "1.2%"
       ],
       [
-        "Fixes with a full audit trail",
-        "partial",
+        "Fixes with full audit trail",
+        "40%",
         "100%"
       ]
     ],
-    "process": "post-trade operations"
+    "process": "post-trade break resolution"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "post-trade break resolution",
+    "headline": "Post-trade breaks worked in email and spreadsheets, with no trail regulators can follow",
+    "situation": "Trades flow from the front office through Calypso to settlement. Breaks between systems are found in daily reconciliations and chased by email across teams.",
+    "current": [
+      [
+        "Trade booked",
+        "Front-office data differs from downstream systems"
+      ],
+      [
+        "Reconciliation runs",
+        "Breaks exported to spreadsheets"
+      ],
+      [
+        "Analyst investigates",
+        "Checks four systems by hand"
+      ],
+      [
+        "Fix agreed by email",
+        "No consistent record of who fixed what"
+      ],
+      [
+        "Settled or failed",
+        "Fails cost penalties"
+      ]
+    ],
+    "role": [
+      [
+        "Break matching",
+        "Groups breaks by likely root cause"
+      ],
+      [
+        "Explanation",
+        "Explains each break from the trade data, citing the fields that differ"
+      ],
+      [
+        "Routing",
+        "Routes it to the owning team with the evidence"
+      ],
+      [
+        "Audit trail",
+        "Records every fix and approval"
+      ]
+    ],
+    "people": "Analysts approve every fix; the front office owns trade amendments.",
+    "outcomes": [
+      [
+        "Open breaks at end of day",
+        "1,200",
+        "300"
+      ],
+      [
+        "Time to resolve a break",
+        "2 days",
+        "4 hours"
+      ],
+      [
+        "Settlement fails",
+        "3.1%",
+        "1.2%"
+      ],
+      [
+        "Fixes with full audit trail",
+        "40%",
+        "100%"
+      ]
+    ]
   },
   "stack": [
     "Calypso",
@@ -126,7 +194,7 @@
         "fromReq": true
       },
       "id": "C3",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -137,37 +205,37 @@
       "kind": "Duty",
       "line": 3,
       "text": "Work with a large financial services client on post-trade services for capital markets.",
-      "where": "04 C1 Conversational experience"
+      "where": "05 C1 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Analyse and deliver changes across back and front-office processes on Calypso.",
-      "where": "04 C2 Delivery leadership"
+      "where": "05 C2 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Hands-on experience with SQL or Java is a plus.",
-      "where": "04 C3 Hands-on build"
+      "where": "05 C3 Hands-on build"
     },
     {
       "kind": "Requirement",
       "line": 6,
       "text": "Calypso experience in both back and front-office environments.",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     },
     {
       "kind": "Requirement",
       "line": 7,
       "text": "Strong product knowledge across multiple asset classes.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 8,
       "text": "Hands-on experience with SQL or Java is a plus.",
-      "where": "04 C3 Hands-on build · 08 Why me"
+      "where": "05 C3 Hands-on build · 09 Why me"
     }
   ],
   "experience": [
@@ -203,5 +271,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Post-Trade Exceptions Workbench\nGoal: Deliver the Post-Trade Exceptions Workbench for a UK investment bank's capital markets operations: One workbench where post-trade breaks across asset classes are matched, explained and routed for resolution. Success: Unresolved breaks at day end down 70%; same-day resolution above 95%.\nDeliverable 1: Conversational experience for the Post-Trade Exceptions Workbench. One set of agents serves chat, voice and email for operations analysts and front-office support, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Delivery leadership for the Post-Trade Exceptions Workbench. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Hands-on build for the Post-Trade Exceptions Workbench. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Go-live of the Post-Trade Exceptions Workbench (depends on D1–D3). Trades flow from front office into Calypso; Confirmations and settlements are matched automatically; Breaks are classified and explained with the evidence; Operations resolve or escalate within agreed limits; Every action is logged for audit and regulators. Acceptance: Unresolved breaks at day end down 70%; same-day resolution above 95%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Post-Trade Exceptions Workbench in post-trade break resolution\nGoal: Solve this problem for a UK investment bank's capital markets operations: Post-trade breaks worked in email and spreadsheets, with no trail regulators can follow. The Post-Trade Exceptions Workbench supports: Break matching; Explanation; Routing; Audit trail. Success: Open breaks at end of day 1,200 → 300; Time to resolve a break 2 days → 4 hours; Settlement fails 3.1% → 1.2%; Fixes with full audit trail 40% → 100%.\nDeliverable 1: Conversational experience for the Post-Trade Exceptions Workbench. One set of agents serves chat, voice and email for operations analysts and front-office support, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Delivery leadership for the Post-Trade Exceptions Workbench. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Hands-on build for the Post-Trade Exceptions Workbench. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Go-live of the Post-Trade Exceptions Workbench in post-trade break resolution (depends on D1–D3). Break matching: Groups breaks by likely root cause; Explanation: Explains each break from the trade data, citing the fields that differ; Routing: Routes it to the owning team with the evidence; Audit trail: Records every fix and approval. Acceptance: Open breaks at end of day 300; Time to resolve a break 4 hours; Settlement fails 1.2%; Fixes with full audit trail 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

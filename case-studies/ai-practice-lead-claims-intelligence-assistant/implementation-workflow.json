@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Claims Intelligence Assistant: AI Practice Lead case study",
+  "project": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Claims Intelligence Assistant for a mid-size UK insurer with 900,000 policies: An AI assistant live for 300 claims handlers that prepares every new claim for a decision. Success: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK insurer with 900,000 policies: Claims handlers spend 40% of their time gathering documents and checking policy wording. The Claims Intelligence Assistant supports: Claim pack; Cover check; Fraud signals; Shared platform. Success: Time to decision 7 days → 2 days; Handler time gathering documents 40% → 12%; Fraud found at first notice 10% → 45%; AI pilots on the governed platform 0 of 5 → 5 of 5. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for WorkflowRun, Approval, Playbook, DecisionRule, Role, AuditEvent, SyncRecord and MetricEvent used by every component.",
+      "summary": "Shared definitions for HandoverRecord, WorkflowRun, Approval, ProcessRecord, BaselineMeasure, Role, AuditEvent, SyncRecord and MetricEvent used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: WorkflowRun, Approval, Playbook, DecisionRule, Role, AuditEvent, SyncRecord, MetricEvent.",
+        "Define each entity: HandoverRecord, WorkflowRun, Approval, ProcessRecord, BaselineMeasure, Role, AuditEvent, SyncRecord, MetricEvent.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -70,18 +70,18 @@
         {
           "id": "F_contract.1",
           "tag": "Entity",
-          "title": "WorkflowRun contract",
-          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
-          "code": "app/contracts.py#WorkflowRun",
+          "title": "HandoverRecord contract",
+          "summary": "Fields, ID, owner link and status values for HandoverRecord.",
+          "code": "app/contracts.py#HandoverRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
+          "purpose": "Fields, ID, owner link and status values for HandoverRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for WorkflowRun.",
-            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
+            "Fields, ID, owner link and status values for HandoverRecord.",
+            "Write the completion test: Valid and invalid HandoverRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
+          "test": "Valid and invalid HandoverRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#HandoverRecord plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -106,18 +106,18 @@
         {
           "id": "F_contract.2",
           "tag": "Entity",
-          "title": "Approval contract",
-          "summary": "Fields, ID, owner link and status values for Approval.",
-          "code": "app/contracts.py#Approval",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
           "steps": [
-            "Fields, ID, owner link and status values for Approval.",
-            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Approval fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
           "deps": [
             "F_contract.1"
           ],
@@ -144,18 +144,18 @@
         {
           "id": "F_contract.3",
           "tag": "Entity",
-          "title": "Playbook contract",
-          "summary": "Fields, ID, owner link and status values for Playbook.",
-          "code": "app/contracts.py#Playbook",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Playbook.",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
           "steps": [
-            "Fields, ID, owner link and status values for Playbook.",
-            "Write the completion test: Valid and invalid Playbook fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Playbook fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Playbook plus the result of the completion test.",
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
           "deps": [
             "F_contract.2"
           ],
@@ -182,18 +182,18 @@
         {
           "id": "F_contract.4",
           "tag": "Entity",
-          "title": "DecisionRule contract",
-          "summary": "Fields, ID, owner link and status values for DecisionRule.",
-          "code": "app/contracts.py#DecisionRule",
+          "title": "ProcessRecord contract",
+          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
+          "code": "app/contracts.py#ProcessRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for DecisionRule.",
+          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for DecisionRule.",
-            "Write the completion test: Valid and invalid DecisionRule fixtures behave as expected.",
+            "Fields, ID, owner link and status values for ProcessRecord.",
+            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid DecisionRule fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#DecisionRule plus the result of the completion test.",
+          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
           "deps": [
             "F_contract.3"
           ],
@@ -220,18 +220,18 @@
         {
           "id": "F_contract.5",
           "tag": "Entity",
-          "title": "Role contract",
-          "summary": "Fields, ID, owner link and status values for Role.",
-          "code": "app/contracts.py#Role",
+          "title": "BaselineMeasure contract",
+          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "code": "app/contracts.py#BaselineMeasure",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Role.",
+          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
           "steps": [
-            "Fields, ID, owner link and status values for Role.",
-            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Fields, ID, owner link and status values for BaselineMeasure.",
+            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Role fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
           "deps": [
             "F_contract.4"
           ],
@@ -258,18 +258,18 @@
         {
           "id": "F_contract.6",
           "tag": "Entity",
-          "title": "AuditEvent contract",
-          "summary": "Fields, ID, owner link and status values for AuditEvent.",
-          "code": "app/contracts.py#AuditEvent",
+          "title": "Role contract",
+          "summary": "Fields, ID, owner link and status values for Role.",
+          "code": "app/contracts.py#Role",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
+          "purpose": "Fields, ID, owner link and status values for Role.",
           "steps": [
-            "Fields, ID, owner link and status values for AuditEvent.",
-            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Role.",
+            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
+          "test": "Valid and invalid Role fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
           "deps": [
             "F_contract.5"
           ],
@@ -296,18 +296,18 @@
         {
           "id": "F_contract.7",
           "tag": "Entity",
-          "title": "SyncRecord contract",
-          "summary": "Fields, ID, owner link and status values for SyncRecord.",
-          "code": "app/contracts.py#SyncRecord",
+          "title": "AuditEvent contract",
+          "summary": "Fields, ID, owner link and status values for AuditEvent.",
+          "code": "app/contracts.py#AuditEvent",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
+          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
           "steps": [
-            "Fields, ID, owner link and status values for SyncRecord.",
-            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
+            "Fields, ID, owner link and status values for AuditEvent.",
+            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
+          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
           "deps": [
             "F_contract.6"
           ],
@@ -334,6 +334,44 @@
         {
           "id": "F_contract.8",
           "tag": "Entity",
+          "title": "SyncRecord contract",
+          "summary": "Fields, ID, owner link and status values for SyncRecord.",
+          "code": "app/contracts.py#SyncRecord",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
+          "steps": [
+            "Fields, ID, owner link and status values for SyncRecord.",
+            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
+          "deps": [
+            "F_contract.7"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.9",
+          "tag": "Entity",
           "title": "MetricEvent contract",
           "summary": "Fields, ID, owner link and status values for MetricEvent.",
           "code": "app/contracts.py#MetricEvent",
@@ -347,7 +385,7 @@
           "test": "Valid and invalid MetricEvent fixtures behave as expected.",
           "evidence": "Code at app/contracts.py#MetricEvent plus the result of the completion test.",
           "deps": [
-            "F_contract.7"
+            "F_contract.8"
           ],
           "questions": [],
           "serves": [
@@ -376,7 +414,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 8
+        "setup": 9
       }
     },
     {
@@ -543,22 +581,21 @@
     {
       "id": "D1",
       "lane": "build",
-      "tag": "Component",
-      "title": "Requirements and process redesign for the Claims…",
-      "code": "app/requirements_and_process_redesig/",
-      "summary": "Implement: Requirements and process redesign for the Claims Intelligence Assistant.",
-      "purpose": "Deliver “Requirements and process redesign for the Claims Intelligence Assistant” as a component with a clear input, output and owner.",
+      "tag": "Handover",
+      "title": "Handover and training",
+      "code": "docs/handover/",
+      "summary": "Guide, walkthrough and an owner-run exercise so the client can run it alone.",
+      "purpose": "Leave the client able to run and change the system without help.",
       "steps": [
-        "Confirm the expected outcome and acceptance with the owner.",
-        "Define inputs and outputs against the data contract.",
-        "Build the smallest working version.",
-        "Test against the agreed acceptance.",
-        "Document how to run it."
+        "Write the runbook: daily, weekly and exception tasks.",
+        "Record a walkthrough of each component.",
+        "Owner runs a full cycle while observed.",
+        "Agree the support and change process after handover."
       ],
-      "test": "Owner acceptance: Acceptance: Traceable requirements, each with an acceptance test and named reviewer. Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
-      "evidence": "Code, test result and owner sign-off.",
+      "test": "Owner acceptance: Acceptance: Weekly active users per team and observed hand-over exercises. Owner completes a full cycle unaided and signs the handover record.",
+      "evidence": "Runbook, recording and signed handover record.",
       "questions": [
-        "What does done look like for D1?"
+        "Who will own the system after handover?"
       ],
       "status": "Planned",
       "serves": [
@@ -567,16 +604,150 @@
       "lines": [
         3
       ],
-      "label": "Requirements and process redesign for the Claims Intelligence Assistant",
-      "deps": [
-        "F_contract"
+      "label": "Adoption and training for the Claims Intelligence Assistant",
+      "deps": [],
+      "children": [
+        {
+          "id": "D1.1",
+          "tag": "Docs",
+          "title": "Runbook",
+          "summary": "Daily, weekly and exception tasks with screenshots and who does each.",
+          "code": "docs/handover/runbook.md",
+          "status": "Planned",
+          "purpose": "Daily, weekly and exception tasks with screenshots and who does each.",
+          "steps": [
+            "Daily, weekly and exception tasks with screenshots and who does each.",
+            "Write the completion test: A new person follows the runbook for one cycle without asking.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A new person follows the runbook for one cycle without asking.",
+          "evidence": "Code at docs/handover/runbook.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.2",
+          "tag": "Training",
+          "title": "Walkthrough recording",
+          "summary": "Short recorded walkthrough per component.",
+          "code": "docs/handover/recordings.md",
+          "status": "Planned",
+          "purpose": "Short recorded walkthrough per component.",
+          "steps": [
+            "Short recorded walkthrough per component.",
+            "Write the completion test: Each component has a recording under 10 minutes.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each component has a recording under 10 minutes.",
+          "evidence": "Code at docs/handover/recordings.md plus the result of the completion test.",
+          "deps": [
+            "D1.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.3",
+          "tag": "Proof",
+          "title": "Owner-run exercise",
+          "summary": "Owner runs a full cycle while observed; issues logged.",
+          "code": "docs/handover/exercise.md",
+          "status": "Planned",
+          "purpose": "Owner runs a full cycle while observed; issues logged.",
+          "steps": [
+            "Owner runs a full cycle while observed.",
+            "Issues logged.",
+            "Write the completion test: Exercise completed with no blocking issue.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Exercise completed with no blocking issue.",
+          "evidence": "Code at docs/handover/exercise.md plus the result of the completion test.",
+          "deps": [
+            "D1.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.4",
+          "tag": "Agreement",
+          "title": "Support and change route",
+          "summary": "How changes are requested, approved and released after handover.",
+          "code": "docs/handover/support.md",
+          "status": "Planned",
+          "purpose": "How changes are requested, approved and released after handover.",
+          "steps": [
+            "How changes are requested, approved and released after handover.",
+            "Write the completion test: Owner signs the support and change route.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner signs the support and change route.",
+          "evidence": "Code at docs/handover/support.md plus the result of the completion test.",
+          "deps": [
+            "D1.3"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
       "mode": "human",
       "mix": {
         "auto": 0,
         "assist": 0,
-        "human": 0,
+        "human": 4,
         "setup": 0
       }
     },
@@ -607,7 +778,6 @@
       ],
       "label": "AI agents and workflows for the Claims Intelligence Assistant",
       "deps": [
-        "D3",
         "F_contract",
         "F_access",
         "F_controls"
@@ -624,22 +794,21 @@
     {
       "id": "D3",
       "lane": "build",
-      "tag": "Design",
-      "title": "Solution design and playbooks",
-      "code": "docs/design/",
-      "summary": "Agree how each workflow will run, its decision rules, data and approvals, before building.",
-      "purpose": "Turn the agreed scope into designs and playbooks the owner approves, so the build has no open decisions.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "List the workflows in scope with their owner.",
-        "For each, define trigger, inputs, steps, decision rules, exceptions and outputs.",
-        "Mark which decisions stay human and which can be automated.",
-        "Define data sources and the quality each needs.",
-        "Review with the owner and record approval of each playbook."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Acceptance: Architecture decision records and signed-off design. Each playbook is approved by its owner and has no open decision.",
-      "evidence": "Approved playbooks and decision log.",
+      "test": "Owner acceptance: Shadow real claims and underwriting work with each team, record the baseline, and rank AI and automation opportunities by value against effort and…. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "Who approves each playbook?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -648,26 +817,24 @@
       "lines": [
         5
       ],
-      "label": "Solution design for the Claims Intelligence Assistant",
-      "deps": [
-        "F_contract"
-      ],
+      "label": "Discovery and opportunity assessment for the Claims Intelligence Assistant",
+      "deps": [],
       "children": [
         {
           "id": "D3.1",
-          "tag": "Playbook",
-          "title": "Workflow playbooks",
-          "summary": "Trigger, steps, rules, exceptions and outputs per workflow.",
-          "code": "docs/design/playbooks/",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
           "status": "Planned",
-          "purpose": "Trigger, steps, rules, exceptions and outputs per workflow.",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
           "steps": [
-            "Trigger, steps, rules, exceptions and outputs per workflow.",
-            "Write the completion test: Owner approves each playbook.",
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves each playbook.",
-          "evidence": "Code at docs/design/playbooks/ plus the result of the completion test.",
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -687,55 +854,21 @@
         },
         {
           "id": "D3.2",
-          "tag": "Control",
-          "title": "Decision boundary",
-          "summary": "Which decisions are automated, drafted for approval, or human-only.",
-          "code": "docs/design/decisions.md",
+          "tag": "Measure",
+          "title": "Baseline sheet",
+          "summary": "Time, volume and error figures with sources.",
+          "code": "docs/discovery/baseline.csv",
           "status": "Planned",
-          "purpose": "Which decisions are automated, drafted for approval, or human-only.",
+          "purpose": "Time, volume and error figures with sources.",
           "steps": [
-            "Which decisions are automated, drafted for approval, or human-only.",
-            "Write the completion test: Every decision has a named owner and mode.",
+            "Time, volume and error figures with sources.",
+            "Write the completion test: Each figure has a source.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Every decision has a named owner and mode.",
-          "evidence": "Code at docs/design/decisions.md plus the result of the completion test.",
+          "test": "Each figure has a source.",
+          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
           "deps": [
             "D3.1"
-          ],
-          "questions": [],
-          "serves": [
-            "D3"
-          ],
-          "lines": [
-            5
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D3.3",
-          "tag": "Data",
-          "title": "Data readiness",
-          "summary": "Sources, quality checks and cleaning needed per workflow.",
-          "code": "docs/design/data.md",
-          "status": "Planned",
-          "purpose": "Sources, quality checks and cleaning needed per workflow.",
-          "steps": [
-            "Sources, quality checks and cleaning needed per workflow.",
-            "Write the completion test: Each source passes its quality check or has a fix plan.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Each source passes its quality check or has a fix plan.",
-          "evidence": "Code at docs/design/data.md plus the result of the completion test.",
-          "deps": [
-            "D3.2"
           ],
           "questions": [],
           "serves": [
@@ -758,7 +891,7 @@
       "mix": {
         "auto": 0,
         "assist": 0,
-        "human": 3,
+        "human": 2,
         "setup": 0
       }
     },
@@ -1151,10 +1284,10 @@
       "id": "D7",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the Claims Intelligence Assistant (depends on…",
+      "title": "Go-live of the Claims Intelligence Assistant in claims…",
       "code": "app/go_live_of_the_claims_intelligen/",
-      "summary": "Implement: Go-live of the Claims Intelligence Assistant (depends on D1–D6).",
-      "purpose": "Deliver “Go-live of the Claims Intelligence Assistant (depends on D1–D6)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6).",
+      "purpose": "Deliver “Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1162,7 +1295,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21. Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+      "test": "Owner acceptance: Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5. Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D7?"
@@ -1174,7 +1307,7 @@
       "lines": [
         9
       ],
-      "label": "Go-live of the Claims Intelligence Assistant (depends on D1–D6)",
+      "label": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6)",
       "deps": [
         "F_contract"
       ],
@@ -1229,8 +1362,8 @@
           "id": "V_e2e.1",
           "tag": "D1",
           "title": "D1 scenario",
-          "summary": "Requirements and process redesign for the Claims Intelligence Assistant",
-          "purpose": "Acceptance scenario for D1: Requirements and process redesign for the Claims Intelligence Assistant",
+          "summary": "Adoption and training for the Claims Intelligence Assistant",
+          "purpose": "Acceptance scenario for D1: Adoption and training for the Claims Intelligence Assistant",
           "code": "tests/e2e/test_d1.py",
           "status": "Planned",
           "steps": [
@@ -1238,7 +1371,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+          "test": "Acceptance: Weekly active users per team and observed hand-over exercises",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D1"
@@ -1297,8 +1430,8 @@
           "id": "V_e2e.3",
           "tag": "D3",
           "title": "D3 scenario",
-          "summary": "Solution design for the Claims Intelligence Assistant",
-          "purpose": "Acceptance scenario for D3: Solution design for the Claims Intelligence Assistant",
+          "summary": "Discovery and opportunity assessment for the Claims Intelligence Assistant",
+          "purpose": "Acceptance scenario for D3: Discovery and opportunity assessment for the Claims Intelligence Assistant",
           "code": "tests/e2e/test_d3.py",
           "status": "Planned",
           "steps": [
@@ -1306,7 +1439,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Architecture decision records and signed-off design",
+          "test": "Shadow real claims and underwriting work with each team, record the baseline, and rank AI and automation opportunities by value against effort and…",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D3"
@@ -1433,8 +1566,8 @@
           "id": "V_e2e.7",
           "tag": "D7",
           "title": "D7 scenario",
-          "summary": "Go-live of the Claims Intelligence Assistant (depends on D1–D6)",
-          "purpose": "Acceptance scenario for D7: Go-live of the Claims Intelligence Assistant (depends on D1–D6)",
+          "summary": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6)",
+          "purpose": "Acceptance scenario for D7: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6)",
           "code": "tests/e2e/test_d7.py",
           "status": "Planned",
           "steps": [
@@ -1442,7 +1575,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+          "test": "Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D7"
@@ -1516,46 +1649,6 @@
       }
     },
     {
-      "id": "H_handover",
-      "lane": "operate",
-      "tag": "Handover",
-      "title": "Runbook and handover",
-      "code": "docs/handover/",
-      "summary": "Runbook, walkthrough and an owner-run cycle.",
-      "purpose": "Leave the owner able to run the system without help.",
-      "steps": [
-        "Write the runbook: daily, weekly and exception tasks.",
-        "Record a walkthrough of each component.",
-        "Owner runs a full cycle while observed.",
-        "Agree the support and change process after handover."
-      ],
-      "test": "Owner completes a full cycle unaided and signs the handover record.",
-      "evidence": "Runbook, recording and signed handover record.",
-      "deps": [
-        "V_live"
-      ],
-      "questions": [],
-      "serves": [
-        "D1",
-        "D2",
-        "D3",
-        "D4",
-        "D5",
-        "D6",
-        "D7"
-      ],
-      "lines": [],
-      "children": [],
-      "status": "Planned",
-      "mode": "human",
-      "mix": {
-        "auto": 0,
-        "assist": 0,
-        "human": 0,
-        "setup": 0
-      }
-    },
-    {
       "id": "H_monitor",
       "lane": "operate",
       "tag": "Operate",
@@ -1598,8 +1691,8 @@
   "deliverables": [
     {
       "id": "D1",
-      "title": "Requirements and process redesign for the Claims Intelligence Assistant",
-      "accept": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+      "title": "Adoption and training for the Claims Intelligence Assistant",
+      "accept": "Acceptance: Weekly active users per team and observed hand-over exercises",
       "line": 3
     },
     {
@@ -1610,8 +1703,8 @@
     },
     {
       "id": "D3",
-      "title": "Solution design for the Claims Intelligence Assistant",
-      "accept": "Acceptance: Architecture decision records and signed-off design",
+      "title": "Discovery and opportunity assessment for the Claims Intelligence Assistant",
+      "accept": "Shadow real claims and underwriting work with each team, record the baseline, and rank AI and automation opportunities by value against effort and…",
       "line": 5
     },
     {
@@ -1634,8 +1727,8 @@
     },
     {
       "id": "D7",
-      "title": "Go-live of the Claims Intelligence Assistant (depends on D1–D6)",
-      "accept": "Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+      "title": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6)",
+      "accept": "Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
       "line": 9
     }
   ],

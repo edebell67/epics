@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Trade-to-Settlement Control Tower: Data Business Analyst – Commodities & Energy Trading Front Office case study",
+  "project": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Trade-to-Settlement Control Tower for a mid-size UK energy trading business: One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets. Success: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK energy trading business: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → D9 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for Role, AuditEvent, MetricEvent, WorkflowRun, Approval, Playbook, DecisionRule and SyncRecord used by every component.",
+      "summary": "Shared definitions for Role, AuditEvent, MetricEvent, WorkflowRun, Approval, Playbook, DecisionRule, SyncRecord, ProcessRecord and BaselineMeasure used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: Role, AuditEvent, MetricEvent, WorkflowRun, Approval, Playbook, DecisionRule, SyncRecord.",
+        "Define each entity: Role, AuditEvent, MetricEvent, WorkflowRun, Approval, Playbook, DecisionRule, SyncRecord, ProcessRecord, BaselineMeasure.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -386,6 +386,86 @@
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "F_contract.9",
+          "tag": "Entity",
+          "title": "ProcessRecord contract",
+          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
+          "code": "app/contracts.py#ProcessRecord",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
+          "steps": [
+            "Fields, ID, owner link and status values for ProcessRecord.",
+            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
+          "deps": [
+            "F_contract.8"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.10",
+          "tag": "Entity",
+          "title": "BaselineMeasure contract",
+          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "code": "app/contracts.py#BaselineMeasure",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "steps": [
+            "Fields, ID, owner link and status values for BaselineMeasure.",
+            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
+          "deps": [
+            "F_contract.9"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
         }
       ],
       "status": "Planned",
@@ -394,7 +474,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 8
+        "setup": 10
       }
     },
     {
@@ -1192,6 +1272,7 @@
       ],
       "label": "Solution design for the Trade-to-Settlement Control Tower",
       "deps": [
+        "D9",
         "F_contract"
       ],
       "children": [
@@ -1454,22 +1535,21 @@
     {
       "id": "D9",
       "lane": "build",
-      "tag": "Component",
-      "title": "Go-live of the Trade-to-Settlement Control Tower (depends…",
-      "code": "app/go_live_of_the_trade_to_settleme/",
-      "summary": "Implement: Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8).",
-      "purpose": "Deliver “Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8)” as a component with a clear input, output and owner.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "Confirm the expected outcome and acceptance with the owner.",
-        "Define inputs and outputs against the data contract.",
-        "Build the smallest working version.",
-        "Test against the agreed acceptance.",
-        "Document how to run it."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal. Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
-      "evidence": "Code, test result and owner sign-off.",
+      "test": "Owner acceptance: Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "What does done look like for D9?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -1478,16 +1558,81 @@
       "lines": [
         11
       ],
-      "label": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8)",
-      "deps": [
-        "F_contract"
+      "label": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D8)",
+      "deps": [],
+      "children": [
+        {
+          "id": "D9.1",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
+          "status": "Planned",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
+          "steps": [
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D9"
+          ],
+          "lines": [
+            11
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D9.2",
+          "tag": "Measure",
+          "title": "Baseline sheet",
+          "summary": "Time, volume and error figures with sources.",
+          "code": "docs/discovery/baseline.csv",
+          "status": "Planned",
+          "purpose": "Time, volume and error figures with sources.",
+          "steps": [
+            "Time, volume and error figures with sources.",
+            "Write the completion test: Each figure has a source.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each figure has a source.",
+          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
+          "deps": [
+            "D9.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D9"
+          ],
+          "lines": [
+            11
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
-      "mode": "assist",
+      "mode": "human",
       "mix": {
         "auto": 0,
         "assist": 0,
-        "human": 0,
+        "human": 2,
         "setup": 0
       }
     },
@@ -1809,8 +1954,8 @@
           "id": "V_e2e.9",
           "tag": "D9",
           "title": "D9 scenario",
-          "summary": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8)",
-          "purpose": "Acceptance scenario for D9: Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8)",
+          "summary": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D8)",
+          "purpose": "Acceptance scenario for D9: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D8)",
           "code": "tests/e2e/test_d9.py",
           "status": "Planned",
           "steps": [
@@ -1818,7 +1963,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
+          "test": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D9"
@@ -2028,8 +2173,8 @@
     },
     {
       "id": "D9",
-      "title": "Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8)",
-      "accept": "Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal",
+      "title": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D8)",
+      "accept": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
       "line": 11
     }
   ],

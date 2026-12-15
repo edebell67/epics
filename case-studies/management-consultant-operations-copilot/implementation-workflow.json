@@ -1,20 +1,16 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Operations Copilot: Management Consultant – Business Strategy & AI Evaluation Specialist case study",
+  "project": "Bid teams spend two days deciding whether to bid, and still miss deadlines",
   "context": {
-    "systems": [
-      "Microsoft 365"
-    ],
+    "systems": [],
     "languages": [],
-    "channels": [
-      "Microsoft 365"
-    ],
+    "channels": [],
     "aiTools": [],
     "ai": true,
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Operations Copilot for a mid-size UK professional services firm: An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver. Success: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK professional services firm: Bid teams spend two days deciding whether to bid, and still miss deadlines. The Operations Copilot supports: Tender summary; Fit check; Content search; Draft. Success: Bid triage time 2 days → 3 hours; Bids submitted on time 80% → 98%; Win rate 22% → 30%; Staff time on recurring admin 30% → 15%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -389,7 +385,7 @@
       "tag": "Access",
       "title": "Accounts, access and credentials",
       "code": "config/access.md · .env.example",
-      "summary": "Confirm access to Microsoft 365 and anything else in scope.",
+      "summary": "Identify every system and account in scope and confirm access.",
       "purpose": "Have working, least-privilege access to every system before building against it; keep secrets out of code.",
       "steps": [
         "List each system and account with its owner.",
@@ -402,7 +398,7 @@
       "evidence": "Access register and smoke-test output.",
       "deps": [],
       "questions": [
-        "Are there systems in use that the brief does not name?"
+        "Which systems and accounts are used today?"
       ],
       "serves": [
         "D1",
@@ -418,18 +414,18 @@
         {
           "id": "F_access.1",
           "tag": "Credential",
-          "title": "Microsoft 365 access",
-          "summary": "Account, owner, scope and secret name for Microsoft 365.",
-          "code": "config/access.md#microsoft_365",
+          "title": "Customer channels (to confirm) access",
+          "summary": "Account, owner, scope and secret name for Customer channels (to confirm).",
+          "code": "config/access.md#customer_channels_to_confirm",
           "status": "Planned",
-          "purpose": "Account, owner, scope and secret name for Microsoft 365.",
+          "purpose": "Account, owner, scope and secret name for Customer channels (to confirm).",
           "steps": [
-            "Account, owner, scope and secret name for Microsoft 365.",
-            "Write the completion test: Read-only call to Microsoft 365 succeeds.",
+            "Account, owner, scope and secret name for Customer channels (to confirm).",
+            "Write the completion test: Read-only call to Customer channels (to confirm) succeeds.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Read-only call to Microsoft 365 succeeds.",
-          "evidence": "Code at config/access.md#microsoft_365 plus the result of the completion test.",
+          "test": "Read-only call to Customer channels (to confirm) succeeds.",
+          "evidence": "Code at config/access.md#customer_channels_to_confirm plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -1008,7 +1004,7 @@
       "tag": "Integration",
       "title": "Platform integration",
       "code": "app/integrations/",
-      "summary": "Connect Microsoft 365 so data flows both ways without manual copying.",
+      "summary": "Connect the channels the owner names so data flows both ways without manual copying.",
       "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
       "steps": [
         "Confirm each platform, account and the access level needed.",
@@ -1254,10 +1250,10 @@
       "id": "D7",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the Operations Copilot (depends on D1–D6)",
+      "title": "Go-live of the Operations Copilot in bid triage (depends…",
       "code": "app/go_live_of_the_operations_copilo/",
-      "summary": "Implement: Go-live of the Operations Copilot (depends on D1–D6).",
-      "purpose": "Deliver “Go-live of the Operations Copilot (depends on D1–D6)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the Operations Copilot in bid triage (depends on D1–D6).",
+      "purpose": "Deliver “Go-live of the Operations Copilot in bid triage (depends on D1–D6)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1265,7 +1261,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8. Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+      "test": "Owner acceptance: Acceptance: Bid triage time 3 hours; Bids submitted on time 98%; Win rate 30%; Staff time on recurring admin 15%. Acceptance: Bid triage time 3 hours; Bids submitted on time 98%; Win rate 30%; Staff time on recurring admin 15%",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D7?"
@@ -1277,7 +1273,7 @@
       "lines": [
         9
       ],
-      "label": "Go-live of the Operations Copilot (depends on D1–D6)",
+      "label": "Go-live of the Operations Copilot in bid triage (depends on D1–D6)",
       "deps": [
         "F_contract"
       ],
@@ -1536,8 +1532,8 @@
           "id": "V_e2e.7",
           "tag": "D7",
           "title": "D7 scenario",
-          "summary": "Go-live of the Operations Copilot (depends on D1–D6)",
-          "purpose": "Acceptance scenario for D7: Go-live of the Operations Copilot (depends on D1–D6)",
+          "summary": "Go-live of the Operations Copilot in bid triage (depends on D1–D6)",
+          "purpose": "Acceptance scenario for D7: Go-live of the Operations Copilot in bid triage (depends on D1–D6)",
           "code": "tests/e2e/test_d7.py",
           "status": "Planned",
           "steps": [
@@ -1545,7 +1541,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+          "test": "Acceptance: Bid triage time 3 hours; Bids submitted on time 98%; Win rate 30%; Staff time on recurring admin 15%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D7"
@@ -1737,8 +1733,8 @@
     },
     {
       "id": "D7",
-      "title": "Go-live of the Operations Copilot (depends on D1–D6)",
-      "accept": "Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8",
+      "title": "Go-live of the Operations Copilot in bid triage (depends on D1–D6)",
+      "accept": "Acceptance: Bid triage time 3 hours; Bids submitted on time 98%; Win rate 30%; Staff time on recurring admin 15%",
       "line": 9
     }
   ],

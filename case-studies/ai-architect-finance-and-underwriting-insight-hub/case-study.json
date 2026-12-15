@@ -12,9 +12,9 @@
     ],
     "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
   },
-  "generated": "2026-12-15T03:10:39.336Z",
+  "generated": "2026-12-15T14:25:52.623Z",
   "slug": "ai-architect-finance-and-underwriting-insight-hub",
-  "title": "Finance and Underwriting Insight Hub: AI Architect – Cloud Data & Platform Architecture case study",
+  "title": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
   "role": {
     "title": "AI Architect – Cloud Data & Platform Architecture",
     "employer": "",
@@ -70,18 +70,16 @@
     "client": "A mid-size UK insurer",
     "sector": "Insurance",
     "problem": [
-      "Finance and underwriting report from 40 unreconciled spreadsheets",
-      "No single owner or definition for core metrics",
-      "Regulatory returns take 3 weeks to assemble"
+      "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets"
     ],
     "outcomes": [
       [
-        "Time to produce regulatory returns",
+        "Time to produce returns",
         "3 weeks",
         "4 days"
       ],
       [
-        "Metrics with an agreed owner and definition",
+        "Metrics with an owner and definition",
         "20%",
         "95%"
       ],
@@ -96,7 +94,77 @@
         "4"
       ]
     ],
-    "process": "reporting and data"
+    "process": "regulatory reporting"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "regulatory reporting",
+    "headline": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+    "situation": "Finance and underwriting report from spreadsheets with no agreed owner or definition for core metrics, so figures differ between teams.",
+    "current": [
+      [
+        "Data extracted",
+        "From each system by hand"
+      ],
+      [
+        "Spreadsheets combined",
+        "40 files"
+      ],
+      [
+        "Figures reconciled",
+        "Teams disagree on definitions"
+      ],
+      [
+        "Return assembled",
+        "Three weeks"
+      ],
+      [
+        "Queries from regulator",
+        "Hard to trace numbers back"
+      ]
+    ],
+    "role": [
+      [
+        "Automated loads",
+        "Source data loaded and checked daily"
+      ],
+      [
+        "Agreed metrics",
+        "One owner and definition per metric"
+      ],
+      [
+        "Quality rules",
+        "Failures flagged before reporting"
+      ],
+      [
+        "Lineage",
+        "Every figure traced to its source"
+      ]
+    ],
+    "people": "Metric owners approve definitions; finance signs off the return.",
+    "outcomes": [
+      [
+        "Time to produce returns",
+        "3 weeks",
+        "4 days"
+      ],
+      [
+        "Metrics with an owner and definition",
+        "20%",
+        "95%"
+      ],
+      [
+        "Manual spreadsheet steps",
+        "40",
+        "6"
+      ],
+      [
+        "Data-quality incidents per quarter",
+        "18",
+        "4"
+      ]
+    ]
   },
   "stack": [
     "Azure",
@@ -134,7 +202,7 @@
         "text": "Develop reference architectures, technical blueprints, reusable patterns and standards."
       },
       "id": "C2",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -211,61 +279,61 @@
       "kind": "Duty",
       "line": 3,
       "text": "Design and define enterprise AI, data and cloud architecture solutions.",
-      "where": "04 C1 Solution design"
+      "where": "05 C1 Solution design"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Develop reference architectures, technical blueprints, reusable patterns and standards.",
-      "where": "04 C2 Hands-on build"
+      "where": "05 C2 Hands-on build"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Architect scalable data platforms using Azure, Databricks and cloud technologies.",
-      "where": "04 C3 Enterprise integration"
+      "where": "05 C3 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Drive AI/ML architecture, including Generative AI, LLMs, multi-agent ecosystems and orchestration.",
-      "where": "04 C4 AI agents and workflows"
+      "where": "05 C4 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Establish Responsible AI, data governance, security and regulatory compliance frameworks.",
-      "where": "04 C5 Security and responsible AI"
+      "where": "05 C5 Security and responsible AI"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Design end-to-end data pipelines, lakehouse architectures and data integration solutions.",
-      "where": "04 C6 Data and governance"
+      "where": "05 C6 Data and governance"
     },
     {
       "kind": "Duty",
       "line": 9,
       "text": "Lead architecture decisions for marketing analytics platforms.",
-      "where": "04 C7 Delivery leadership"
+      "where": "05 C7 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 10,
       "text": "Drive platform modernisation, performance optimisation and production deployments.",
-      "where": "04 C8 Conversational experience"
+      "where": "05 C8 Conversational experience"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Azure and Databricks solution architecture",
-      "where": "04 C1 Solution design · 05 Architecture · 08 Why me"
+      "where": "05 C1 Solution design · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Cloud platforms – Azure / AWS / GCP",
-      "where": "04 C3 Enterprise integration · 05 Architecture · 08 Why me"
+      "where": "05 C3 Enterprise integration · 05 Architecture · 09 Why me"
     }
   ],
   "experience": [
@@ -304,5 +372,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Finance and Underwriting Insight Hub\nGoal: Deliver the Finance and Underwriting Insight Hub for a mid-size UK insurer: One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns. Success: Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition.\nDeliverable 1: Solution design for the Finance and Underwriting Insight Hub. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Hands-on build for the Finance and Underwriting Insight Hub. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 3: Enterprise integration for the Finance and Underwriting Insight Hub. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: AI agents and workflows for the Finance and Underwriting Insight Hub. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Security and responsible AI for the Finance and Underwriting Insight Hub. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 6: Data and governance for the Finance and Underwriting Insight Hub. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 7: Delivery leadership for the Finance and Underwriting Insight Hub. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 8: Conversational experience for the Finance and Underwriting Insight Hub. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 9: Go-live of the Finance and Underwriting Insight Hub (depends on D1–D8). Source systems load automatically; Data validated against quality rules; Metrics calculated from agreed definitions; Dashboards and regulatory returns produced; Metric owners sign off. Acceptance: Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Finance and Underwriting Insight Hub in regulatory reporting\nGoal: Solve this problem for a mid-size UK insurer: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4.\nDeliverable 1: Solution design for the Finance and Underwriting Insight Hub. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Hands-on build for the Finance and Underwriting Insight Hub. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 3: Enterprise integration for the Finance and Underwriting Insight Hub. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: AI agents and workflows for the Finance and Underwriting Insight Hub. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Security and responsible AI for the Finance and Underwriting Insight Hub. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 6: Data and governance for the Finance and Underwriting Insight Hub. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 7: Delivery leadership for the Finance and Underwriting Insight Hub. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 8: Conversational experience for the Finance and Underwriting Insight Hub. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 9: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8). Automated loads: Source data loaded and checked daily; Agreed metrics: One owner and definition per metric; Quality rules: Failures flagged before reporting; Lineage: Every figure traced to its source. Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

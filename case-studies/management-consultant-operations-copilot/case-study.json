@@ -12,9 +12,9 @@
     ],
     "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
   },
-  "generated": "2026-12-15T03:10:41.714Z",
+  "generated": "2026-12-15T14:25:55.825Z",
   "slug": "management-consultant-operations-copilot",
-  "title": "Operations Copilot: Management Consultant – Business Strategy & AI Evaluation Specialist case study",
+  "title": "Bid teams spend two days deciding whether to bid, and still miss deadlines",
   "role": {
     "title": "Management Consultant – Business Strategy & AI Evaluation Specialist",
     "employer": "",
@@ -66,9 +66,7 @@
     "client": "A mid-size UK professional services firm",
     "sector": "Professional services",
     "problem": [
-      "Bids, project set-up, finance close and contracting run on email and manual re-keying",
-      "Staff spend about 30% of their week on recurring administration",
-      "Leaders want AI adopted safely, with people keeping judgement and sign-off"
+      "Bid teams spend two days deciding whether to bid, and still miss deadlines"
     ],
     "outcomes": [
       [
@@ -77,14 +75,14 @@
         "3 hours"
       ],
       [
-        "Month-end close",
-        "8 days",
-        "4 days"
+        "Bids submitted on time",
+        "80%",
+        "98%"
       ],
       [
-        "Re-keyed data entries",
-        "1,200/month",
-        "150/month"
+        "Win rate",
+        "22%",
+        "30%"
       ],
       [
         "Staff time on recurring admin",
@@ -92,7 +90,77 @@
         "15%"
       ]
     ],
-    "process": "core operations"
+    "process": "bid triage"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "bid triage",
+    "headline": "Bid teams spend two days deciding whether to bid, and still miss deadlines",
+    "situation": "Bids, project set-up and contracting run on email and re-keying. Staff spend about 30% of their week on recurring administration.",
+    "current": [
+      [
+        "Tender arrives",
+        "Read in full by a senior person"
+      ],
+      [
+        "Fit assessed",
+        "Two days of meetings"
+      ],
+      [
+        "Go / no-go",
+        "Late, with partial information"
+      ],
+      [
+        "Bid written",
+        "From old documents found by hand"
+      ],
+      [
+        "Submitted",
+        "Close to the deadline"
+      ]
+    ],
+    "role": [
+      [
+        "Tender summary",
+        "Summarises scope, criteria and deadlines"
+      ],
+      [
+        "Fit check",
+        "Scores the tender against the firm's criteria"
+      ],
+      [
+        "Content search",
+        "Finds past answers and case studies"
+      ],
+      [
+        "Draft",
+        "Drafts sections for the bid writer"
+      ]
+    ],
+    "people": "Partners make the go / no-go decision; bid writers own the submission.",
+    "outcomes": [
+      [
+        "Bid triage time",
+        "2 days",
+        "3 hours"
+      ],
+      [
+        "Bids submitted on time",
+        "80%",
+        "98%"
+      ],
+      [
+        "Win rate",
+        "22%",
+        "30%"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -176,55 +244,55 @@
       "kind": "Duty",
       "line": 3,
       "text": "Evaluate AI-generated responses to complex business strategy and management consulting problems.",
-      "where": "04 C1 Delivery leadership"
+      "where": "05 C1 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Develop high-quality prompts based on realistic business scenarios and consulting challenges.",
-      "where": "04 C2 Data and governance"
+      "where": "05 C2 Data and governance"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Create accurate, well-structured model answers that demonstrate expert-level business reasoning.",
-      "where": "04 C3 Conversational experience"
+      "where": "05 C3 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Provide detailed feedback on AI responses, identifying gaps in logic, analysis, recommendations, and communication.",
-      "where": "04 C4 AI agents and workflows"
+      "where": "05 C4 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Analyze business problems involving market conditions, financial performance, competitive positioning, and organizational challenges.",
-      "where": "04 C5 Enterprise integration"
+      "where": "05 C5 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Communicate findings and recommendations through clear, professional business writing.",
-      "where": "04 C6 Solution design"
+      "where": "05 C6 Solution design"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Professional experience in management consulting, business strategy, or a closely related field.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Expertise in business strategy, structured problem-solving, business analysis, market research, financial analysis and stakeholder management.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Ability to break down complex business problems into structured, logical components.",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     }
   ],
   "experience": [
@@ -259,5 +327,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Operations Copilot\nGoal: Deliver the Operations Copilot for a mid-size UK professional services firm: An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver. Success: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Data and governance for the Operations Copilot. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 3: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the Operations Copilot. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Operations Copilot (depends on D1–D6). A bid, project, month-end or contract task starts; The copilot gathers the documents and data; It drafts the triage, set-up, close or contract pack; A named person reviews and approves; The result is filed, with an audit trail. Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Operations Copilot in bid triage\nGoal: Solve this problem for a mid-size UK professional services firm: Bid teams spend two days deciding whether to bid, and still miss deadlines. The Operations Copilot supports: Tender summary; Fit check; Content search; Draft. Success: Bid triage time 2 days → 3 hours; Bids submitted on time 80% → 98%; Win rate 22% → 30%; Staff time on recurring admin 30% → 15%.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Data and governance for the Operations Copilot. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 3: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the Operations Copilot. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Operations Copilot in bid triage (depends on D1–D6). Tender summary: Summarises scope, criteria and deadlines; Fit check: Scores the tender against the firm's criteria; Content search: Finds past answers and case studies; Draft: Drafts sections for the bid writer. Acceptance: Bid triage time 3 hours; Bids submitted on time 98%; Win rate 30%; Staff time on recurring admin 15%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

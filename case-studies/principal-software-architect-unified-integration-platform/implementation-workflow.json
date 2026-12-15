@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Unified Integration Platform: Principal Software Architect case study",
+  "project": "Every release risks breaking another team's service because integrations are undocumented",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Unified Integration Platform for a fast-grown UK data platform business: One governed integration layer with defined API contracts that every product team builds on, replacing point-to-point links. Success: Point-to-point integrations down 70%; new integrations delivered in days, not months. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a fast-grown UK data platform business: Every release risks breaking another team's service because integrations are undocumented. The Unified Integration Platform supports: API contracts; Dependency map; Contract tests; Shared patterns. Success: Release incidents from integrations 12 a month → 2 a month; Interfaces documented 25% → 100%; Time to add an integration 6 weeks → 1 week; Point-to-point links 140 → 30. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -985,7 +985,7 @@
         "Build the connection with retries and error logging.",
         "Run a two-way test with real (test) records."
       ],
-      "test": "Owner acceptance: Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
+      "test": "Owner acceptance: API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
       "evidence": "Field mapping table and integration test log.",
       "questions": [
         "Which platform is the website or store built on?"
@@ -997,7 +997,7 @@
       "lines": [
         7
       ],
-      "label": "Go-live of the Unified Integration Platform (depends on D1–D4)",
+      "label": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D4)",
       "deps": [
         "F_access",
         "F_contract"
@@ -1252,8 +1252,8 @@
           "id": "V_e2e.5",
           "tag": "D5",
           "title": "D5 scenario",
-          "summary": "Go-live of the Unified Integration Platform (depends on D1–D4)",
-          "purpose": "Acceptance scenario for D5: Go-live of the Unified Integration Platform (depends on D1–D4)",
+          "summary": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D4)",
+          "purpose": "Acceptance scenario for D5: Go-live of the Unified Integration Platform in cross-team release (depends on D1–D4)",
           "code": "tests/e2e/test_d5.py",
           "status": "Planned",
           "steps": [
@@ -1261,7 +1261,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…",
+          "test": "API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D5"
@@ -1435,8 +1435,8 @@
     },
     {
       "id": "D5",
-      "title": "Go-live of the Unified Integration Platform (depends on D1–D4)",
-      "accept": "Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…",
+      "title": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D4)",
+      "accept": "API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…",
       "line": 7
     }
   ],

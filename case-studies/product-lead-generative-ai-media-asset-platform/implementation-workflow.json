@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "AI Media Asset Platform: Product Lead – Generative AI / Media Technology case study",
+  "project": "Enterprise customers cannot find or reuse their own video because only 20% of it is tagged",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the AI Media Asset Platform for a fast-growing UK media technology business: A customer-facing media asset management platform where AI tags, searches, translates and repurposes video for enterprise customers. Success: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a fast-growing UK media technology business: Enterprise customers cannot find or reuse their own video because only 20% of it is tagged. The AI Media Asset Platform supports: Auto-tagging; Natural-language search; Rights check; Localise. Success: Archive tagged 20% → 95%; Time to find a clip 45 min → 3 min; Footage re-bought £300k a year → £60k a year; Paying enterprise customers 0 → 12. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for Playbook, DecisionRule, MetricEvent, WorkflowRun, Approval and SyncRecord used by every component.",
+      "summary": "Shared definitions for Playbook, DecisionRule, MetricEvent, WorkflowRun, Approval, SyncRecord and HandoverRecord used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: Playbook, DecisionRule, MetricEvent, WorkflowRun, Approval, SyncRecord.",
+        "Define each entity: Playbook, DecisionRule, MetricEvent, WorkflowRun, Approval, SyncRecord, HandoverRecord.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -292,6 +292,44 @@
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "F_contract.7",
+          "tag": "Entity",
+          "title": "HandoverRecord contract",
+          "summary": "Fields, ID, owner link and status values for HandoverRecord.",
+          "code": "app/contracts.py#HandoverRecord",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for HandoverRecord.",
+          "steps": [
+            "Fields, ID, owner link and status values for HandoverRecord.",
+            "Write the completion test: Valid and invalid HandoverRecord fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid HandoverRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#HandoverRecord plus the result of the completion test.",
+          "deps": [
+            "F_contract.6"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
         }
       ],
       "status": "Planned",
@@ -300,7 +338,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 6
+        "setup": 7
       }
     },
     {
@@ -1034,22 +1072,21 @@
     {
       "id": "D6",
       "lane": "build",
-      "tag": "Component",
-      "title": "Requirements and process redesign for the AI Media Asset…",
-      "code": "app/requirements_and_process_redesig/",
-      "summary": "Implement: Requirements and process redesign for the AI Media Asset Platform.",
-      "purpose": "Deliver “Requirements and process redesign for the AI Media Asset Platform” as a component with a clear input, output and owner.",
+      "tag": "Handover",
+      "title": "Handover and training",
+      "code": "docs/handover/",
+      "summary": "Guide, walkthrough and an owner-run exercise so the client can run it alone.",
+      "purpose": "Leave the client able to run and change the system without help.",
       "steps": [
-        "Confirm the expected outcome and acceptance with the owner.",
-        "Define inputs and outputs against the data contract.",
-        "Build the smallest working version.",
-        "Test against the agreed acceptance.",
-        "Document how to run it."
+        "Write the runbook: daily, weekly and exception tasks.",
+        "Record a walkthrough of each component.",
+        "Owner runs a full cycle while observed.",
+        "Agree the support and change process after handover."
       ],
-      "test": "Owner acceptance: Acceptance: Traceable requirements, each with an acceptance test and named reviewer. Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
-      "evidence": "Code, test result and owner sign-off.",
+      "test": "Owner acceptance: Acceptance: Weekly active users per team and observed hand-over exercises. Owner completes a full cycle unaided and signs the handover record.",
+      "evidence": "Runbook, recording and signed handover record.",
       "questions": [
-        "What does done look like for D6?"
+        "Who will own the system after handover?"
       ],
       "status": "Planned",
       "serves": [
@@ -1058,16 +1095,150 @@
       "lines": [
         8
       ],
-      "label": "Requirements and process redesign for the AI Media Asset Platform",
-      "deps": [
-        "F_contract"
+      "label": "Adoption and training for the AI Media Asset Platform",
+      "deps": [],
+      "children": [
+        {
+          "id": "D6.1",
+          "tag": "Docs",
+          "title": "Runbook",
+          "summary": "Daily, weekly and exception tasks with screenshots and who does each.",
+          "code": "docs/handover/runbook.md",
+          "status": "Planned",
+          "purpose": "Daily, weekly and exception tasks with screenshots and who does each.",
+          "steps": [
+            "Daily, weekly and exception tasks with screenshots and who does each.",
+            "Write the completion test: A new person follows the runbook for one cycle without asking.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A new person follows the runbook for one cycle without asking.",
+          "evidence": "Code at docs/handover/runbook.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.2",
+          "tag": "Training",
+          "title": "Walkthrough recording",
+          "summary": "Short recorded walkthrough per component.",
+          "code": "docs/handover/recordings.md",
+          "status": "Planned",
+          "purpose": "Short recorded walkthrough per component.",
+          "steps": [
+            "Short recorded walkthrough per component.",
+            "Write the completion test: Each component has a recording under 10 minutes.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each component has a recording under 10 minutes.",
+          "evidence": "Code at docs/handover/recordings.md plus the result of the completion test.",
+          "deps": [
+            "D6.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.3",
+          "tag": "Proof",
+          "title": "Owner-run exercise",
+          "summary": "Owner runs a full cycle while observed; issues logged.",
+          "code": "docs/handover/exercise.md",
+          "status": "Planned",
+          "purpose": "Owner runs a full cycle while observed; issues logged.",
+          "steps": [
+            "Owner runs a full cycle while observed.",
+            "Issues logged.",
+            "Write the completion test: Exercise completed with no blocking issue.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Exercise completed with no blocking issue.",
+          "evidence": "Code at docs/handover/exercise.md plus the result of the completion test.",
+          "deps": [
+            "D6.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.4",
+          "tag": "Agreement",
+          "title": "Support and change route",
+          "summary": "How changes are requested, approved and released after handover.",
+          "code": "docs/handover/support.md",
+          "status": "Planned",
+          "purpose": "How changes are requested, approved and released after handover.",
+          "steps": [
+            "How changes are requested, approved and released after handover.",
+            "Write the completion test: Owner signs the support and change route.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner signs the support and change route.",
+          "evidence": "Code at docs/handover/support.md plus the result of the completion test.",
+          "deps": [
+            "D6.3"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
       "mode": "human",
       "mix": {
         "auto": 0,
         "assist": 0,
-        "human": 0,
+        "human": 4,
         "setup": 0
       }
     },
@@ -1075,10 +1246,10 @@
       "id": "D7",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the AI Media Asset Platform (depends on D1–D6)",
+      "title": "Go-live of the AI Media Asset Platform in video archive…",
       "code": "app/go_live_of_the_ai_media_asset_pl/",
-      "summary": "Implement: Go-live of the AI Media Asset Platform (depends on D1–D6).",
-      "purpose": "Deliver “Go-live of the AI Media Asset Platform (depends on D1–D6)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6).",
+      "purpose": "Deliver “Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1086,7 +1257,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one. Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one",
+      "test": "Owner acceptance: Acceptance: Archive tagged 95%; Time to find a clip 3 min; Footage re-bought £60k a year; Paying enterprise customers 12. Acceptance: Archive tagged 95%; Time to find a clip 3 min; Footage re-bought £60k a year; Paying enterprise customers 12",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D7?"
@@ -1098,7 +1269,7 @@
       "lines": [
         9
       ],
-      "label": "Go-live of the AI Media Asset Platform (depends on D1–D6)",
+      "label": "Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6)",
       "deps": [
         "F_contract"
       ],
@@ -1323,8 +1494,8 @@
           "id": "V_e2e.6",
           "tag": "D6",
           "title": "D6 scenario",
-          "summary": "Requirements and process redesign for the AI Media Asset Platform",
-          "purpose": "Acceptance scenario for D6: Requirements and process redesign for the AI Media Asset Platform",
+          "summary": "Adoption and training for the AI Media Asset Platform",
+          "purpose": "Acceptance scenario for D6: Adoption and training for the AI Media Asset Platform",
           "code": "tests/e2e/test_d6.py",
           "status": "Planned",
           "steps": [
@@ -1332,7 +1503,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+          "test": "Acceptance: Weekly active users per team and observed hand-over exercises",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D6"
@@ -1357,8 +1528,8 @@
           "id": "V_e2e.7",
           "tag": "D7",
           "title": "D7 scenario",
-          "summary": "Go-live of the AI Media Asset Platform (depends on D1–D6)",
-          "purpose": "Acceptance scenario for D7: Go-live of the AI Media Asset Platform (depends on D1–D6)",
+          "summary": "Go-live of the AI Media Asset Platform in video archive search and reuse (depends on…",
+          "purpose": "Acceptance scenario for D7: Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6)",
           "code": "tests/e2e/test_d7.py",
           "status": "Planned",
           "steps": [
@@ -1366,7 +1537,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one",
+          "test": "Acceptance: Archive tagged 95%; Time to find a clip 3 min; Footage re-bought £60k a year; Paying enterprise customers 12",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D7"
@@ -1419,46 +1590,6 @@
       "questions": [
         "Is there a date or event the go-live must meet?"
       ],
-      "serves": [
-        "D1",
-        "D2",
-        "D3",
-        "D4",
-        "D5",
-        "D6",
-        "D7"
-      ],
-      "lines": [],
-      "children": [],
-      "status": "Planned",
-      "mode": "human",
-      "mix": {
-        "auto": 0,
-        "assist": 0,
-        "human": 0,
-        "setup": 0
-      }
-    },
-    {
-      "id": "H_handover",
-      "lane": "operate",
-      "tag": "Handover",
-      "title": "Runbook and handover",
-      "code": "docs/handover/",
-      "summary": "Runbook, walkthrough and an owner-run cycle.",
-      "purpose": "Leave the owner able to run the system without help.",
-      "steps": [
-        "Write the runbook: daily, weekly and exception tasks.",
-        "Record a walkthrough of each component.",
-        "Owner runs a full cycle while observed.",
-        "Agree the support and change process after handover."
-      ],
-      "test": "Owner completes a full cycle unaided and signs the handover record.",
-      "evidence": "Runbook, recording and signed handover record.",
-      "deps": [
-        "V_live"
-      ],
-      "questions": [],
       "serves": [
         "D1",
         "D2",
@@ -1552,14 +1683,14 @@
     },
     {
       "id": "D6",
-      "title": "Requirements and process redesign for the AI Media Asset Platform",
-      "accept": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+      "title": "Adoption and training for the AI Media Asset Platform",
+      "accept": "Acceptance: Weekly active users per team and observed hand-over exercises",
       "line": 8
     },
     {
       "id": "D7",
-      "title": "Go-live of the AI Media Asset Platform (depends on D1–D6)",
-      "accept": "Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one",
+      "title": "Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6)",
+      "accept": "Acceptance: Archive tagged 95%; Time to find a clip 3 min; Footage re-bought £60k a year; Paying enterprise customers 12",
       "line": 9
     }
   ],

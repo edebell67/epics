@@ -12,9 +12,9 @@
     ],
     "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
   },
-  "generated": "2026-12-15T03:10:38.913Z",
+  "generated": "2026-12-15T14:25:52.118Z",
   "slug": "solution-architect-governed-knowledge-assistant",
-  "title": "Governed Knowledge Assistant: Solution Architect – Unstructured Data & AI case study",
+  "title": "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one",
   "role": {
     "title": "Solution Architect – Unstructured Data & AI",
     "employer": "",
@@ -112,33 +112,101 @@
     "client": "A UK bank",
     "sector": "Banking",
     "problem": [
-      "Knowledge sits across six repositories with no common metadata",
-      "Staff spend hours a week searching for policy and procedure",
-      "Regulators require retention, lineage and access control on every document"
+      "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one"
     ],
     "outcomes": [
       [
-        "Time to find a policy answer",
-        "25 min",
-        "5 min"
+        "Time to find a policy",
+        "20 min",
+        "1 min"
       ],
       [
-        "Content with an owner and classification",
-        "35%",
-        "100%"
+        "Answers from outdated documents",
+        "15%",
+        "<1%"
       ],
       [
-        "Repositories searchable in one place",
-        "1",
-        "6"
+        "Documents with metadata",
+        "30%",
+        "98%"
       ],
       [
-        "Answers with a permitted source cited",
-        "n/a",
-        "100%"
+        "Staff using it weekly",
+        "0",
+        "65%"
       ]
     ],
-    "process": "knowledge and content"
+    "process": "policy and procedure lookup"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "policy and procedure lookup",
+    "headline": "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one",
+    "situation": "Policies and procedures sit in six repositories with no common metadata. Front-line staff search by keyword, and regulators expect retention and access control on everything.",
+    "current": [
+      [
+        "Staff need an answer",
+        "Not sure which repository holds it"
+      ],
+      [
+        "Search",
+        "Keyword search returns old versions"
+      ],
+      [
+        "Ask a colleague",
+        "Answers vary"
+      ],
+      [
+        "Act on it",
+        "Sometimes on an outdated policy"
+      ],
+      [
+        "Audit",
+        "Hard to show which version was used"
+      ]
+    ],
+    "role": [
+      [
+        "Classify",
+        "Tags each document with owner, version and retention"
+      ],
+      [
+        "Answer",
+        "Answers questions from current documents only"
+      ],
+      [
+        "Cite",
+        "Links each answer to the exact clause and version"
+      ],
+      [
+        "Control access",
+        "Shows only what each person is cleared to see"
+      ]
+    ],
+    "people": "Policy owners approve sources; staff decide what to do.",
+    "outcomes": [
+      [
+        "Time to find a policy",
+        "20 min",
+        "1 min"
+      ],
+      [
+        "Answers from outdated documents",
+        "15%",
+        "<1%"
+      ],
+      [
+        "Documents with metadata",
+        "30%",
+        "98%"
+      ],
+      [
+        "Staff using it weekly",
+        "0",
+        "65%"
+      ]
+    ]
   },
   "stack": [
     "RAG",
@@ -187,10 +255,10 @@
         "fromReq": true
       },
       "id": "C3",
-      "key": 8,
-      "name": "Retrieval (RAG)",
-      "does": "Hybrid vector and keyword search over approved documents with re-ranking; every answer cites its sources and refuses when nothing relevant is found.",
-      "proof": "Known-answer test set with citation accuracy above the agreed threshold."
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real knowledge and content work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
     },
     {
       "duty": {
@@ -222,85 +290,85 @@
       "kind": "Duty",
       "line": 3,
       "text": "Design solutions that integrate and govern content across Collibra, IBM FileNet, Pega, SharePoint, Confluence, ServiceNow, email platforms and GCP services.",
-      "where": "04 C1 Enterprise integration"
+      "where": "05 C1 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Enterprise content management and unstructured data architecture.",
-      "where": "04 C2 Solution design"
+      "where": "05 C2 Solution design"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "AI/GenAI solutions including Document AI, Semantic Search, RAG, Knowledge Management, and Intelligent Content Discovery.",
-      "where": "04 C3 Retrieval (RAG)"
+      "where": "05 C3 Discovery and opportunity assessment"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Integration of content repositories with governance platforms such as Collibra.",
-      "where": "04 C4 Data and governance"
+      "where": "05 C4 Data and governance"
     },
     {
       "kind": "Duty",
       "line": 13,
       "text": "Strong stakeholder management and architecture governance experience.",
-      "where": "04 C5 Delivery leadership"
+      "where": "05 C5 Delivery leadership"
     },
     {
       "kind": "Requirement",
       "line": 5,
       "text": "Enterprise content management and unstructured data architecture.",
-      "where": "04 C2 Solution design · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C2 Solution design · 05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 6,
       "text": "AI/GenAI solutions including Document AI, Semantic Search, RAG, Knowledge Management, and Intelligent Content Discovery.",
-      "where": "04 C3 Retrieval (RAG) · 05 Architecture · 08 Why me"
+      "where": "05 C3 Discovery and opportunity assessment · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 7,
       "text": "Integration of content repositories with governance platforms such as Collibra.",
-      "where": "04 C4 Data and governance · 04 C1 Enterprise integration"
+      "where": "05 C4 Data and governance · 05 C1 Enterprise integration"
     },
     {
       "kind": "Requirement",
       "line": 8,
       "text": "Strong understanding of GCP services including Vertex AI, Document AI, BigQuery, Dataplex, Cloud Storage, IAM, and DLP.",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 9,
       "text": "Design of metadata, data lineage, retention, classification, and compliance frameworks.",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Experience implementing enterprise search, knowledge repositories, and AI-powered assistants/copilots.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Ability to define scalable, secure, and compliant architectures for document and content-intensive environments.",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Experience in Banking/Financial Services environments.",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Strong stakeholder management and architecture governance experience.",
-      "where": "04 C5 Delivery leadership · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C5 Delivery leadership · 05 Architecture · 06 Delivery · 09 Why me"
     }
   ],
   "experience": [
@@ -339,5 +407,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Governed Knowledge Assistant\nGoal: Deliver the Governed Knowledge Assistant for a UK bank: One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited. Success: Time to find policy answers down 80%; 100% of indexed content classified and owned.\nDeliverable 1: Enterprise integration for the Governed Knowledge Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 2: Solution design for the Governed Knowledge Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 3: Retrieval (RAG) for the Governed Knowledge Assistant. Hybrid vector and keyword search over approved documents with re-ranking; every answer cites its sources and refuses when nothing relevant is found. Acceptance: Known-answer test set with citation accuracy above the agreed threshold.\nDeliverable 4: Data and governance for the Governed Knowledge Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 5: Delivery leadership for the Governed Knowledge Assistant. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Go-live of the Governed Knowledge Assistant (depends on D1–D5). Content from document stores, wikis and email is indexed; Each item is classified, given an owner and a retention rule; Staff ask questions in plain English; Answers cite sources the user is permitted to see; Gaps and stale content go back to content owners. Acceptance: Time to find policy answers down 80%; 100% of indexed content classified and owned.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Governed Knowledge Assistant in policy and procedure lookup\nGoal: Solve this problem for a UK bank: Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one. The Governed Knowledge Assistant supports: Classify; Answer; Cite; Control access. Success: Time to find a policy 20 min → 1 min; Answers from outdated documents 15% → <1%; Documents with metadata 30% → 98%; Staff using it weekly 0 → 65%.\nDeliverable 1: Enterprise integration for the Governed Knowledge Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 2: Solution design for the Governed Knowledge Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 3: Discovery and opportunity assessment for the Governed Knowledge Assistant. Shadow real knowledge and content work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 4: Data and governance for the Governed Knowledge Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 5: Delivery leadership for the Governed Knowledge Assistant. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5). Classify: Tags each document with owner, version and retention; Answer: Answers questions from current documents only; Cite: Links each answer to the exact clause and version; Control access: Shows only what each person is cleared to see. Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

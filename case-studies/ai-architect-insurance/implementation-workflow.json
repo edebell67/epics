@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Claims Intelligence Assistant: AI Architect case study",
+  "project": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Claims Intelligence Assistant for a mid-size UK insurer with 900,000 policies: An AI assistant live for 300 claims handlers that prepares every new claim for a decision. Success: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK insurer with 900,000 policies: Claims handlers spend 40% of their time gathering documents and checking policy wording. The Claims Intelligence Assistant supports: Claim pack; Cover check; Fraud signals; Shared platform. Success: Time to decision 7 days → 2 days; Handler time gathering documents 40% → 12%; Fraud found at first notice 10% → 45%; AI pilots on the governed platform 0 of 5 → 5 of 5. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → D9 → D10 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -1770,10 +1770,10 @@
       "id": "D10",
       "lane": "build",
       "tag": "Component",
-      "title": "Go-live of the Claims Intelligence Assistant (depends on…",
+      "title": "Go-live of the Claims Intelligence Assistant in claims…",
       "code": "app/go_live_of_the_claims_intelligen/",
-      "summary": "Implement: Go-live of the Claims Intelligence Assistant (depends on D1–D9).",
-      "purpose": "Deliver “Go-live of the Claims Intelligence Assistant (depends on D1–D9)” as a component with a clear input, output and owner.",
+      "summary": "Implement: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9).",
+      "purpose": "Deliver “Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9)” as a component with a clear input, output and owner.",
       "steps": [
         "Confirm the expected outcome and acceptance with the owner.",
         "Define inputs and outputs against the data contract.",
@@ -1781,7 +1781,7 @@
         "Test against the agreed acceptance.",
         "Document how to run it."
       ],
-      "test": "Owner acceptance: Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21. Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+      "test": "Owner acceptance: Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5. Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
       "evidence": "Code, test result and owner sign-off.",
       "questions": [
         "What does done look like for D10?"
@@ -1793,7 +1793,7 @@
       "lines": [
         12
       ],
-      "label": "Go-live of the Claims Intelligence Assistant (depends on D1–D9)",
+      "label": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9)",
       "deps": [
         "F_contract"
       ],
@@ -2160,8 +2160,8 @@
           "id": "V_e2e.10",
           "tag": "D10",
           "title": "D10 scenario",
-          "summary": "Go-live of the Claims Intelligence Assistant (depends on D1–D9)",
-          "purpose": "Acceptance scenario for D10: Go-live of the Claims Intelligence Assistant (depends on D1–D9)",
+          "summary": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9)",
+          "purpose": "Acceptance scenario for D10: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9)",
           "code": "tests/e2e/test_d10.py",
           "status": "Planned",
           "steps": [
@@ -2169,7 +2169,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+          "test": "Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D10"
@@ -2388,8 +2388,8 @@
     },
     {
       "id": "D10",
-      "title": "Go-live of the Claims Intelligence Assistant (depends on D1–D9)",
-      "accept": "Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21",
+      "title": "Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9)",
+      "accept": "Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5",
       "line": 12
     }
   ],

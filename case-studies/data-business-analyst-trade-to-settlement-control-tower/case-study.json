@@ -12,9 +12,9 @@
     ],
     "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
   },
-  "generated": "2026-12-15T03:10:42.171Z",
+  "generated": "2026-12-15T14:25:56.857Z",
   "slug": "data-business-analyst-trade-to-settlement-control-tower",
-  "title": "Trade-to-Settlement Control Tower: Data Business Analyst – Commodities & Energy Trading Front Office case study",
+  "title": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
   "role": {
     "title": "Data Business Analyst – Commodities & Energy Trading Front Office",
     "employer": "",
@@ -78,33 +78,101 @@
     "client": "A mid-size UK energy trading business",
     "sector": "Energy trading",
     "problem": [
-      "Trade capture, nominations and settlement rely on spreadsheets around an ageing ETRM",
-      "Month-end reconciliation takes 6 analyst-days",
-      "Audit asks for a full trail from deal to invoice"
+      "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM"
     ],
     "outcomes": [
       [
-        "Manual reconciliation effort",
-        "6 days/month",
-        "1.5 days/month"
+        "Month-end reconciliation",
+        "6 days",
+        "1.5 days"
       ],
       [
-        "Nomination errors",
-        "3.1%",
-        "0.6%"
+        "Invoice disputes",
+        "8%",
+        "2%"
       ],
       [
-        "Deal-to-invoice traceability",
-        "partial",
-        "complete"
+        "Spreadsheet steps",
+        "35",
+        "5"
       ],
       [
-        "Report production time",
-        "4 h",
-        "20 min"
+        "Deals with full audit trail",
+        "60%",
+        "100%"
       ]
     ],
     "process": "trade-to-settlement"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "trade-to-settlement",
+    "headline": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
+    "situation": "Trade capture, nominations and settlement rely on spreadsheets around an ageing ETRM. Audit asks for a trail from deal to invoice.",
+    "current": [
+      [
+        "Deal captured",
+        "Some fields keyed twice"
+      ],
+      [
+        "Nominated and scheduled",
+        "Spreadsheets between teams"
+      ],
+      [
+        "Actuals received",
+        "Matched by hand"
+      ],
+      [
+        "Invoice produced",
+        "Errors found by counterparties"
+      ],
+      [
+        "Month-end",
+        "Six analyst-days"
+      ]
+    ],
+    "role": [
+      [
+        "Capture check",
+        "Validates each deal against the confirmation"
+      ],
+      [
+        "Matching",
+        "Matches actuals to nominations and flags differences"
+      ],
+      [
+        "Explanation",
+        "Explains each exception with the data behind it"
+      ],
+      [
+        "Trail",
+        "Keeps one record from deal to invoice"
+      ]
+    ],
+    "people": "Operations approves every exception; traders own deal amendments.",
+    "outcomes": [
+      [
+        "Month-end reconciliation",
+        "6 days",
+        "1.5 days"
+      ],
+      [
+        "Invoice disputes",
+        "8%",
+        "2%"
+      ],
+      [
+        "Spreadsheet steps",
+        "35",
+        "5"
+      ],
+      [
+        "Deals with full audit trail",
+        "60%",
+        "100%"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -217,73 +285,73 @@
       "kind": "Duty",
       "line": 3,
       "text": "Help users find and use data - understanding market and fundamental data feeding forecasting & pre trade analytics",
-      "where": "04 C1 Data and governance"
+      "where": "05 C1 Data and governance"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Analysing data with tools such as Databricks, SQL, Python, Power Query and Excel",
-      "where": "04 C2 Conversational experience"
+      "where": "05 C2 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Helping business owners govern and catalogue their data",
-      "where": "04 C3 AI agents and workflows"
+      "where": "05 C3 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Creating and maintaining a central catalogue under the steer of Data Owners in the business",
-      "where": "04 C4 Security and responsible AI"
+      "where": "05 C4 Security and responsible AI"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Chairing meetings to review the catalogue, identify data quality issues and manage continuous improvements",
-      "where": "04 C5 Delivery leadership"
+      "where": "05 C5 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Delivering new data and analytics solutions with the Data Engineering Team",
-      "where": "04 C6 Solution design"
+      "where": "05 C6 Solution design"
     },
     {
       "kind": "Duty",
       "line": 9,
       "text": "Working with the users to understand and prioritise their needs for new data or analytics",
-      "where": "04 C7 Enterprise integration"
+      "where": "05 C7 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 10,
       "text": "Performing hands-on system or data analysis to define functional and system requirements",
-      "where": "04 C8 Requirements and process redesign"
+      "where": "05 C8 Requirements and process redesign"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Senior IT Business Analyst / Data Analyst with experience of a Commodities Trading business and market and fundamental data",
-      "where": "04 C8 Requirements and process redesign · 08 Why me"
+      "where": "05 C8 Requirements and process redesign · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Understanding of data engineering and data modelling concepts",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 14,
       "text": "Hands-on delivery experience with SQL, Power Query, Excel VBA, Python, Databricks, Power BI",
-      "where": "05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 15,
       "text": "IT delivery management experience using Kanban, Scrum or other agile approaches",
-      "where": "04 C5 Delivery leadership · 06 Delivery · 08 Why me"
+      "where": "05 C5 Delivery leadership · 06 Delivery · 09 Why me"
     }
   ],
   "experience": [
@@ -319,5 +387,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Trade-to-Settlement Control Tower\nGoal: Deliver the Trade-to-Settlement Control Tower for a mid-size UK energy trading business: One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets. Success: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal.\nDeliverable 1: Data and governance for the Trade-to-Settlement Control Tower. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 2: Conversational experience for the Trade-to-Settlement Control Tower. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the Trade-to-Settlement Control Tower. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Security and responsible AI for the Trade-to-Settlement Control Tower. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Delivery leadership for the Trade-to-Settlement Control Tower. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Solution design for the Trade-to-Settlement Control Tower. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Enterprise integration for the Trade-to-Settlement Control Tower. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 8: Requirements and process redesign for the Trade-to-Settlement Control Tower. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 9: Go-live of the Trade-to-Settlement Control Tower (depends on D1–D8). Deal captured in the ETRM; Nomination generated and checked; Positions and invoices reconciled automatically; Exceptions explained to an analyst for decision; Invoice released with a full audit trail. Acceptance: Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Trade-to-Settlement Control Tower in trade-to-settlement\nGoal: Solve this problem for a mid-size UK energy trading business: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%.\nDeliverable 1: Data and governance for the Trade-to-Settlement Control Tower. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 2: Conversational experience for the Trade-to-Settlement Control Tower. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the Trade-to-Settlement Control Tower. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Security and responsible AI for the Trade-to-Settlement Control Tower. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Delivery leadership for the Trade-to-Settlement Control Tower. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Solution design for the Trade-to-Settlement Control Tower. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Enterprise integration for the Trade-to-Settlement Control Tower. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 8: Requirements and process redesign for the Trade-to-Settlement Control Tower. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 9: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D8). Capture check: Validates each deal against the confirmation; Matching: Matches actuals to nominations and flags differences; Explanation: Explains each exception with the data behind it; Trail: Keeps one record from deal to invoice. Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

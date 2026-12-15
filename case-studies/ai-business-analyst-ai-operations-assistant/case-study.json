@@ -1,0 +1,439 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Operations Assistant",
+    "what": "One governed set of AI agents and automated workflows that takes repetitive work out of finance, HR, engineering and operations across the group",
+    "journey": [
+      "A team flags a repetitive task or slow process",
+      "It is mapped and baselined, then ranked by value against effort and risk",
+      "An agent or automated workflow is prototyped with the team and tested",
+      "It goes live with a named approver and security checks",
+      "Impact is measured and the pattern is rolled out to the next team"
+    ],
+    "success": "12,000 hours a year of manual work removed; every live automation measured against its baseline"
+  },
+  "generated": "2026-12-15T14:25:54.239Z",
+  "slug": "ai-business-analyst-ai-operations-assistant",
+  "title": "Engineers sent to critical-infrastructure sites without the job history or parts to fix the fault first time",
+  "role": {
+    "title": "AI Business Analyst",
+    "employer": "",
+    "location": "Remote UK",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Working with teams across finance, HR, engineering and operations to understand existing processes, challenges and inefficiencies."
+      },
+      {
+        "line": 5,
+        "text": "Identifying opportunities to use AI, automation and better-connected systems to improve productivity and reduce repetitive work."
+      },
+      {
+        "line": 6,
+        "text": "Mapping processes, gathering requirements and translating business problems into practical solutions."
+      },
+      {
+        "line": 7,
+        "text": "Building and testing prototypes, AI agents and automated workflows using appropriate tools."
+      },
+      {
+        "line": 8,
+        "text": "Working closely with software developers and technical teams where more complex integrations or development are needed."
+      },
+      {
+        "line": 9,
+        "text": "Helping colleagues understand and adopt new technology, particularly those who may be less familiar with AI."
+      },
+      {
+        "line": 10,
+        "text": "Ensuring solutions are introduced responsibly, with appropriate consideration for data security, privacy and governance."
+      },
+      {
+        "line": 11,
+        "text": "Measuring the impact of improvements and identifying opportunities to introduce successful approaches elsewhere in the business."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 13,
+        "text": "Strong business analysis and process mapping skills, with experience working across different departments."
+      },
+      {
+        "line": 14,
+        "text": "Practical experience using AI tools, automation platforms or low-code solutions in a business environment."
+      },
+      {
+        "line": 15,
+        "text": "An understanding of AI agents, large language models and how they can be applied to real business problems."
+      },
+      {
+        "line": 16,
+        "text": "Familiarity with APIs, integrations, data flows and how software systems communicate."
+      },
+      {
+        "line": 17,
+        "text": "Experience working alongside developers and translating business requirements into technical solutions."
+      },
+      {
+        "line": 18,
+        "text": "The confidence to engage with both technical and non-technical stakeholders."
+      },
+      {
+        "line": 19,
+        "text": "A sensible approach to AI adoption, including an understanding of security, privacy and the limitations of the technology."
+      },
+      {
+        "line": 20,
+        "text": "Experience with Microsoft Copilot, Copilot Studio, Power Automate or the wider Power Platform would be useful."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An established technology business in GreenTech and critical infrastructure, grown through acquisitions, wants a structured approach to AI adoption, automation and process improvement."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "industrial",
+    "client": "An established technology business in GreenTech and critical infrastructure, grown through acquisitions",
+    "sector": "GreenTech and critical infrastructure",
+    "problem": [
+      "Engineers sent to critical-infrastructure sites without the job history or parts to fix the fault first time"
+    ],
+    "outcomes": [
+      [
+        "First-time fix rate",
+        "62%",
+        "81%"
+      ],
+      [
+        "Jobs breaching SLA",
+        "14%",
+        "5%"
+      ],
+      [
+        "Dispatcher time per job",
+        "25 min",
+        "8 min"
+      ],
+      [
+        "Job close to invoice",
+        "9 days",
+        "2 days"
+      ]
+    ],
+    "process": "field-service dispatch"
+  },
+  "company": "An established technology business in GreenTech and critical infrastructure, grown through acquisitions",
+  "kase": {
+    "fit": {},
+    "process": "field-service dispatch",
+    "headline": "Engineers sent to critical-infrastructure sites without the job history or parts to fix the fault first time",
+    "situation": "Three acquired engineering businesses each kept their own job, asset and stores systems. Dispatchers book maintenance and fault visits by phoning between teams and copying details into emails.",
+    "current": [
+      [
+        "Fault or maintenance request logged",
+        "Logged in one of three job systems, depending on which acquired business owns the site"
+      ],
+      [
+        "Dispatcher plans the visit",
+        "Calls other teams for asset history; parts stock is checked by email"
+      ],
+      [
+        "Engineer attends site",
+        "Arrives without the last fix notes or the right part"
+      ],
+      [
+        "Revisit booked",
+        "38% of jobs need a second visit; SLA clock keeps running"
+      ],
+      [
+        "Job closed and invoiced",
+        "Notes re-keyed into finance; invoices go out late"
+      ]
+    ],
+    "role": [
+      [
+        "Pre-dispatch brief",
+        "Pulls asset history, last fixes and site access notes from all three systems into one brief for the dispatcher"
+      ],
+      [
+        "Parts check",
+        "Checks stock across the group's stores and proposes a van or pickup before the visit is confirmed"
+      ],
+      [
+        "SLA risk flag",
+        "Flags jobs likely to breach SLA so the dispatcher can re-prioritise"
+      ],
+      [
+        "Close-out",
+        "Drafts the job report from the engineer's notes; finance receives the invoice data without re-keying"
+      ]
+    ],
+    "people": "Dispatchers still decide who goes and when; engineers sign off the job report; finance approves invoices.",
+    "outcomes": [
+      [
+        "First-time fix rate",
+        "62%",
+        "81%"
+      ],
+      [
+        "Jobs breaching SLA",
+        "14%",
+        "5%"
+      ],
+      [
+        "Dispatcher time per job",
+        "25 min",
+        "8 min"
+      ],
+      [
+        "Job close to invoice",
+        "9 days",
+        "2 days"
+      ]
+    ]
+  },
+  "stack": [
+    "Copilot Studio",
+    "Power Platform",
+    "low-code",
+    "Microsoft Copilot",
+    "Power Automate",
+    "Azure OpenAI",
+    "REST APIs",
+    "SharePoint"
+  ],
+  "named": [
+    "Copilot Studio",
+    "Power Platform",
+    "low-code",
+    "APIs",
+    "Microsoft Copilot",
+    "Power Automate"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Working with teams across finance, HR, engineering and operations to understand existing processes, challenges and inefficiencies."
+      },
+      "id": "C1",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real back-office and field operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Identifying opportunities to use AI, automation and better-connected systems to improve productivity and reduce repetitive work."
+      },
+      "id": "C2",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive back-office and field operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Mapping processes, gathering requirements and translating business problems into practical solutions."
+      },
+      "id": "C3",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the back-office and field operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Building and testing prototypes, AI agents and automated workflows using appropriate tools."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main back-office and field operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Working closely with software developers and technical teams where more complex integrations or development are needed."
+      },
+      "id": "C5",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 9,
+        "text": "Helping colleagues understand and adopt new technology, particularly those who may be less familiar with AI."
+      },
+      "id": "C6",
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the back-office and field operations tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
+    },
+    {
+      "duty": {
+        "line": 10,
+        "text": "Ensuring solutions are introduced responsibly, with appropriate consideration for data security, privacy and governance."
+      },
+      "id": "C7",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 11,
+        "text": "Measuring the impact of improvements and identifying opportunities to introduce successful approaches elsewhere in the business."
+      },
+      "id": "C8",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Working with teams across finance, HR, engineering and operations to understand existing processes, challenges and inefficiencies.",
+      "where": "05 C1 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Identifying opportunities to use AI, automation and better-connected systems to improve productivity and reduce repetitive work.",
+      "where": "05 C2 Workflow automation"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Mapping processes, gathering requirements and translating business problems into practical solutions.",
+      "where": "05 C3 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Building and testing prototypes, AI agents and automated workflows using appropriate tools.",
+      "where": "05 C4 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Working closely with software developers and technical teams where more complex integrations or development are needed.",
+      "where": "05 C5 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 9,
+      "text": "Helping colleagues understand and adopt new technology, particularly those who may be less familiar with AI.",
+      "where": "05 C6 Adoption and training"
+    },
+    {
+      "kind": "Duty",
+      "line": 10,
+      "text": "Ensuring solutions are introduced responsibly, with appropriate consideration for data security, privacy and governance.",
+      "where": "05 C7 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 11,
+      "text": "Measuring the impact of improvements and identifying opportunities to introduce successful approaches elsewhere in the business.",
+      "where": "05 C8 Benefits measurement and scale-out"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Strong business analysis and process mapping skills, with experience working across different departments.",
+      "where": "05 C3 Requirements and process redesign · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 14,
+      "text": "Practical experience using AI tools, automation platforms or low-code solutions in a business environment.",
+      "where": "05 C2 Workflow automation · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 15,
+      "text": "An understanding of AI agents, large language models and how they can be applied to real business problems.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 16,
+      "text": "Familiarity with APIs, integrations, data flows and how software systems communicate.",
+      "where": "05 C5 Enterprise integration · 05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 17,
+      "text": "Experience working alongside developers and translating business requirements into technical solutions.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 18,
+      "text": "The confidence to engage with both technical and non-technical stakeholders.",
+      "where": "06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 19,
+      "text": "A sensible approach to AI adoption, including an understanding of security, privacy and the limitations of the technology.",
+      "where": "05 C6 Adoption and training · 05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 20,
+      "text": "Experience with Microsoft Copilot, Copilot Studio, Power Automate or the wider Power Platform would be useful.",
+      "where": "05 C2 Workflow automation"
+    }
+  ],
+  "experience": [
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Operations Assistant in field-service dispatch\nGoal: Solve this problem for an established technology business in GreenTech and critical infrastructure, grown through acquisitions: Engineers sent to critical-infrastructure sites without the job history or parts to fix the fault first time. The AI Operations Assistant supports: Pre-dispatch brief; Parts check; SLA risk flag; Close-out. Success: First-time fix rate 62% → 81%; Jobs breaching SLA 14% → 5%; Dispatcher time per job 25 min → 8 min; Job close to invoice 9 days → 2 days.\nDeliverable 1: Discovery and opportunity assessment for the AI Operations Assistant. Shadow real back-office and field operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Workflow automation for the AI Operations Assistant. Repetitive back-office and field operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 3: Requirements and process redesign for the AI Operations Assistant. Current and future-state maps of the back-office and field operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: AI agents and workflows for the AI Operations Assistant. A supervisor agent routes each request to specialist agents for the main back-office and field operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the AI Operations Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Adoption and training for the AI Operations Assistant. Role-based training, champions in each team and simple guides, so people who are new to AI use the back-office and field operations tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 7: Data and governance for the AI Operations Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 8: Benefits measurement and scale-out for the AI Operations Assistant. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 9: Go-live of the AI Operations Assistant in field-service dispatch (depends on D1–D8). Pre-dispatch brief: Pulls asset history, last fixes and site access notes from all three systems into one brief for the dispatcher; Parts check: Checks stock across the group's stores and proposes a van or pickup before the visit is confirmed; SLA risk flag: Flags jobs likely to breach SLA so the dispatcher can re-prioritise; Close-out: Drafts the job report from the engineer's notes; finance receives the invoice data without re-keying. Acceptance: First-time fix rate 81%; Jobs breaching SLA 5%; Dispatcher time per job 8 min; Job close to invoice 2 days.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

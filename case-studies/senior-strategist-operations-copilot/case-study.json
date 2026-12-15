@@ -12,9 +12,9 @@
     ],
     "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
   },
-  "generated": "2026-12-15T03:10:38.674Z",
+  "generated": "2026-12-15T14:25:51.896Z",
   "slug": "senior-strategist-operations-copilot",
-  "title": "Operations Copilot: Senior Strategist, Enterprise case study",
+  "title": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
   "role": {
     "title": "Senior Strategist, Enterprise",
     "employer": "",
@@ -57,25 +57,23 @@
     "client": "A mid-size UK professional services firm",
     "sector": "Professional services",
     "problem": [
-      "Bids, project set-up, finance close and contracting run on email and manual re-keying",
-      "Staff spend about 30% of their week on recurring administration",
-      "Leaders want AI adopted safely, with people keeping judgement and sign-off"
+      "Month-end close takes eight days because shared-services teams re-key and chase data by email"
     ],
     "outcomes": [
-      [
-        "Bid triage time",
-        "2 days",
-        "3 hours"
-      ],
       [
         "Month-end close",
         "8 days",
         "4 days"
       ],
       [
-        "Re-keyed data entries",
-        "1,200/month",
-        "150/month"
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
       ],
       [
         "Staff time on recurring admin",
@@ -83,7 +81,77 @@
         "15%"
       ]
     ],
-    "process": "core operations"
+    "process": "month-end close"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "month-end close",
+    "headline": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+    "situation": "Finance runs from a shared-services centre serving several business units, each with its own systems. Journals, accruals and reconciliations are prepared in spreadsheets and chased by email.",
+    "current": [
+      [
+        "Period ends",
+        "Data requested from each unit by email"
+      ],
+      [
+        "Data collected",
+        "Arrives late and in different formats"
+      ],
+      [
+        "Journals and accruals",
+        "Prepared in spreadsheets"
+      ],
+      [
+        "Reconciliations",
+        "Breaks investigated by hand"
+      ],
+      [
+        "Reporting pack",
+        "Ready on day eight"
+      ]
+    ],
+    "role": [
+      [
+        "Data collection",
+        "Pulls period data from each unit's system"
+      ],
+      [
+        "Draft journals",
+        "Prepares recurring journals and accruals for review"
+      ],
+      [
+        "Reconciliation",
+        "Matches balances and explains differences"
+      ],
+      [
+        "Close tracker",
+        "Shows what is done, late or blocked"
+      ]
+    ],
+    "people": "Accountants approve every journal; the financial controller signs off the close.",
+    "outcomes": [
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -112,10 +180,10 @@
         "text": "Act as a trusted advisor, leading clients through opportunity discovery."
       },
       "id": "C2",
-      "key": 0,
-      "name": "Conversational experience",
-      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
-      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
     },
     {
       "duty": {
@@ -145,7 +213,7 @@
         "text": "Develop the advisory point of view on digital and AI innovation."
       },
       "id": "C5",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -156,10 +224,10 @@
         "text": "Design and facilitate executive workshops that produce decisions."
       },
       "id": "C6",
-      "key": 1,
-      "name": "AI agents and workflows",
-      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
-      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
     },
     {
       "duty": {
@@ -167,10 +235,10 @@
         "text": "Own proposals, executive presentations and business cases."
       },
       "id": "C7",
-      "key": 2,
-      "name": "Enterprise integration",
-      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
-      "proof": "Integration tests against each system API; audit trail for every write."
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
     }
   ],
   "mapping": [
@@ -178,43 +246,43 @@
       "kind": "Duty",
       "line": 3,
       "text": "Lead strategic conversations with C-suite and AI, product and data leaders about building enterprise-wide AI capability.",
-      "where": "04 C1 Delivery leadership"
+      "where": "05 C1 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Act as a trusted advisor, leading clients through opportunity discovery.",
-      "where": "04 C2 Conversational experience"
+      "where": "05 C2 Discovery and opportunity assessment"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Lead discovery and current-state assessment across people, process and technology.",
-      "where": "04 C3 Requirements and process redesign"
+      "where": "05 C3 Requirements and process redesign"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Lead the design of target-state capabilities, digital operating models and ways of working, sequenced into a transformation roadmap.",
-      "where": "04 C4 Solution design"
+      "where": "05 C4 Solution design"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Develop the advisory point of view on digital and AI innovation.",
-      "where": "04 C5 Hands-on build"
+      "where": "05 C5 Hands-on build"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Design and facilitate executive workshops that produce decisions.",
-      "where": "04 C6 AI agents and workflows"
+      "where": "05 C6 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 9,
       "text": "Own proposals, executive presentations and business cases.",
-      "where": "04 C7 Enterprise integration"
+      "where": "05 C7 AI agents and workflows"
     }
   ],
   "experience": [
@@ -251,5 +319,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Operations Copilot\nGoal: Deliver the Operations Copilot for a mid-size UK professional services firm: An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver. Success: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 5: Hands-on build for the Operations Copilot. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 7: Enterprise integration for the Operations Copilot. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 8: Go-live of the Operations Copilot (depends on D1–D7). A bid, project, month-end or contract task starts; The copilot gathers the documents and data; It drafts the triage, set-up, close or contract pack; A named person reviews and approves; The result is filed, with an audit trail. Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Operations Copilot in month-end close\nGoal: Solve this problem for a mid-size UK professional services firm: Month-end close takes eight days because shared-services teams re-key and chase data by email. The Operations Copilot supports: Data collection; Draft journals; Reconciliation; Close tracker. Success: Month-end close 8 days → 4 days; Re-keyed entries 1,200 a month → 150 a month; Reconciliation breaks open at day 5 90 → 15; Staff time on recurring admin 30% → 15%.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Discovery and opportunity assessment for the Operations Copilot. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 3: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 5: Hands-on build for the Operations Copilot. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 7: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 8: Go-live of the Operations Copilot in month-end close (depends on D1–D7). Data collection: Pulls period data from each unit's system; Draft journals: Prepares recurring journals and accruals for review; Reconciliation: Matches balances and explains differences; Close tracker: Shows what is done, late or blocked. Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Network Performance Intelligence: Data & AI, Associate Director case study",
+  "project": "Disruption handled after it happens because asset failures are spotted too late",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Network Performance Intelligence for a UK transport operator: A data and AI service that predicts disruption across the network and recommends recovery actions to controllers. Success: Delay minutes down 12%; regulatory reports produced in hours, not weeks. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a UK transport operator: Disruption handled after it happens because asset failures are spotted too late. The Network Performance Intelligence supports: Failure prediction; Recovery options; Passenger messaging; Reporting. Success: Delay minutes from asset failure 100% → 72%; Failures predicted in advance 0% → 35%; Regulatory report time 3 weeks → 2 days; Passenger updates within 5 minutes 40% → 90%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -782,7 +782,7 @@
         "Render the report (one page) and deliver it on a fixed day.",
         "Keep each week's figures so trends can be shown."
       ],
-      "test": "Owner acceptance: Acceptance: Delay minutes down 12%; regulatory reports produced in hours, not weeks. For a test week, every figure in the report can be recomputed from the stored events.",
+      "test": "Owner acceptance: Acceptance: Delay minutes from asset failure 72%; Failures predicted in advance 35%; Regulatory report time 2 days; Passenger updates within 5…. For a test week, every figure in the report can be recomputed from the stored events.",
       "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
       "questions": [
         "Which metrics matter most, and who receives the weekly report, in what format?"
@@ -794,7 +794,7 @@
       "lines": [
         7
       ],
-      "label": "Go-live of the Network Performance Intelligence (depends on D1–D4)",
+      "label": "Go-live of the Network Performance Intelligence in disruption management (depends on D1–D4)",
       "deps": [],
       "children": [
         {
@@ -1080,8 +1080,8 @@
           "id": "V_e2e.5",
           "tag": "D5",
           "title": "D5 scenario",
-          "summary": "Go-live of the Network Performance Intelligence (depends on D1–D4)",
-          "purpose": "Acceptance scenario for D5: Go-live of the Network Performance Intelligence (depends on D1–D4)",
+          "summary": "Go-live of the Network Performance Intelligence in disruption management (depends on…",
+          "purpose": "Acceptance scenario for D5: Go-live of the Network Performance Intelligence in disruption management (depends on D1–D4)",
           "code": "tests/e2e/test_d5.py",
           "status": "Planned",
           "steps": [
@@ -1089,7 +1089,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Delay minutes down 12%; regulatory reports produced in hours, not weeks",
+          "test": "Acceptance: Delay minutes from asset failure 72%; Failures predicted in advance 35%; Regulatory report time 2 days; Passenger updates within 5…",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D5"
@@ -1263,8 +1263,8 @@
     },
     {
       "id": "D5",
-      "title": "Go-live of the Network Performance Intelligence (depends on D1–D4)",
-      "accept": "Acceptance: Delay minutes down 12%; regulatory reports produced in hours, not weeks",
+      "title": "Go-live of the Network Performance Intelligence in disruption management (depends on D1–D4)",
+      "accept": "Acceptance: Delay minutes from asset failure 72%; Failures predicted in advance 35%; Regulatory report time 2 days; Passenger updates within 5…",
       "line": 7
     }
   ],

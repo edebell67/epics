@@ -12,9 +12,9 @@
     ],
     "success": "Point-to-point integrations down 70%; new integrations delivered in days, not months"
   },
-  "generated": "2026-12-15T03:10:41.303Z",
+  "generated": "2026-12-15T14:25:55.170Z",
   "slug": "principal-software-architect-unified-integration-platform",
-  "title": "Unified Integration Platform: Principal Software Architect case study",
+  "title": "Every release risks breaking another team's service because integrations are undocumented",
   "role": {
     "title": "Principal Software Architect",
     "employer": "",
@@ -102,33 +102,101 @@
     "client": "A fast-grown UK data platform business",
     "sector": "Data platforms",
     "problem": [
-      "Services grew quickly and talk to each other through undocumented point-to-point links",
-      "Each change risks breaking another team's integration",
-      "There are few shared standards, so every squad solves the same problem differently"
+      "Every release risks breaking another team's service because integrations are undocumented"
     ],
     "outcomes": [
       [
-        "Point-to-point integrations",
-        "120",
-        "35"
+        "Release incidents from integrations",
+        "12 a month",
+        "2 a month"
       ],
       [
-        "Integrations with a defined API contract",
-        "10%",
-        "95%"
+        "Interfaces documented",
+        "25%",
+        "100%"
       ],
       [
-        "Time to deliver a new integration",
-        "3 months",
+        "Time to add an integration",
+        "6 weeks",
         "1 week"
       ],
       [
-        "Releases broken by an integration change",
-        "1 in 6",
-        "1 in 50"
+        "Point-to-point links",
+        "140",
+        "30"
       ]
     ],
-    "process": "platform integration"
+    "process": "cross-team release"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "cross-team release",
+    "headline": "Every release risks breaking another team's service because integrations are undocumented",
+    "situation": "Services grew quickly and connect point to point. Each squad builds its own integrations, so a change in one breaks another.",
+    "current": [
+      [
+        "Change planned",
+        "Dependencies unknown"
+      ],
+      [
+        "Built",
+        "Each squad uses its own pattern"
+      ],
+      [
+        "Tested",
+        "Only within the squad"
+      ],
+      [
+        "Released",
+        "Downstream services break"
+      ],
+      [
+        "Incident",
+        "Fixed under pressure"
+      ]
+    ],
+    "role": [
+      [
+        "API contracts",
+        "Every interface defined and versioned"
+      ],
+      [
+        "Dependency map",
+        "Shows who uses each service"
+      ],
+      [
+        "Contract tests",
+        "Run before release"
+      ],
+      [
+        "Shared patterns",
+        "One standard way to integrate"
+      ]
+    ],
+    "people": "The design authority approves new contracts; squads own their services.",
+    "outcomes": [
+      [
+        "Release incidents from integrations",
+        "12 a month",
+        "2 a month"
+      ],
+      [
+        "Interfaces documented",
+        "25%",
+        "100%"
+      ],
+      [
+        "Time to add an integration",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Point-to-point links",
+        "140",
+        "30"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -190,7 +258,7 @@
         "fromReq": true
       },
       "id": "C4",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -201,55 +269,55 @@
       "kind": "Requirement",
       "line": 3,
       "text": "Platform-wide architecture across multiple teams and products",
-      "where": "04 C1 Solution design · 05 Architecture · 08 Why me"
+      "where": "05 C1 Solution design · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 4,
       "text": "Current and target-state architecture, plus a roadmap squads will align behind",
-      "where": "04 C2 Requirements and process redesign · 05 Architecture · 08 Why me"
+      "where": "05 C2 Requirements and process redesign · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 5,
       "text": "Integration standards: service boundaries, API contracts, shared principles",
-      "where": "04 C3 Enterprise integration · 05 Architecture · 08 Why me"
+      "where": "05 C3 Enterprise integration · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 6,
       "text": "Still hands-on, comfortable reverse-engineering live integrations",
-      "where": "04 C4 Hands-on build · 05 Architecture · 08 Why me"
+      "where": "05 C4 Hands-on build · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 7,
       "text": "TypeScript and Node.js",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     },
     {
       "kind": "Requirement",
       "line": 8,
       "text": "Azure (strong AWS considered)",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 9,
       "text": "Python alongside TypeScript",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "You've brought a fast-grown platform's integration under control before",
-      "where": "04 C3 Enterprise integration"
+      "where": "05 C3 Enterprise integration"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Mentoring senior engineers",
-      "where": "08 Why me"
+      "where": "09 Why me"
     }
   ],
   "experience": [
@@ -285,5 +353,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Unified Integration Platform\nGoal: Deliver the Unified Integration Platform for a fast-grown UK data platform business: One governed integration layer with defined API contracts that every product team builds on, replacing point-to-point links. Success: Point-to-point integrations down 70%; new integrations delivered in days, not months.\nDeliverable 1: Solution design for the Unified Integration Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Requirements and process redesign for the Unified Integration Platform. Current and future-state maps of the platform integration process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Enterprise integration for the Unified Integration Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Hands-on build for the Unified Integration Platform. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 5: Go-live of the Unified Integration Platform (depends on D1–D4). Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted APIs, squad by squad; Automated contract tests run on every release; New products integrate in days using the shared patterns. Acceptance: Point-to-point integrations down 70%; new integrations delivered in days, not months.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Unified Integration Platform in cross-team release\nGoal: Solve this problem for a fast-grown UK data platform business: Every release risks breaking another team's service because integrations are undocumented. The Unified Integration Platform supports: API contracts; Dependency map; Contract tests; Shared patterns. Success: Release incidents from integrations 12 a month → 2 a month; Interfaces documented 25% → 100%; Time to add an integration 6 weeks → 1 week; Point-to-point links 140 → 30.\nDeliverable 1: Solution design for the Unified Integration Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Requirements and process redesign for the Unified Integration Platform. Current and future-state maps of the platform integration process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Enterprise integration for the Unified Integration Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Hands-on build for the Unified Integration Platform. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 5: Go-live of the Unified Integration Platform in cross-team release (depends on D1–D4). API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared patterns: One standard way to integrate. Acceptance: Release incidents from integrations 2 a month; Interfaces documented 100%; Time to add an integration 1 week; Point-to-point links 30.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

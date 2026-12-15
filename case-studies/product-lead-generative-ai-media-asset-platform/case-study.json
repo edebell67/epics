@@ -12,9 +12,9 @@
     ],
     "success": "Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one"
   },
-  "generated": "2026-12-15T03:10:39.732Z",
+  "generated": "2026-12-15T14:25:53.187Z",
   "slug": "product-lead-generative-ai-media-asset-platform",
-  "title": "AI Media Asset Platform: Product Lead – Generative AI / Media Technology case study",
+  "title": "Enterprise customers cannot find or reuse their own video because only 20% of it is tagged",
   "role": {
     "title": "Product Lead – Generative AI / Media Technology",
     "employer": "",
@@ -70,33 +70,101 @@
     "client": "A fast-growing UK media technology business",
     "sector": "Media technology",
     "problem": [
-      "An internal asset tool must become a product enterprise customers will pay for",
-      "Search relies on manual tags that cover 20% of the archive",
-      "Rights and localisation are tracked in spreadsheets"
+      "Enterprise customers cannot find or reuse their own video because only 20% of it is tagged"
     ],
     "outcomes": [
       [
-        "Assets searchable by content",
+        "Archive tagged",
         "20%",
-        "100%"
+        "95%"
       ],
       [
-        "Time to find footage",
-        "30 min",
-        "under 1 min"
+        "Time to find a clip",
+        "45 min",
+        "3 min"
       ],
       [
-        "Localised versions per week",
-        "15",
-        "200"
+        "Footage re-bought",
+        "£300k a year",
+        "£60k a year"
       ],
       [
-        "Enterprise customers live",
+        "Paying enterprise customers",
         "0",
         "12"
       ]
     ],
-    "process": "media asset management"
+    "process": "video archive search and reuse"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "video archive search and reuse",
+    "headline": "Enterprise customers cannot find or reuse their own video because only 20% of it is tagged",
+    "situation": "Customers store thousands of hours of video on the platform. Search depends on manual tags, so editors re-shoot or re-buy footage they already own, and rights are checked in spreadsheets.",
+    "current": [
+      [
+        "Footage uploaded",
+        "Tagged by hand, if at all"
+      ],
+      [
+        "Editor searches",
+        "Keyword search misses most clips"
+      ],
+      [
+        "Rights checked",
+        "Looked up in a spreadsheet"
+      ],
+      [
+        "Clip localised",
+        "Sent out for translation and subtitles"
+      ],
+      [
+        "Footage reused or re-bought",
+        "Often re-bought"
+      ]
+    ],
+    "role": [
+      [
+        "Auto-tagging",
+        "Describes people, places, topics and speech in every clip on upload"
+      ],
+      [
+        "Natural-language search",
+        "Editors search by what is said or shown"
+      ],
+      [
+        "Rights check",
+        "Shows usage rights next to every result"
+      ],
+      [
+        "Localise",
+        "Drafts subtitles and translations for review"
+      ]
+    ],
+    "people": "Editors choose and approve every clip; rights owners confirm usage.",
+    "outcomes": [
+      [
+        "Archive tagged",
+        "20%",
+        "95%"
+      ],
+      [
+        "Time to find a clip",
+        "45 min",
+        "3 min"
+      ],
+      [
+        "Footage re-bought",
+        "£300k a year",
+        "£60k a year"
+      ],
+      [
+        "Paying enterprise customers",
+        "0",
+        "12"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -172,10 +240,10 @@
         "text": "Lead enterprise customer onboarding, migration and adoption."
       },
       "id": "C6",
-      "key": 5,
-      "name": "Requirements and process redesign",
-      "does": "Current and future-state maps of the media asset management process, built from real cases and agreed with the people who do the work.",
-      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the media asset management tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
     }
   ],
   "mapping": [
@@ -183,61 +251,61 @@
       "kind": "Duty",
       "line": 3,
       "text": "Own and shape the end-to-end product strategy and roadmap.",
-      "where": "04 C1 Solution design"
+      "where": "05 C1 Solution design"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Lead the development and launch of a new AI-powered Media Asset Management platform.",
-      "where": "04 C2 Delivery leadership"
+      "where": "05 C2 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Translate customer needs into technical product requirements.",
-      "where": "04 C3 Conversational experience"
+      "where": "05 C3 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Drive generative AI capabilities, including AI-powered search, video generation and translation.",
-      "where": "04 C4 AI agents and workflows"
+      "where": "05 C4 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Work with engineering to deliver scalable platform solutions.",
-      "where": "04 C5 Enterprise integration"
+      "where": "05 C5 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Lead enterprise customer onboarding, migration and adoption.",
-      "where": "04 C6 Requirements and process redesign"
+      "where": "05 C6 Adoption and training"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Experience launching complex technical products from concept to market.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Strong understanding of APIs, integrations and data architecture.",
-      "where": "04 C5 Enterprise integration · 05 Architecture · 08 Why me"
+      "where": "05 C5 Enterprise integration · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Experience launching products with Generative AI features.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Experience leading Product Managers and influencing senior stakeholders.",
-      "where": "04 C2 Delivery leadership · 06 Delivery · 08 Why me"
+      "where": "05 C2 Delivery leadership · 06 Delivery · 09 Why me"
     }
   ],
   "experience": [
@@ -276,5 +344,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: AI Media Asset Platform\nGoal: Deliver the AI Media Asset Platform for a fast-growing UK media technology business: A customer-facing media asset management platform where AI tags, searches, translates and repurposes video for enterprise customers. Success: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one.\nDeliverable 1: Solution design for the AI Media Asset Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Delivery leadership for the AI Media Asset Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Conversational experience for the AI Media Asset Platform. One set of agents serves chat, voice and email for enterprise media teams and their editors, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the AI Media Asset Platform. A supervisor agent routes each request to specialist agents for the main media asset management tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the AI Media Asset Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Requirements and process redesign for the AI Media Asset Platform. Current and future-state maps of the media asset management process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 7: Go-live of the AI Media Asset Platform (depends on D1–D6). A customer uploads video and audio; AI transcribes, tags and indexes every asset; Teams find footage with natural-language search; AI generates translated and cut-down versions for approval; Rights and permissions are checked before anything is published. Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: AI Media Asset Platform in video archive search and reuse\nGoal: Solve this problem for a fast-growing UK media technology business: Enterprise customers cannot find or reuse their own video because only 20% of it is tagged. The AI Media Asset Platform supports: Auto-tagging; Natural-language search; Rights check; Localise. Success: Archive tagged 20% → 95%; Time to find a clip 45 min → 3 min; Footage re-bought £300k a year → £60k a year; Paying enterprise customers 0 → 12.\nDeliverable 1: Solution design for the AI Media Asset Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Delivery leadership for the AI Media Asset Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Conversational experience for the AI Media Asset Platform. One set of agents serves chat, voice and email for enterprise media teams and their editors, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the AI Media Asset Platform. A supervisor agent routes each request to specialist agents for the main media asset management tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the AI Media Asset Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Adoption and training for the AI Media Asset Platform. Role-based training, champions in each team and simple guides, so people who are new to AI use the media asset management tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 7: Go-live of the AI Media Asset Platform in video archive search and reuse (depends on D1–D6). Auto-tagging: Describes people, places, topics and speech in every clip on upload; Natural-language search: Editors search by what is said or shown; Rights check: Shows usage rights next to every result; Localise: Drafts subtitles and translations for review. Acceptance: Archive tagged 95%; Time to find a clip 3 min; Footage re-bought £60k a year; Paying enterprise customers 12.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

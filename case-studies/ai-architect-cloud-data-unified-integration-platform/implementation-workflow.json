@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Unified Integration Platform: AI Architect / Cloud Data & Platform Architect case study",
+  "project": "Every release risks breaking another team's service because integrations are undocumented",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Unified Integration Platform for a fast-grown UK data platform business: One governed integration layer with defined API contracts that every product team builds on, replacing point-to-point links. Success: Point-to-point integrations down 70%; new integrations delivered in days, not months. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a fast-grown UK data platform business: Every release risks breaking another team's service because integrations are undocumented. The Unified Integration Platform supports: API contracts; Dependency map; Contract tests; Shared patterns. Success: Release incidents from integrations 12 a month → 2 a month; Interfaces documented 25% → 100%; Time to add an integration 6 weeks → 1 week; Point-to-point links 140 → 30. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → D9 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for SyncRecord, Playbook, DecisionRule, WorkflowRun, Approval, Role and AuditEvent used by every component.",
+      "summary": "Shared definitions for SyncRecord, Playbook, DecisionRule, HandoverRecord, WorkflowRun, Approval, Role and AuditEvent used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: SyncRecord, Playbook, DecisionRule, WorkflowRun, Approval, Role, AuditEvent.",
+        "Define each entity: SyncRecord, Playbook, DecisionRule, HandoverRecord, WorkflowRun, Approval, Role, AuditEvent.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -190,18 +190,18 @@
         {
           "id": "F_contract.4",
           "tag": "Entity",
-          "title": "WorkflowRun contract",
-          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
-          "code": "app/contracts.py#WorkflowRun",
+          "title": "HandoverRecord contract",
+          "summary": "Fields, ID, owner link and status values for HandoverRecord.",
+          "code": "app/contracts.py#HandoverRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
+          "purpose": "Fields, ID, owner link and status values for HandoverRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for WorkflowRun.",
-            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
+            "Fields, ID, owner link and status values for HandoverRecord.",
+            "Write the completion test: Valid and invalid HandoverRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
+          "test": "Valid and invalid HandoverRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#HandoverRecord plus the result of the completion test.",
           "deps": [
             "F_contract.3"
           ],
@@ -230,18 +230,18 @@
         {
           "id": "F_contract.5",
           "tag": "Entity",
-          "title": "Approval contract",
-          "summary": "Fields, ID, owner link and status values for Approval.",
-          "code": "app/contracts.py#Approval",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
           "steps": [
-            "Fields, ID, owner link and status values for Approval.",
-            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Approval fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
           "deps": [
             "F_contract.4"
           ],
@@ -270,18 +270,18 @@
         {
           "id": "F_contract.6",
           "tag": "Entity",
-          "title": "Role contract",
-          "summary": "Fields, ID, owner link and status values for Role.",
-          "code": "app/contracts.py#Role",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Role.",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
           "steps": [
-            "Fields, ID, owner link and status values for Role.",
-            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Role fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
           "deps": [
             "F_contract.5"
           ],
@@ -310,6 +310,46 @@
         {
           "id": "F_contract.7",
           "tag": "Entity",
+          "title": "Role contract",
+          "summary": "Fields, ID, owner link and status values for Role.",
+          "code": "app/contracts.py#Role",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Role.",
+          "steps": [
+            "Fields, ID, owner link and status values for Role.",
+            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Role fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "deps": [
+            "F_contract.6"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.8",
+          "tag": "Entity",
           "title": "AuditEvent contract",
           "summary": "Fields, ID, owner link and status values for AuditEvent.",
           "code": "app/contracts.py#AuditEvent",
@@ -323,7 +363,7 @@
           "test": "Valid and invalid AuditEvent fixtures behave as expected.",
           "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
           "deps": [
-            "F_contract.6"
+            "F_contract.7"
           ],
           "questions": [],
           "serves": [
@@ -354,7 +394,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 7
+        "setup": 8
       }
     },
     {
@@ -881,7 +921,7 @@
       "id": "D3",
       "lane": "build",
       "tag": "Integration",
-      "title": "Platform integration",
+      "title": "Platform integration + handover and training",
       "code": "app/integrations/",
       "summary": "Connect the channels the owner names so data flows both ways without manual copying.",
       "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
@@ -891,7 +931,7 @@
         "Build the connection with retries and error logging.",
         "Run a two-way test with real (test) records."
       ],
-      "test": "Owner acceptance: Acceptance: Traceable requirements, each with an acceptance test and named reviewer. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
+      "test": "Owner acceptance: Acceptance: Weekly active users per team and observed hand-over exercises. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
       "evidence": "Field mapping table and integration test log.",
       "questions": [
         "Which platform is the website or store built on?"
@@ -903,7 +943,7 @@
       "lines": [
         5
       ],
-      "label": "Requirements and process redesign for the Unified Integration Platform",
+      "label": "Adoption and training for the Unified Integration Platform",
       "deps": [
         "F_access",
         "F_contract"
@@ -974,13 +1014,184 @@
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "D3.3",
+          "tag": "Handover",
+          "title": "Handover and training",
+          "summary": "Guide, walkthrough and an owner-run exercise so the client can run it alone.",
+          "purpose": "Leave the client able to run and change the system without help.",
+          "code": "docs/handover/",
+          "status": "Planned",
+          "steps": [
+            "Write the runbook: daily, weekly and exception tasks.",
+            "Record a walkthrough of each component.",
+            "Owner runs a full cycle while observed.",
+            "Agree the support and change process after handover."
+          ],
+          "test": "Owner completes a full cycle unaided and signs the handover record.",
+          "evidence": "Runbook, recording and signed handover record.",
+          "deps": [],
+          "questions": [
+            "Who will own the system after handover?"
+          ],
+          "serves": [
+            "D3"
+          ],
+          "lines": [
+            5
+          ],
+          "children": [
+            {
+              "id": "D3.3.1",
+              "tag": "Docs",
+              "title": "Runbook",
+              "summary": "Daily, weekly and exception tasks with screenshots and who does each.",
+              "code": "docs/handover/runbook.md",
+              "status": "Planned",
+              "purpose": "Daily, weekly and exception tasks with screenshots and who does each.",
+              "steps": [
+                "Daily, weekly and exception tasks with screenshots and who does each.",
+                "Write the completion test: A new person follows the runbook for one cycle without asking.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "A new person follows the runbook for one cycle without asking.",
+              "evidence": "Code at docs/handover/runbook.md plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D3.3.2",
+              "tag": "Training",
+              "title": "Walkthrough recording",
+              "summary": "Short recorded walkthrough per component.",
+              "code": "docs/handover/recordings.md",
+              "status": "Planned",
+              "purpose": "Short recorded walkthrough per component.",
+              "steps": [
+                "Short recorded walkthrough per component.",
+                "Write the completion test: Each component has a recording under 10 minutes.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Each component has a recording under 10 minutes.",
+              "evidence": "Code at docs/handover/recordings.md plus the result of the completion test.",
+              "deps": [
+                "D3.3.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D3.3.3",
+              "tag": "Proof",
+              "title": "Owner-run exercise",
+              "summary": "Owner runs a full cycle while observed; issues logged.",
+              "code": "docs/handover/exercise.md",
+              "status": "Planned",
+              "purpose": "Owner runs a full cycle while observed; issues logged.",
+              "steps": [
+                "Owner runs a full cycle while observed.",
+                "Issues logged.",
+                "Write the completion test: Exercise completed with no blocking issue.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Exercise completed with no blocking issue.",
+              "evidence": "Code at docs/handover/exercise.md plus the result of the completion test.",
+              "deps": [
+                "D3.3.2"
+              ],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D3.3.4",
+              "tag": "Agreement",
+              "title": "Support and change route",
+              "summary": "How changes are requested, approved and released after handover.",
+              "code": "docs/handover/support.md",
+              "status": "Planned",
+              "purpose": "How changes are requested, approved and released after handover.",
+              "steps": [
+                "How changes are requested, approved and released after handover.",
+                "Write the completion test: Owner signs the support and change route.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Owner signs the support and change route.",
+              "evidence": "Code at docs/handover/support.md plus the result of the completion test.",
+              "deps": [
+                "D3.3.3"
+              ],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 4,
+            "setup": 0
+          }
         }
       ],
       "mode": "auto",
       "mix": {
         "auto": 1,
         "assist": 0,
-        "human": 1,
+        "human": 6,
         "setup": 0
       }
     },
@@ -1668,7 +1879,7 @@
         "Build the connection with retries and error logging.",
         "Run a two-way test with real (test) records."
       ],
-      "test": "Owner acceptance: Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
+      "test": "Owner acceptance: API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
       "evidence": "Field mapping table and integration test log.",
       "questions": [
         "Which platform is the website or store built on?"
@@ -1680,7 +1891,7 @@
       "lines": [
         11
       ],
-      "label": "Go-live of the Unified Integration Platform (depends on D1–D8)",
+      "label": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D8)",
       "deps": [
         "F_access",
         "F_contract"
@@ -1875,8 +2086,8 @@
           "id": "V_e2e.3",
           "tag": "D3",
           "title": "D3 scenario",
-          "summary": "Requirements and process redesign for the Unified Integration Platform",
-          "purpose": "Acceptance scenario for D3: Requirements and process redesign for the Unified Integration Platform",
+          "summary": "Adoption and training for the Unified Integration Platform",
+          "purpose": "Acceptance scenario for D3: Adoption and training for the Unified Integration Platform",
           "code": "tests/e2e/test_d3.py",
           "status": "Planned",
           "steps": [
@@ -1884,7 +2095,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+          "test": "Acceptance: Weekly active users per team and observed hand-over exercises",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D3"
@@ -2079,8 +2290,8 @@
           "id": "V_e2e.9",
           "tag": "D9",
           "title": "D9 scenario",
-          "summary": "Go-live of the Unified Integration Platform (depends on D1–D8)",
-          "purpose": "Acceptance scenario for D9: Go-live of the Unified Integration Platform (depends on D1–D8)",
+          "summary": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D8)",
+          "purpose": "Acceptance scenario for D9: Go-live of the Unified Integration Platform in cross-team release (depends on D1–D8)",
           "code": "tests/e2e/test_d9.py",
           "status": "Planned",
           "steps": [
@@ -2088,7 +2299,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…",
+          "test": "API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D9"
@@ -2262,8 +2473,8 @@
     },
     {
       "id": "D3",
-      "title": "Requirements and process redesign for the Unified Integration Platform",
-      "accept": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+      "title": "Adoption and training for the Unified Integration Platform",
+      "accept": "Acceptance: Weekly active users per team and observed hand-over exercises",
       "line": 5
     },
     {
@@ -2298,8 +2509,8 @@
     },
     {
       "id": "D9",
-      "title": "Go-live of the Unified Integration Platform (depends on D1–D8)",
-      "accept": "Current integrations are mapped and reverse-engineered; A target architecture and API contract standards are agreed; Services move behind contracted…",
+      "title": "Go-live of the Unified Integration Platform in cross-team release (depends on D1–D8)",
+      "accept": "API contracts: Every interface defined and versioned; Dependency map: Shows who uses each service; Contract tests: Run before release; Shared…",
       "line": 11
     }
   ],

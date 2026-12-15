@@ -12,9 +12,9 @@
     ],
     "success": "Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21"
   },
-  "generated": "2026-12-15T03:10:40.241Z",
+  "generated": "2026-12-15T14:25:53.694Z",
   "slug": "ai-architect-insurance",
-  "title": "Claims Intelligence Assistant: AI Architect case study",
+  "title": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
   "role": {
     "title": "AI Architect",
     "employer": "",
@@ -159,38 +159,101 @@
     "client": "A mid-size UK insurer with 900,000 policies",
     "sector": "Insurance",
     "problem": [
-      "Claims handlers spend 40% of their time gathering documents and checking policy wording",
-      "Fraud and reserve anomalies are found weeks late by manual sampling",
-      "Five teams had built separate AI pilots on different models, with no shared security, cost control or audit trail"
+      "Claims handlers spend 40% of their time gathering documents and checking policy wording"
     ],
     "outcomes": [
       [
-        "Claims handler time on document gathering",
+        "Time to decision",
+        "7 days",
+        "2 days"
+      ],
+      [
+        "Handler time gathering documents",
         "40%",
-        "15%"
+        "12%"
       ],
       [
-        "Days to spot a reserve or fraud anomaly",
-        "21",
-        "2"
+        "Fraud found at first notice",
+        "10%",
+        "45%"
       ],
       [
-        "AI use cases on one governed platform",
+        "AI pilots on the governed platform",
         "0 of 5",
         "5 of 5"
-      ],
-      [
-        "Model cost per 1,000 requests",
-        "£9.80",
-        "£4.10"
-      ],
-      [
-        "Requests with a full trace",
-        "none",
-        "100%"
       ]
     ],
-    "process": "claims and underwriting"
+    "process": "claims handling"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "claims handling",
+    "headline": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
+    "situation": "Five teams built separate AI pilots on different models, with no shared security, cost control or audit trail. Fraud is found weeks late by sampling.",
+    "current": [
+      [
+        "Claim arrives",
+        "Documents by email and post"
+      ],
+      [
+        "Handler gathers evidence",
+        "Several systems"
+      ],
+      [
+        "Policy check",
+        "Wording read by hand"
+      ],
+      [
+        "Fraud check",
+        "Sample-based, weeks later"
+      ],
+      [
+        "Decision",
+        "Seven days on average"
+      ]
+    ],
+    "role": [
+      [
+        "Claim pack",
+        "Gathers and summarises the documents"
+      ],
+      [
+        "Cover check",
+        "Checks the claim against the policy wording, citing clauses"
+      ],
+      [
+        "Fraud signals",
+        "Flags anomalies on every claim"
+      ],
+      [
+        "Shared platform",
+        "All AI use runs through one governed gateway with audit"
+      ]
+    ],
+    "people": "Handlers make every claim decision; fraud analysts review every flag.",
+    "outcomes": [
+      [
+        "Time to decision",
+        "7 days",
+        "2 days"
+      ],
+      [
+        "Handler time gathering documents",
+        "40%",
+        "12%"
+      ],
+      [
+        "Fraud found at first notice",
+        "10%",
+        "45%"
+      ],
+      [
+        "AI pilots on the governed platform",
+        "0 of 5",
+        "5 of 5"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -329,97 +392,97 @@
       "kind": "Requirement",
       "line": 6,
       "text": "15 years of enterprise solution, application, data, integration or cloud architecture experience.",
-      "where": "04 C2 Solution design · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C2 Solution design · 05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 7,
       "text": "At least 3 years of AI/ML, Generative AI, RAG or Agentic AI architecture experience.",
-      "where": "04 C5 Retrieval (RAG) · 05 Architecture · 08 Why me"
+      "where": "05 C5 Retrieval (RAG) · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 8,
       "text": "Architecture experience with Anthropic Claude SDK's/APIs or Microsoft Foundry/Azure OpenAI.",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 9,
       "text": "Strong Python skills and working knowledge of Java, Spring Boot or Spring AI.",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Strong knowledge of Claude model selection, Azure-hosted models, model routing, fallback, latency and cost.",
-      "where": "04 C1 Model gateway and routing · 08 Why me"
+      "where": "05 C1 Model gateway and routing · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Experience designing multi-agent solutions with Claude Agent SDK, LangGraph/LangChain4j, LangGraph4j, Microsoft Agent Framework, Semantic Kernel or equivalent frameworks.",
-      "where": "04 C2 Solution design · 04 C3 AI agents and workflows · 08 Why me"
+      "where": "05 C2 Solution design · 05 C3 AI agents and workflows · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Strong experience with tool calling, structured outputs, prompt caching, context engineering, agent memory and workflow state.",
-      "where": "04 C3 AI agents and workflows · 05 Architecture · 08 Why me"
+      "where": "05 C3 AI agents and workflows · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Experience designing MCP-based enterprise integration, including tool contracts, authentication, authorization and approval controls.",
-      "where": "04 C4 MCP tool integration · 06 Delivery · 08 Why me"
+      "where": "05 C4 MCP tool integration · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 14,
       "text": "Experience architecting RAG with Azure AI Search, vector databases, Blob Storage and Cosmos DB.",
-      "where": "04 C5 Retrieval (RAG) · 05 Architecture · 08 Why me"
+      "where": "05 C5 Retrieval (RAG) · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 15,
       "text": "Experience architecting forecasting, anomaly detection, scenario modelling, and LLM-based explanations.",
-      "where": "04 C6 Forecasting and anomaly detection · 05 Architecture · 08 Why me"
+      "where": "05 C6 Forecasting and anomaly detection · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 16,
       "text": "Strong knowledge of API Management, Functions, Service Bus, Event Hubs, Data Factory and enterprise integration patterns.",
-      "where": "04 C7 Enterprise integration · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C7 Enterprise integration · 05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 17,
       "text": "Strong understanding of Entra ID, managed identities, RBAC, Key Vault, Private Link, Policy and network isolation.",
-      "where": "04 C8 Security and responsible AI"
+      "where": "05 C8 Security and responsible AI"
     },
     {
       "kind": "Requirement",
       "line": 18,
       "text": "Strong understanding of AI security, prompt injection, excessive agency, data leakage, responsible AI and explainability.",
-      "where": "04 C8 Security and responsible AI · 08 Why me"
+      "where": "05 C8 Security and responsible AI · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 19,
       "text": "Experience designing provider-agnostic architectures with model abstraction, disaster recovery and cost controls.",
-      "where": "04 C1 Model gateway and routing · 05 Architecture · 08 Why me"
+      "where": "05 C1 Model gateway and routing · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 20,
       "text": "Experience with OpenTelemetry or equivalent observability frameworks, including distributed tracing, metrics, logging, and monitoring of AI/Agentic AI applications.",
-      "where": "04 C9 Observability · 08 Why me"
+      "where": "05 C9 Observability · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 21,
       "text": "Professional certification in Generative AI and Agentic AI technologies, such as Claude Certified Architect – Professional (CCAR-P), Azure AI Engineer Associate (AI-102), or equivalent, is strongly preferred.",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     }
   ],
   "experience": [
@@ -458,5 +521,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Claims Intelligence Assistant\nGoal: Deliver the Claims Intelligence Assistant for a mid-size UK insurer with 900,000 policies: An AI assistant live for 300 claims handlers that prepares every new claim for a decision. Success: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nDeliverable 1: Model gateway and routing for the Claims Intelligence Assistant. A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets. Acceptance: Routing tests per task type; failover drill; monthly cost against budget.\nDeliverable 2: Solution design for the Claims Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 3: AI agents and workflows for the Claims Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: MCP tool integration for the Claims Intelligence Assistant. Enterprise systems are exposed to agents as MCP servers with typed tool contracts, per-tool authorisation and human approval for any write above agreed limits. Acceptance: Contract tests per tool; approval records for every gated action.\nDeliverable 5: Retrieval (RAG) for the Claims Intelligence Assistant. Hybrid vector and keyword search over approved documents with re-ranking; every answer cites its sources and refuses when nothing relevant is found. Acceptance: Known-answer test set with citation accuracy above the agreed threshold.\nDeliverable 6: Forecasting and anomaly detection for the Claims Intelligence Assistant. Forecasting and anomaly models flag unusual patterns; an LLM explains each alert in plain English with the evidence behind it, for a person to confirm. Acceptance: Back-tested accuracy against history; reviewer agreement rate on explanations.\nDeliverable 7: Enterprise integration for the Claims Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 8: Security and responsible AI for the Claims Intelligence Assistant. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 9: Observability for the Claims Intelligence Assistant. OpenTelemetry traces every agent step, tool call and model response, with dashboards for quality, latency, cost and safety alerts. Acceptance: Trace for every production request; alert runbooks tested.\nDeliverable 10: Go-live of the Claims Intelligence Assistant (depends on D1–D9). A new claim arrives; The assistant gathers the documents and checks them against the policy wording, with citations; Fraud and reserve anomalies are flagged with an explanation; The next action is drafted for the handler; The handler approves; every step is traced and auditable. Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Claims Intelligence Assistant in claims handling\nGoal: Solve this problem for a mid-size UK insurer with 900,000 policies: Claims handlers spend 40% of their time gathering documents and checking policy wording. The Claims Intelligence Assistant supports: Claim pack; Cover check; Fraud signals; Shared platform. Success: Time to decision 7 days → 2 days; Handler time gathering documents 40% → 12%; Fraud found at first notice 10% → 45%; AI pilots on the governed platform 0 of 5 → 5 of 5.\nDeliverable 1: Model gateway and routing for the Claims Intelligence Assistant. A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets. Acceptance: Routing tests per task type; failover drill; monthly cost against budget.\nDeliverable 2: Solution design for the Claims Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 3: AI agents and workflows for the Claims Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: MCP tool integration for the Claims Intelligence Assistant. Enterprise systems are exposed to agents as MCP servers with typed tool contracts, per-tool authorisation and human approval for any write above agreed limits. Acceptance: Contract tests per tool; approval records for every gated action.\nDeliverable 5: Retrieval (RAG) for the Claims Intelligence Assistant. Hybrid vector and keyword search over approved documents with re-ranking; every answer cites its sources and refuses when nothing relevant is found. Acceptance: Known-answer test set with citation accuracy above the agreed threshold.\nDeliverable 6: Forecasting and anomaly detection for the Claims Intelligence Assistant. Forecasting and anomaly models flag unusual patterns; an LLM explains each alert in plain English with the evidence behind it, for a person to confirm. Acceptance: Back-tested accuracy against history; reviewer agreement rate on explanations.\nDeliverable 7: Enterprise integration for the Claims Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 8: Security and responsible AI for the Claims Intelligence Assistant. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 9: Observability for the Claims Intelligence Assistant. OpenTelemetry traces every agent step, tool call and model response, with dashboards for quality, latency, cost and safety alerts. Acceptance: Trace for every production request; alert runbooks tested.\nDeliverable 10: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D9). Claim pack: Gathers and summarises the documents; Cover check: Checks the claim against the policy wording, citing clauses; Fraud signals: Flags anomalies on every claim; Shared platform: All AI use runs through one governed gateway with audit. Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

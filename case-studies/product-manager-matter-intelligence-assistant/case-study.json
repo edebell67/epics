@@ -12,9 +12,9 @@
     ],
     "success": "First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers"
   },
-  "generated": "2026-12-15T03:10:41.852Z",
+  "generated": "2026-12-15T14:25:56.106Z",
   "slug": "product-manager-matter-intelligence-assistant",
-  "title": "Matter Intelligence Assistant: Product Manager – AI & Legal Technology case study",
+  "title": "Associates spend days on first-pass contract review that clients will no longer pay for",
   "role": {
     "title": "Product Manager – AI & Legal Technology",
     "employer": "",
@@ -70,33 +70,101 @@
     "client": "A UK top-50 law firm with 900 lawyers",
     "sector": "Legal services",
     "problem": [
-      "Associates spend 35% of their time on first-pass document review",
-      "Know-how sits in 2 million unstructured documents with weak search",
-      "Partners will not adopt AI that cannot cite its sources or keep client data confidential"
+      "Associates spend days on first-pass contract review that clients will no longer pay for"
     ],
     "outcomes": [
       [
-        "First-pass contract review time",
-        "6 h",
-        "2.7 h"
+        "First-pass review time",
+        "5 hours",
+        "1.5 hours"
       ],
       [
-        "Precedent search time",
-        "40 min",
-        "5 min"
+        "Issues found at partner review",
+        "30%",
+        "8%"
       ],
       [
-        "Lawyers using the assistant weekly",
+        "Matters within fee cap",
+        "55%",
+        "90%"
+      ],
+      [
+        "Lawyers using it weekly",
         "0",
-        "640"
-      ],
-      [
-        "Answers with a source citation",
-        "n/a",
-        "100%"
+        "70%"
       ]
     ],
-    "process": "contract review and matter work"
+    "process": "contract review"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "contract review",
+    "headline": "Associates spend days on first-pass contract review that clients will no longer pay for",
+    "situation": "Corporate and commercial teams review supplier and customer contracts against the firm's playbooks by hand. Clients now cap fees for this work, and know-how sits in two million documents that are hard to search.",
+    "current": [
+      [
+        "Contract received",
+        "Saved to the document system with little metadata"
+      ],
+      [
+        "Associate reads it in full",
+        "Four to six hours per contract"
+      ],
+      [
+        "Playbook check",
+        "Done from memory or old precedents"
+      ],
+      [
+        "Partner review",
+        "Partner reworks issues found late"
+      ],
+      [
+        "Report to client",
+        "Written from scratch each time"
+      ]
+    ],
+    "role": [
+      [
+        "Clause extraction",
+        "Pulls the key clauses and terms out of each contract"
+      ],
+      [
+        "Playbook comparison",
+        "Compares each clause with the firm's playbook and flags deviations, citing the source"
+      ],
+      [
+        "Precedent search",
+        "Finds how the firm handled similar clauses before"
+      ],
+      [
+        "Draft report",
+        "Drafts the issues list for the associate to edit"
+      ]
+    ],
+    "people": "Associates check every flag; partners sign off the advice; client data stays inside the firm's environment.",
+    "outcomes": [
+      [
+        "First-pass review time",
+        "5 hours",
+        "1.5 hours"
+      ],
+      [
+        "Issues found at partner review",
+        "30%",
+        "8%"
+      ],
+      [
+        "Matters within fee cap",
+        "55%",
+        "90%"
+      ],
+      [
+        "Lawyers using it weekly",
+        "0",
+        "70%"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -136,7 +204,7 @@
         "text": "Collaborate with engineering teams, lawyers and key stakeholders."
       },
       "id": "C3",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -147,10 +215,10 @@
         "text": "Identify opportunities to improve legal processes through AI and automation."
       },
       "id": "C4",
-      "key": 0,
-      "name": "Conversational experience",
-      "does": "One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low.",
-      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real contract review and matter work work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
     },
     {
       "duty": {
@@ -169,55 +237,55 @@
       "kind": "Duty",
       "line": 3,
       "text": "Drive the development and delivery of AI-enabled products and solutions.",
-      "where": "04 C1 Solution design"
+      "where": "05 C1 Solution design"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Manage product roadmaps, backlogs and user requirements.",
-      "where": "04 C2 Requirements and process redesign"
+      "where": "05 C2 Requirements and process redesign"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Collaborate with engineering teams, lawyers and key stakeholders.",
-      "where": "04 C3 Hands-on build"
+      "where": "05 C3 Hands-on build"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Identify opportunities to improve legal processes through AI and automation.",
-      "where": "04 C4 Conversational experience"
+      "where": "05 C4 Discovery and opportunity assessment"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Use data and user feedback to guide product decisions.",
-      "where": "04 C5 Data and governance"
+      "where": "05 C5 Data and governance"
     },
     {
       "kind": "Requirement",
       "line": 9,
       "text": "Experience in Product Management or Product Ownership.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Strong understanding of Agile methodologies and product delivery.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Practical knowledge of AI, including Generative AI.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Excellent stakeholder management and communication skills.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
@@ -261,5 +329,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Matter Intelligence Assistant\nGoal: Deliver the Matter Intelligence Assistant for a UK top-50 law firm with 900 lawyers: An AI assistant inside the firm's document system that drafts first-pass contract reviews and matter summaries for lawyers to approve. Success: First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers.\nDeliverable 1: Solution design for the Matter Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Requirements and process redesign for the Matter Intelligence Assistant. Current and future-state maps of the contract review and matter work process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Hands-on build for the Matter Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Conversational experience for the Matter Intelligence Assistant. One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: Data and governance for the Matter Intelligence Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 6: Go-live of the Matter Intelligence Assistant (depends on D1–D5). A lawyer opens a matter or uploads a contract; The assistant finds the relevant precedents and clauses, with citations; It drafts a review against the firm's playbook, flagging risks; The lawyer edits and approves; nothing goes to a client unapproved; Time saved and accuracy are tracked per matter type. Acceptance: First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Matter Intelligence Assistant in contract review\nGoal: Solve this problem for a UK top-50 law firm with 900 lawyers: Associates spend days on first-pass contract review that clients will no longer pay for. The Matter Intelligence Assistant supports: Clause extraction; Playbook comparison; Precedent search; Draft report. Success: First-pass review time 5 hours → 1.5 hours; Issues found at partner review 30% → 8%; Matters within fee cap 55% → 90%; Lawyers using it weekly 0 → 70%.\nDeliverable 1: Solution design for the Matter Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Requirements and process redesign for the Matter Intelligence Assistant. Current and future-state maps of the contract review and matter work process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Hands-on build for the Matter Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Discovery and opportunity assessment for the Matter Intelligence Assistant. Shadow real contract review and matter work work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 5: Data and governance for the Matter Intelligence Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 6: Go-live of the Matter Intelligence Assistant in contract review (depends on D1–D5). Clause extraction: Pulls the key clauses and terms out of each contract; Playbook comparison: Compares each clause with the firm's playbook and flags deviations, citing the source; Precedent search: Finds how the firm handled similar clauses before; Draft report: Drafts the issues list for the associate to edit. Acceptance: First-pass review time 1.5 hours; Issues found at partner review 8%; Matters within fee cap 90%; Lawyers using it weekly 70%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

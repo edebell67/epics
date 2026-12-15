@@ -12,9 +12,9 @@
     ],
     "success": "Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21"
   },
-  "generated": "2026-12-15T03:10:42.580Z",
+  "generated": "2026-12-15T14:25:57.926Z",
   "slug": "principal-consultant-claims-intelligence-assistant",
-  "title": "Claims Intelligence Assistant: Principal Consultant – AI & Agentic Solutions case study",
+  "title": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
   "role": {
     "title": "Principal Consultant – AI & Agentic Solutions",
     "employer": "",
@@ -74,38 +74,101 @@
     "client": "A mid-size UK insurer with 900,000 policies",
     "sector": "Insurance",
     "problem": [
-      "Claims handlers spend 40% of their time gathering documents and checking policy wording",
-      "Fraud and reserve anomalies are found weeks late by manual sampling",
-      "Five teams had built separate AI pilots on different models, with no shared security, cost control or audit trail"
+      "Claims handlers spend 40% of their time gathering documents and checking policy wording"
     ],
     "outcomes": [
       [
-        "Claims handler time on document gathering",
+        "Time to decision",
+        "7 days",
+        "2 days"
+      ],
+      [
+        "Handler time gathering documents",
         "40%",
-        "15%"
+        "12%"
       ],
       [
-        "Days to spot a reserve or fraud anomaly",
-        "21",
-        "2"
+        "Fraud found at first notice",
+        "10%",
+        "45%"
       ],
       [
-        "AI use cases on one governed platform",
+        "AI pilots on the governed platform",
         "0 of 5",
         "5 of 5"
-      ],
-      [
-        "Model cost per 1,000 requests",
-        "£9.80",
-        "£4.10"
-      ],
-      [
-        "Requests with a full trace",
-        "none",
-        "100%"
       ]
     ],
-    "process": "claims and underwriting"
+    "process": "claims handling"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "claims handling",
+    "headline": "Claims handlers spend 40% of their time gathering documents and checking policy wording",
+    "situation": "Five teams built separate AI pilots on different models, with no shared security, cost control or audit trail. Fraud is found weeks late by sampling.",
+    "current": [
+      [
+        "Claim arrives",
+        "Documents by email and post"
+      ],
+      [
+        "Handler gathers evidence",
+        "Several systems"
+      ],
+      [
+        "Policy check",
+        "Wording read by hand"
+      ],
+      [
+        "Fraud check",
+        "Sample-based, weeks later"
+      ],
+      [
+        "Decision",
+        "Seven days on average"
+      ]
+    ],
+    "role": [
+      [
+        "Claim pack",
+        "Gathers and summarises the documents"
+      ],
+      [
+        "Cover check",
+        "Checks the claim against the policy wording, citing clauses"
+      ],
+      [
+        "Fraud signals",
+        "Flags anomalies on every claim"
+      ],
+      [
+        "Shared platform",
+        "All AI use runs through one governed gateway with audit"
+      ]
+    ],
+    "people": "Handlers make every claim decision; fraud analysts review every flag.",
+    "outcomes": [
+      [
+        "Time to decision",
+        "7 days",
+        "2 days"
+      ],
+      [
+        "Handler time gathering documents",
+        "40%",
+        "12%"
+      ],
+      [
+        "Fraud found at first notice",
+        "10%",
+        "45%"
+      ],
+      [
+        "AI pilots on the governed platform",
+        "0 of 5",
+        "5 of 5"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -136,10 +199,10 @@
         "text": "Lead client discovery, find the use cases that are worth doing and build the business case for them"
       },
       "id": "C1",
-      "key": 4,
-      "name": "Delivery leadership",
-      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
-      "proof": "Gate reviews with evidence; weekly risk board."
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real claims and underwriting work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
     },
     {
       "duty": {
@@ -180,7 +243,7 @@
         "text": "Help shape the practice's offerings, accelerators and forward-deployed engineering model"
       },
       "id": "C5",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -202,67 +265,67 @@
       "kind": "Duty",
       "line": 3,
       "text": "Lead client discovery, find the use cases that are worth doing and build the business case for them",
-      "where": "04 C1 Delivery leadership"
+      "where": "05 C1 Discovery and opportunity assessment"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Design and build proofs of concept (LangGraph, LangChain, RAG, multi-agent workflows) and prove them out quickly",
-      "where": "04 C2 AI agents and workflows"
+      "where": "05 C2 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Take a PoC through to production alongside delivery and platform teams",
-      "where": "04 C3 Enterprise integration"
+      "where": "05 C3 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Act as the trusted AI advisor to senior client stakeholders",
-      "where": "04 C4 Requirements and process redesign"
+      "where": "05 C4 Requirements and process redesign"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Help shape the practice's offerings, accelerators and forward-deployed engineering model",
-      "where": "04 C5 Hands-on build"
+      "where": "05 C5 Hands-on build"
     },
     {
       "kind": "Duty",
       "line": 8,
       "text": "Mentor consultants and engineers, and support pre-sales and proposals",
-      "where": "04 C6 Conversational experience"
+      "where": "05 C6 Conversational experience"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "A background in data science, ML or Python engineering",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "2+ years in a client-facing consultancy or forward-deployed role",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "Hands-on with LLMs and agentic frameworks, including some PoCs that made it to production",
-      "where": "05 Architecture · 08 Why me"
+      "where": "05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 13,
       "text": "Comfortable with Azure, AWS or GCP, and ideally Databricks or Microsoft Fabric",
-      "where": "08 Why me"
+      "where": "09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 14,
       "text": "Able to explain the technical detail to a CTO and the commercial case to a CFO",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     }
   ],
   "experience": [
@@ -301,5 +364,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Claims Intelligence Assistant\nGoal: Deliver the Claims Intelligence Assistant for a mid-size UK insurer with 900,000 policies: An AI assistant live for 300 claims handlers that prepares every new claim for a decision. Success: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nDeliverable 1: Delivery leadership for the Claims Intelligence Assistant. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: AI agents and workflows for the Claims Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Enterprise integration for the Claims Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Requirements and process redesign for the Claims Intelligence Assistant. Current and future-state maps of the claims and underwriting process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: Hands-on build for the Claims Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: Conversational experience for the Claims Intelligence Assistant. One set of agents serves chat, voice and email for claims handlers, underwriters and fraud analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 7: Go-live of the Claims Intelligence Assistant (depends on D1–D6). A new claim arrives; The assistant gathers the documents and checks them against the policy wording, with citations; Fraud and reserve anomalies are flagged with an explanation; The next action is drafted for the handler; The handler approves; every step is traced and auditable. Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Claims Intelligence Assistant in claims handling\nGoal: Solve this problem for a mid-size UK insurer with 900,000 policies: Claims handlers spend 40% of their time gathering documents and checking policy wording. The Claims Intelligence Assistant supports: Claim pack; Cover check; Fraud signals; Shared platform. Success: Time to decision 7 days → 2 days; Handler time gathering documents 40% → 12%; Fraud found at first notice 10% → 45%; AI pilots on the governed platform 0 of 5 → 5 of 5.\nDeliverable 1: Discovery and opportunity assessment for the Claims Intelligence Assistant. Shadow real claims and underwriting work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: AI agents and workflows for the Claims Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Enterprise integration for the Claims Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Requirements and process redesign for the Claims Intelligence Assistant. Current and future-state maps of the claims and underwriting process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: Hands-on build for the Claims Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: Conversational experience for the Claims Intelligence Assistant. One set of agents serves chat, voice and email for claims handlers, underwriters and fraud analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 7: Go-live of the Claims Intelligence Assistant in claims handling (depends on D1–D6). Claim pack: Gathers and summarises the documents; Cover check: Checks the claim against the policy wording, citing clauses; Fraud signals: Flags anomalies on every claim; Shared platform: All AI use runs through one governed gateway with audit. Acceptance: Time to decision 2 days; Handler time gathering documents 12%; Fraud found at first notice 45%; AI pilots on the governed platform 5 of 5.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

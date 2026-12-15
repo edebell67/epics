@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Finance and Underwriting Insight Hub: AI Architect – Cloud Data & Platform Architecture case study",
+  "project": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Deliver the Finance and Underwriting Insight Hub for a mid-size UK insurer: One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns. Success: Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK insurer: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → D9 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -1467,7 +1467,7 @@
         "Render the report (one page) and deliver it on a fixed day.",
         "Keep each week's figures so trends can be shown."
       ],
-      "test": "Owner acceptance: Source systems load automatically; Data validated against quality rules; Metrics calculated from agreed definitions; Dashboards and regulatory…. For a test week, every figure in the report can be recomputed from the stored events.",
+      "test": "Owner acceptance: Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4. For a test week, every figure in the report can be recomputed from the stored events.",
       "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
       "questions": [
         "Which metrics matter most, and who receives the weekly report, in what format?"
@@ -1479,7 +1479,7 @@
       "lines": [
         11
       ],
-      "label": "Go-live of the Finance and Underwriting Insight Hub (depends on D1–D8)",
+      "label": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
       "deps": [],
       "children": [
         {
@@ -1909,8 +1909,8 @@
           "id": "V_e2e.9",
           "tag": "D9",
           "title": "D9 scenario",
-          "summary": "Go-live of the Finance and Underwriting Insight Hub (depends on D1–D8)",
-          "purpose": "Acceptance scenario for D9: Go-live of the Finance and Underwriting Insight Hub (depends on D1–D8)",
+          "summary": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on…",
+          "purpose": "Acceptance scenario for D9: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
           "code": "tests/e2e/test_d9.py",
           "status": "Planned",
           "steps": [
@@ -1918,7 +1918,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Source systems load automatically; Data validated against quality rules; Metrics calculated from agreed definitions; Dashboards and regulatory…",
+          "test": "Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D9"
@@ -2128,8 +2128,8 @@
     },
     {
       "id": "D9",
-      "title": "Go-live of the Finance and Underwriting Insight Hub (depends on D1–D8)",
-      "accept": "Source systems load automatically; Data validated against quality rules; Metrics calculated from agreed definitions; Dashboards and regulatory…",
+      "title": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
+      "accept": "Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4",
       "line": 11
     }
   ],

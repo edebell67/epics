@@ -12,9 +12,9 @@
     ],
     "success": "Delay minutes down 12%; regulatory reports produced in hours, not weeks"
   },
-  "generated": "2026-12-15T03:10:40.939Z",
+  "generated": "2026-12-15T14:25:54.547Z",
   "slug": "data-and-ai-network-performance-intelligence",
-  "title": "Network Performance Intelligence: Data & AI, Associate Director case study",
+  "title": "Disruption handled after it happens because asset failures are spotted too late",
   "role": {
     "title": "Data & AI, Associate Director",
     "employer": "",
@@ -67,33 +67,101 @@
     "client": "A UK transport operator",
     "sector": "Transport",
     "problem": [
-      "Disruption is handled reactively from dozens of separate systems",
-      "Asset failures are found after they cause delays",
-      "Regulatory performance reporting takes three weeks each period"
+      "Disruption handled after it happens because asset failures are spotted too late"
     ],
     "outcomes": [
       [
-        "Delay minutes per period",
+        "Delay minutes from asset failure",
         "100%",
-        "88%"
+        "72%"
       ],
       [
-        "Asset failures predicted in advance",
-        "5%",
-        "40%"
+        "Failures predicted in advance",
+        "0%",
+        "35%"
       ],
       [
-        "Time to produce regulatory reports",
+        "Regulatory report time",
         "3 weeks",
-        "1 day"
+        "2 days"
       ],
       [
-        "Data sources in one platform",
-        "6",
-        "38"
+        "Passenger updates within 5 minutes",
+        "40%",
+        "90%"
       ]
     ],
-    "process": "network operations"
+    "process": "disruption management"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "disruption management",
+    "headline": "Disruption handled after it happens because asset failures are spotted too late",
+    "situation": "Controllers manage disruption from dozens of separate systems. Asset faults are found when they cause delays, and performance reporting to the regulator takes three weeks.",
+    "current": [
+      [
+        "Asset degrades",
+        "Alarms sit in separate systems"
+      ],
+      [
+        "Failure causes delay",
+        "Controllers react in real time"
+      ],
+      [
+        "Recovery planned",
+        "Phone calls between control rooms"
+      ],
+      [
+        "Passengers informed",
+        "Messages lag the plan"
+      ],
+      [
+        "Performance reported",
+        "Three weeks to compile"
+      ]
+    ],
+    "role": [
+      [
+        "Failure prediction",
+        "Combines asset alarms and history to flag likely failures"
+      ],
+      [
+        "Recovery options",
+        "Proposes recovery plans with their impact on service"
+      ],
+      [
+        "Passenger messaging",
+        "Drafts updates from the agreed plan"
+      ],
+      [
+        "Reporting",
+        "Builds the regulatory performance pack automatically"
+      ]
+    ],
+    "people": "Controllers choose every recovery action; engineers decide maintenance.",
+    "outcomes": [
+      [
+        "Delay minutes from asset failure",
+        "100%",
+        "72%"
+      ],
+      [
+        "Failures predicted in advance",
+        "0%",
+        "35%"
+      ],
+      [
+        "Regulatory report time",
+        "3 weeks",
+        "2 days"
+      ],
+      [
+        "Passenger updates within 5 minutes",
+        "40%",
+        "90%"
+      ]
+    ]
   },
   "stack": [
     "Azure",
@@ -111,7 +179,7 @@
         "text": "Originate and win new work, develop key transport accounts, lead proposals and pitches."
       },
       "id": "C1",
-      "key": 13,
+      "key": 17,
       "name": "Hands-on build",
       "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
       "proof": "Code, test results and deployment pipeline."
@@ -155,49 +223,49 @@
       "kind": "Duty",
       "line": 4,
       "text": "Originate and win new work, develop key transport accounts, lead proposals and pitches.",
-      "where": "04 C1 Hands-on build"
+      "where": "05 C1 Hands-on build"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Take overall responsibility for delivering major data and AI programmes.",
-      "where": "04 C2 Delivery leadership"
+      "where": "05 C2 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Define the solution architecture and roadmaps for AI and data programmes.",
-      "where": "04 C3 Solution design"
+      "where": "05 C3 Solution design"
     },
     {
       "kind": "Duty",
       "line": 7,
       "text": "Lead a workstream or small team and act as a trusted adviser to senior client stakeholders.",
-      "where": "04 C4 Requirements and process redesign"
+      "where": "05 C4 Requirements and process redesign"
     },
     {
       "kind": "Requirement",
       "line": 9,
       "text": "Min 5 years' experience leading AI, data, analytics or digital transformation initiatives from shaping through to delivery, including solution architecture, roadmaps, governance and stakeholder management.",
-      "where": "04 C2 Delivery leadership · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C2 Delivery leadership · 05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 10,
       "text": "Strong understanding of the transport sector (rail, road or aviation).",
-      "where": "03 End product"
+      "where": "04 Assistant's role"
     },
     {
       "kind": "Requirement",
       "line": 11,
       "text": "Excellent written and verbal communication skills, with strong experience working with senior stakeholders.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 12,
       "text": "A solid working understanding of AI, machine learning and generative AI, with the ability to articulate their business value.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     }
   ],
   "experience": [
@@ -235,5 +303,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Network Performance Intelligence\nGoal: Deliver the Network Performance Intelligence for a UK transport operator: A data and AI service that predicts disruption across the network and recommends recovery actions to controllers. Success: Delay minutes down 12%; regulatory reports produced in hours, not weeks.\nDeliverable 1: Hands-on build for the Network Performance Intelligence. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 2: Delivery leadership for the Network Performance Intelligence. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Solution design for the Network Performance Intelligence. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Requirements and process redesign for the Network Performance Intelligence. Current and future-state maps of the network operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: Go-live of the Network Performance Intelligence (depends on D1–D4). Live operational and asset data arrive continuously; Models forecast delays and asset failures; Recommended recovery actions are explained to controllers; Controllers decide; outcomes feed back into the models; Leaders see performance against regulatory targets. Acceptance: Delay minutes down 12%; regulatory reports produced in hours, not weeks.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Network Performance Intelligence in disruption management\nGoal: Solve this problem for a UK transport operator: Disruption handled after it happens because asset failures are spotted too late. The Network Performance Intelligence supports: Failure prediction; Recovery options; Passenger messaging; Reporting. Success: Delay minutes from asset failure 100% → 72%; Failures predicted in advance 0% → 35%; Regulatory report time 3 weeks → 2 days; Passenger updates within 5 minutes 40% → 90%.\nDeliverable 1: Hands-on build for the Network Performance Intelligence. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 2: Delivery leadership for the Network Performance Intelligence. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Solution design for the Network Performance Intelligence. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Requirements and process redesign for the Network Performance Intelligence. Current and future-state maps of the network operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: Go-live of the Network Performance Intelligence in disruption management (depends on D1–D4). Failure prediction: Combines asset alarms and history to flag likely failures; Recovery options: Proposes recovery plans with their impact on service; Passenger messaging: Drafts updates from the agreed plan; Reporting: Builds the regulatory performance pack automatically. Acceptance: Delay minutes from asset failure 72%; Failures predicted in advance 35%; Regulatory report time 2 days; Passenger updates within 5 minutes 90%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

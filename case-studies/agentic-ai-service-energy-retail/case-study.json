@@ -12,9 +12,9 @@
     ],
     "success": "52% of requests resolved with no human; vulnerable customers reach a person in under 90 seconds"
   },
-  "generated": "2026-12-15T03:10:38.265Z",
+  "generated": "2026-12-15T14:25:51.674Z",
   "slug": "agentic-ai-service-energy-retail",
-  "title": "Customer Service Agent: Agentic AI Service case study",
+  "title": "Customers wait 14 minutes in winter for routine requests an agent follows a script to resolve",
   "role": {
     "title": "Agentic AI Service",
     "employer": "",
@@ -75,38 +75,101 @@
     "client": "A mid-size UK energy supplier with 1.2 million customers",
     "sector": "Energy retail",
     "problem": [
-      "4.1 million customer contacts a year; 68% are routine requests resolved by following a script",
-      "IVR and FAQ chatbot contain only 12%; winter waits average 14 minutes",
-      "Ofgem vulnerable-customer obligations and Consumer Duty apply to every conversation"
+      "Customers wait 14 minutes in winter for routine requests an agent follows a script to resolve"
     ],
     "outcomes": [
       [
-        "Requests resolved with no human",
+        "Contacts resolved without an adviser",
         "12%",
-        "52%"
+        "45%"
       ],
       [
-        "First-contact resolution",
-        "61%",
-        "78%"
-      ],
-      [
-        "Average wait at peak",
+        "Winter wait time",
         "14 min",
-        "2 min"
+        "3 min"
       ],
       [
         "Cost per contact",
-        "£4.20",
-        "£2.90"
+        "£4.80",
+        "£2.10"
       ],
       [
-        "Vulnerable customer to a human",
-        "11 min",
-        "under 90 s"
+        "Customer satisfaction",
+        "71%",
+        "84%"
       ]
     ],
     "process": "customer service"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "customer service",
+    "headline": "Customers wait 14 minutes in winter for routine requests an agent follows a script to resolve",
+    "situation": "The supplier handles 4.1 million contacts a year; 68% are routine. The IVR and FAQ chatbot resolve only 12%, and vulnerable-customer rules apply to every call.",
+    "current": [
+      [
+        "Customer contacts",
+        "IVR menu or basic chatbot"
+      ],
+      [
+        "Queue",
+        "14-minute winter waits"
+      ],
+      [
+        "Adviser follows script",
+        "Checks three systems"
+      ],
+      [
+        "Request resolved",
+        "Notes typed by hand"
+      ],
+      [
+        "Vulnerability check",
+        "Easy to miss under pressure"
+      ]
+    ],
+    "role": [
+      [
+        "Understand",
+        "Identifies the customer and the request on chat, voice or email"
+      ],
+      [
+        "Resolve",
+        "Completes routine requests end to end through governed system APIs"
+      ],
+      [
+        "Protect",
+        "Spots signs of vulnerability and hands over to an adviser"
+      ],
+      [
+        "Summarise",
+        "Writes the case notes"
+      ]
+    ],
+    "people": "Advisers take every complex or vulnerable case; nothing changes an account without controls.",
+    "outcomes": [
+      [
+        "Contacts resolved without an adviser",
+        "12%",
+        "45%"
+      ],
+      [
+        "Winter wait time",
+        "14 min",
+        "3 min"
+      ],
+      [
+        "Cost per contact",
+        "£4.80",
+        "£2.10"
+      ],
+      [
+        "Customer satisfaction",
+        "71%",
+        "84%"
+      ]
+    ]
   },
   "stack": [
     "Python",
@@ -177,55 +240,55 @@
       "kind": "Duty",
       "line": 8,
       "text": "Design, build and deploy enterprise conversational and agentic AI solutions.",
-      "where": "04 C1 Conversational experience"
+      "where": "05 C1 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 9,
       "text": "Develop AI agents, LLM integrations and intelligent workflows.",
-      "where": "04 C2 AI agents and workflows"
+      "where": "05 C2 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 10,
       "text": "Integrate AI solutions with enterprise platforms, APIs and cloud technologies.",
-      "where": "04 C3 Enterprise integration"
+      "where": "05 C3 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 11,
       "text": "Shape technical solutions, lead delivery or develop hands-on AI applications, depending on your level.",
-      "where": "04 C4 Solution design"
+      "where": "05 C4 Solution design"
     },
     {
       "kind": "Requirement",
       "line": 14,
       "text": "Experience in Conversational AI, Generative AI or Agentic AI.",
-      "where": "04 C1 Conversational experience · 08 Why me"
+      "where": "05 C1 Conversational experience · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 15,
       "text": "Strong software engineering or solution architecture background.",
-      "where": "04 C4 Solution design · 05 Architecture · 08 Why me"
+      "where": "05 C4 Solution design · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 16,
       "text": "Knowledge of Python, APIs, LLMs, RAG or AI orchestration.",
-      "where": "04 C2 AI agents and workflows · 05 Architecture · 08 Why me"
+      "where": "05 C2 AI agents and workflows · 05 Architecture · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 17,
       "text": "Experience designing, building or delivering enterprise technology solutions.",
-      "where": "04 C4 Solution design · 05 Architecture · 06 Delivery · 08 Why me"
+      "where": "05 C4 Solution design · 05 Architecture · 06 Delivery · 09 Why me"
     },
     {
       "kind": "Requirement",
       "line": 18,
       "text": "Consulting, technical leadership or hands-on development experience relevant to your level.",
-      "where": "06 Delivery · 08 Why me"
+      "where": "06 Delivery · 09 Why me"
     }
   ],
   "experience": [
@@ -264,5 +327,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Customer Service Agent\nGoal: Deliver the Customer Service Agent for a mid-size UK energy supplier with 1.2 million customers: An AI agent that resolves customer requests end to end on chat, voice and email, live for 1.2 million customers. Success: 52% of requests resolved with no human; vulnerable customers reach a person in under 90 seconds.\nDeliverable 1: Conversational experience for the Customer Service Agent. One set of agents serves chat, voice and email for customers and contact-centre advisers, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: AI agents and workflows for the Customer Service Agent. A supervisor agent routes each request to specialist agents for the main customer service tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Enterprise integration for the Customer Service Agent. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Solution design for the Customer Service Agent. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 5: Go-live of the Customer Service Agent (depends on D1–D4). Customer gets in touch on chat, phone or email; Identity checked; vulnerability detected; Specialist agent resolves the bill, meter, payment-plan or tariff request; Changes made through system APIs, within agreed limits; Customer gets confirmation, or a human adviser takes over with the full context. Acceptance: 52% of requests resolved with no human; vulnerable customers reach a person in under 90 seconds.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Customer Service Agent in customer service\nGoal: Solve this problem for a mid-size UK energy supplier with 1.2 million customers: Customers wait 14 minutes in winter for routine requests an agent follows a script to resolve. The Customer Service Agent supports: Understand; Resolve; Protect; Summarise. Success: Contacts resolved without an adviser 12% → 45%; Winter wait time 14 min → 3 min; Cost per contact £4.80 → £2.10; Customer satisfaction 71% → 84%.\nDeliverable 1: Conversational experience for the Customer Service Agent. One set of agents serves chat, voice and email for customers and contact-centre advisers, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: AI agents and workflows for the Customer Service Agent. A supervisor agent routes each request to specialist agents for the main customer service tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Enterprise integration for the Customer Service Agent. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Solution design for the Customer Service Agent. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 5: Go-live of the Customer Service Agent in customer service (depends on D1–D4). Understand: Identifies the customer and the request on chat, voice or email; Resolve: Completes routine requests end to end through governed system APIs; Protect: Spots signs of vulnerability and hands over to an adviser; Summarise: Writes the case notes. Acceptance: Contacts resolved without an adviser 45%; Winter wait time 3 min; Cost per contact £2.10; Customer satisfaction 84%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

@@ -12,9 +12,9 @@
     ],
     "success": "Enterprise onboarding time down from 9 months to 4; 70% of integrations reused"
   },
-  "generated": "2026-12-15T03:10:41.140Z",
+  "generated": "2026-12-15T14:25:54.847Z",
   "slug": "principal-product-owner-enterprise-onboarding-platform",
-  "title": "Enterprise Onboarding Platform: Principal Product Owner case study",
+  "title": "Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time",
   "role": {
     "title": "Principal Product Owner",
     "employer": "",
@@ -50,33 +50,101 @@
     "client": "A UK energy-software SaaS provider",
     "sector": "Energy software",
     "problem": [
-      "Each enterprise customer is delivered as a bespoke project",
-      "Integrations are rebuilt every time",
-      "Product and professional services disagree on what belongs in the product"
+      "Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time"
     ],
     "outcomes": [
       [
-        "Enterprise onboarding time",
-        "9 months",
-        "4 months"
+        "Time to go live",
+        "6 months",
+        "10 weeks"
       ],
       [
         "Integrations reused",
-        "15%",
+        "10%",
         "70%"
       ],
       [
-        "Customer-specific code paths",
+        "Defects after go-live",
         "40",
         "8"
       ],
       [
-        "Go-lives passing acceptance first time",
-        "50%",
-        "90%"
+        "Services margin",
+        "15%",
+        "32%"
       ]
     ],
     "process": "enterprise customer onboarding"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "enterprise customer onboarding",
+    "headline": "Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time",
+    "situation": "The SaaS platform wins large energy customers, but each is delivered as a bespoke project. Product and services disagree on what belongs in the product.",
+    "current": [
+      [
+        "Contract signed",
+        "Scope set by the sales promise"
+      ],
+      [
+        "Requirements gathered",
+        "Starts from a blank page"
+      ],
+      [
+        "Integrations built",
+        "Rebuilt for each customer"
+      ],
+      [
+        "Testing",
+        "Late defects from one-off code"
+      ],
+      [
+        "Go-live",
+        "Six months on average"
+      ]
+    ],
+    "role": [
+      [
+        "Requirements templates",
+        "Starts from standard customer requirements"
+      ],
+      [
+        "Integration catalogue",
+        "Reuses tested connectors"
+      ],
+      [
+        "Configuration checks",
+        "Validates each customer's set-up"
+      ],
+      [
+        "Go-live readiness",
+        "Tracks every item to sign-off"
+      ]
+    ],
+    "people": "Product decides what goes into the product; the customer signs off go-live.",
+    "outcomes": [
+      [
+        "Time to go live",
+        "6 months",
+        "10 weeks"
+      ],
+      [
+        "Integrations reused",
+        "10%",
+        "70%"
+      ],
+      [
+        "Defects after go-live",
+        "40",
+        "8"
+      ],
+      [
+        "Services margin",
+        "15%",
+        "32%"
+      ]
+    ]
   },
   "stack": [
     "REST APIs",
@@ -96,10 +164,10 @@
         "text": "Own enterprise delivery – lead a strategic customer delivery stream from discovery and requirements through to build, acceptance and release."
       },
       "id": "C1",
-      "key": 4,
-      "name": "Delivery leadership",
-      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
-      "proof": "Gate reviews with evidence; weekly risk board."
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
     },
     {
       "duty": {
@@ -140,31 +208,31 @@
       "kind": "Duty",
       "line": 3,
       "text": "Own enterprise delivery – lead a strategic customer delivery stream from discovery and requirements through to build, acceptance and release.",
-      "where": "04 C1 Delivery leadership"
+      "where": "05 C1 Discovery and opportunity assessment"
     },
     {
       "kind": "Duty",
       "line": 4,
       "text": "Shape complex technical solutions involving APIs, integrations, data flows and third-party platforms, translating technical complexity into clear product decisions.",
-      "where": "04 C2 Enterprise integration"
+      "where": "05 C2 Enterprise integration"
     },
     {
       "kind": "Duty",
       "line": 5,
       "text": "Lead customer discovery and requirements – facilitate workshops and translate needs into development-ready requirements and backlog items.",
-      "where": "04 C3 Conversational experience"
+      "where": "05 C3 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 6,
       "text": "Drive scalable product decisions – decide what stays configuration and what becomes reusable platform capability.",
-      "where": "04 C4 AI agents and workflows"
+      "where": "05 C4 AI agents and workflows"
     },
     {
       "kind": "Requirement",
       "line": 8,
       "text": "Significant experience as a Product Owner or Technical Product Manager within a complex SaaS environment, ideally in energy.",
-      "where": "08 Why me"
+      "where": "09 Why me"
     }
   ],
   "experience": [
@@ -203,5 +271,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Enterprise Onboarding Platform\nGoal: Deliver the Enterprise Onboarding Platform for a UK energy-software SaaS provider: A repeatable way to onboard large energy customers onto the SaaS platform, with reusable integrations instead of one-off builds. Success: Enterprise onboarding time down from 9 months to 4; 70% of integrations reused.\nDeliverable 1: Delivery leadership for the Enterprise Onboarding Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Enterprise integration for the Enterprise Onboarding Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Conversational experience for the Enterprise Onboarding Platform. One set of agents serves chat, voice and email for customers, product and engineering teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Enterprise Onboarding Platform. A supervisor agent routes each request to specialist agents for the main enterprise customer onboarding tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Go-live of the Enterprise Onboarding Platform (depends on D1–D4). A new enterprise customer is signed; Discovery maps their processes and data flows; Standard integrations and configuration are applied; Customer-specific needs are triaged: configure, or build into the product; The customer goes live with acceptance tests passed. Acceptance: Enterprise onboarding time down from 9 months to 4; 70% of integrations reused.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Enterprise Onboarding Platform in enterprise customer onboarding\nGoal: Solve this problem for a UK energy-software SaaS provider: Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time. The Enterprise Onboarding Platform supports: Requirements templates; Integration catalogue; Configuration checks; Go-live readiness. Success: Time to go live 6 months → 10 weeks; Integrations reused 10% → 70%; Defects after go-live 40 → 8; Services margin 15% → 32%.\nDeliverable 1: Discovery and opportunity assessment for the Enterprise Onboarding Platform. Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Enterprise integration for the Enterprise Onboarding Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Conversational experience for the Enterprise Onboarding Platform. One set of agents serves chat, voice and email for customers, product and engineering teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Enterprise Onboarding Platform. A supervisor agent routes each request to specialist agents for the main enterprise customer onboarding tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Go-live of the Enterprise Onboarding Platform in enterprise customer onboarding (depends on D1–D4). Requirements templates: Starts from standard customer requirements; Integration catalogue: Reuses tested connectors; Configuration checks: Validates each customer's set-up; Go-live readiness: Tracks every item to sign-off. Acceptance: Time to go live 10 weeks; Integrations reused 70%; Defects after go-live 8; Services margin 32%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }
