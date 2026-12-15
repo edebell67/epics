@@ -1,0 +1,317 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Claims Intelligence Assistant",
+    "what": "An AI assistant live for 300 claims handlers that prepares every new claim for a decision",
+    "journey": [
+      "A new claim arrives",
+      "The assistant gathers the documents and checks them against the policy wording, with citations",
+      "Fraud and reserve anomalies are flagged with an explanation",
+      "The next action is drafted for the handler",
+      "The handler approves; every step is traced and auditable"
+    ],
+    "success": "Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21"
+  },
+  "generated": "2026-12-15T03:10:39.087Z",
+  "slug": "ai-practice-lead-claims-intelligence-assistant",
+  "title": "Claims Intelligence Assistant: AI Practice Lead case study",
+  "role": {
+    "title": "AI Practice Lead",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 3,
+        "text": "Advise C-suite stakeholders on AI strategy, adoption roadmaps and investment priorities."
+      },
+      {
+        "line": 4,
+        "text": "Architect and deliver enterprise GenAI solutions, including agentic AI, RAG and LLM-powered applications."
+      },
+      {
+        "line": 5,
+        "text": "Lead client discovery workshops, technical solutioning and commercial proposals."
+      },
+      {
+        "line": 6,
+        "text": "Establish AI governance, security and responsible AI frameworks."
+      },
+      {
+        "line": 7,
+        "text": "Develop strategic partnerships with AWS, Microsoft Azure, Google Cloud, Databricks and Snowflake."
+      },
+      {
+        "line": 8,
+        "text": "Mentor technical teams and contribute to AI practice growth."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "8+ years' experience in AI/ML, data science or advanced analytics, with recent enterprise GenAI delivery experience."
+      },
+      {
+        "line": 11,
+        "text": "Strong hands-on expertise in agentic AI, LangGraph, LangChain, MCP and multi-agent orchestration."
+      },
+      {
+        "line": 12,
+        "text": "Deep understanding of RAG architectures, vector databases, LLM evaluation and LLMOps."
+      },
+      {
+        "line": 13,
+        "text": "Experience with cloud AI platforms such as AWS Bedrock, Azure AI Foundry or Google Vertex AI."
+      },
+      {
+        "line": 14,
+        "text": "Strong Python and SQL skills, with proven AI solution architecture experience."
+      },
+      {
+        "line": 15,
+        "text": "Experience advising senior enterprise stakeholders and contributing to consulting engagements."
+      }
+    ],
+    "intro": []
+  },
+  "scenario": {
+    "key": "platform",
+    "client": "A mid-size UK insurer with 900,000 policies",
+    "sector": "Insurance",
+    "problem": [
+      "Claims handlers spend 40% of their time gathering documents and checking policy wording",
+      "Fraud and reserve anomalies are found weeks late by manual sampling",
+      "Five teams had built separate AI pilots on different models, with no shared security, cost control or audit trail"
+    ],
+    "outcomes": [
+      [
+        "Claims handler time on document gathering",
+        "40%",
+        "15%"
+      ],
+      [
+        "Days to spot a reserve or fraud anomaly",
+        "21",
+        "2"
+      ],
+      [
+        "AI use cases on one governed platform",
+        "0 of 5",
+        "5 of 5"
+      ],
+      [
+        "Model cost per 1,000 requests",
+        "£9.80",
+        "£4.10"
+      ],
+      [
+        "Requests with a full trace",
+        "none",
+        "100%"
+      ]
+    ],
+    "process": "claims and underwriting"
+  },
+  "stack": [
+    "Python",
+    "RAG",
+    "LangGraph",
+    "LangChain",
+    "Azure",
+    "AWS",
+    "Google Cloud",
+    "Databricks",
+    "Snowflake"
+  ],
+  "named": [
+    "Python",
+    "SQL",
+    "LLMs",
+    "RAG",
+    "LangGraph",
+    "LangChain",
+    "Azure",
+    "AWS",
+    "Google Cloud",
+    "Databricks",
+    "Snowflake"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 3,
+        "text": "Advise C-suite stakeholders on AI strategy, adoption roadmaps and investment priorities."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the claims and underwriting process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 4,
+        "text": "Architect and deliver enterprise GenAI solutions, including agentic AI, RAG and LLM-powered applications."
+      },
+      "id": "C2",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Lead client discovery workshops, technical solutioning and commercial proposals."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Establish AI governance, security and responsible AI frameworks."
+      },
+      "id": "C4",
+      "key": 10,
+      "name": "Security and responsible AI",
+      "does": "Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage.",
+      "proof": "Red-team test suite before each release; access reviews; explainability notes per decision."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Develop strategic partnerships with AWS, Microsoft Azure, Google Cloud, Databricks and Snowflake."
+      },
+      "id": "C5",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Mentor technical teams and contribute to AI practice growth."
+      },
+      "id": "C6",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for claims handlers, underwriters and fraud analysts, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 3,
+      "text": "Advise C-suite stakeholders on AI strategy, adoption roadmaps and investment priorities.",
+      "where": "04 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Architect and deliver enterprise GenAI solutions, including agentic AI, RAG and LLM-powered applications.",
+      "where": "04 C2 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Lead client discovery workshops, technical solutioning and commercial proposals.",
+      "where": "04 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Establish AI governance, security and responsible AI frameworks.",
+      "where": "04 C4 Security and responsible AI"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Develop strategic partnerships with AWS, Microsoft Azure, Google Cloud, Databricks and Snowflake.",
+      "where": "04 C5 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Mentor technical teams and contribute to AI practice growth.",
+      "where": "04 C6 Conversational experience"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "8+ years' experience in AI/ML, data science or advanced analytics, with recent enterprise GenAI delivery experience.",
+      "where": "06 Delivery · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Strong hands-on expertise in agentic AI, LangGraph, LangChain, MCP and multi-agent orchestration.",
+      "where": "04 C2 AI agents and workflows · 05 Architecture · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Deep understanding of RAG architectures, vector databases, LLM evaluation and LLMOps.",
+      "where": "05 Architecture · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Experience with cloud AI platforms such as AWS Bedrock, Azure AI Foundry or Google Vertex AI.",
+      "where": "04 C5 Enterprise integration · 05 Architecture · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 14,
+      "text": "Strong Python and SQL skills, with proven AI solution architecture experience.",
+      "where": "04 C3 Solution design · 05 Architecture · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 15,
+      "text": "Experience advising senior enterprise stakeholders and contributing to consulting engagements.",
+      "where": "06 Delivery · 08 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "RAG: 1 year of hands-on build",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Claims Intelligence Assistant\nGoal: Deliver the Claims Intelligence Assistant for a mid-size UK insurer with 900,000 policies: An AI assistant live for 300 claims handlers that prepares every new claim for a decision. Success: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nDeliverable 1: Requirements and process redesign for the Claims Intelligence Assistant. Current and future-state maps of the claims and underwriting process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: AI agents and workflows for the Claims Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main claims and underwriting tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Solution design for the Claims Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Security and responsible AI for the Claims Intelligence Assistant. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Enterprise integration for the Claims Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Conversational experience for the Claims Intelligence Assistant. One set of agents serves chat, voice and email for claims handlers, underwriters and fraud analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 7: Go-live of the Claims Intelligence Assistant (depends on D1–D6). A new claim arrives; The assistant gathers the documents and checks them against the policy wording, with citations; Fraud and reserve anomalies are flagged with an explanation; The next action is drafted for the handler; The handler approves; every step is traced and auditable. Acceptance: Handler time on document gathering down from 40% to 15%; anomalies spotted in 2 days, not 21.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

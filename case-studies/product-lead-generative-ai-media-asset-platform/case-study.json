@@ -1,0 +1,280 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Media Asset Platform",
+    "what": "A customer-facing media asset management platform where AI tags, searches, translates and repurposes video for enterprise customers",
+    "journey": [
+      "A customer uploads video and audio",
+      "AI transcribes, tags and indexes every asset",
+      "Teams find footage with natural-language search",
+      "AI generates translated and cut-down versions for approval",
+      "Rights and permissions are checked before anything is published"
+    ],
+    "success": "Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one"
+  },
+  "generated": "2026-12-15T03:10:39.732Z",
+  "slug": "product-lead-generative-ai-media-asset-platform",
+  "title": "AI Media Asset Platform: Product Lead – Generative AI / Media Technology case study",
+  "role": {
+    "title": "Product Lead – Generative AI / Media Technology",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 3,
+        "text": "Own and shape the end-to-end product strategy and roadmap."
+      },
+      {
+        "line": 4,
+        "text": "Lead the development and launch of a new AI-powered Media Asset Management platform."
+      },
+      {
+        "line": 5,
+        "text": "Translate customer needs into technical product requirements."
+      },
+      {
+        "line": 6,
+        "text": "Drive generative AI capabilities, including AI-powered search, video generation and translation."
+      },
+      {
+        "line": 7,
+        "text": "Work with engineering to deliver scalable platform solutions."
+      },
+      {
+        "line": 8,
+        "text": "Lead enterprise customer onboarding, migration and adoption."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Experience launching complex technical products from concept to market."
+      },
+      {
+        "line": 11,
+        "text": "Strong understanding of APIs, integrations and data architecture."
+      },
+      {
+        "line": 12,
+        "text": "Experience launching products with Generative AI features."
+      },
+      {
+        "line": 13,
+        "text": "Experience leading Product Managers and influencing senior stakeholders."
+      }
+    ],
+    "intro": []
+  },
+  "scenario": {
+    "key": "media",
+    "client": "A fast-growing UK media technology business",
+    "sector": "Media technology",
+    "problem": [
+      "An internal asset tool must become a product enterprise customers will pay for",
+      "Search relies on manual tags that cover 20% of the archive",
+      "Rights and localisation are tracked in spreadsheets"
+    ],
+    "outcomes": [
+      [
+        "Assets searchable by content",
+        "20%",
+        "100%"
+      ],
+      [
+        "Time to find footage",
+        "30 min",
+        "under 1 min"
+      ],
+      [
+        "Localised versions per week",
+        "15",
+        "200"
+      ],
+      [
+        "Enterprise customers live",
+        "0",
+        "12"
+      ]
+    ],
+    "process": "media asset management"
+  },
+  "stack": [
+    "Python",
+    "TypeScript",
+    "Azure OpenAI",
+    "Azure AI Video Indexer",
+    "Vector search",
+    "REST and GraphQL APIs",
+    "Kubernetes"
+  ],
+  "named": [
+    "APIs"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 3,
+        "text": "Own and shape the end-to-end product strategy and roadmap."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 4,
+        "text": "Lead the development and launch of a new AI-powered Media Asset Management platform."
+      },
+      "id": "C2",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Translate customer needs into technical product requirements."
+      },
+      "id": "C3",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for enterprise media teams and their editors, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Drive generative AI capabilities, including AI-powered search, video generation and translation."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main media asset management tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Work with engineering to deliver scalable platform solutions."
+      },
+      "id": "C5",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Lead enterprise customer onboarding, migration and adoption."
+      },
+      "id": "C6",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the media asset management process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 3,
+      "text": "Own and shape the end-to-end product strategy and roadmap.",
+      "where": "04 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Lead the development and launch of a new AI-powered Media Asset Management platform.",
+      "where": "04 C2 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Translate customer needs into technical product requirements.",
+      "where": "04 C3 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Drive generative AI capabilities, including AI-powered search, video generation and translation.",
+      "where": "04 C4 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Work with engineering to deliver scalable platform solutions.",
+      "where": "04 C5 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Lead enterprise customer onboarding, migration and adoption.",
+      "where": "04 C6 Requirements and process redesign"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Experience launching complex technical products from concept to market.",
+      "where": "08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Strong understanding of APIs, integrations and data architecture.",
+      "where": "04 C5 Enterprise integration · 05 Architecture · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Experience launching products with Generative AI features.",
+      "where": "08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Experience leading Product Managers and influencing senior stakeholders.",
+      "where": "04 C2 Delivery leadership · 06 Delivery · 08 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Machine learning and AI: 4 years",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Built an AI phone-answering service (voice agent) at The Tech Principle",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Media Asset Platform\nGoal: Deliver the AI Media Asset Platform for a fast-growing UK media technology business: A customer-facing media asset management platform where AI tags, searches, translates and repurposes video for enterprise customers. Success: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one.\nDeliverable 1: Solution design for the AI Media Asset Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Delivery leadership for the AI Media Asset Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Conversational experience for the AI Media Asset Platform. One set of agents serves chat, voice and email for enterprise media teams and their editors, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the AI Media Asset Platform. A supervisor agent routes each request to specialist agents for the main media asset management tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Enterprise integration for the AI Media Asset Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 6: Requirements and process redesign for the AI Media Asset Platform. Current and future-state maps of the media asset management process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 7: Go-live of the AI Media Asset Platform (depends on D1–D6). A customer uploads video and audio; AI transcribes, tags and indexes every asset; Teams find footage with natural-language search; AI generates translated and cut-down versions for approval; Rights and permissions are checked before anything is published. Acceptance: Time to find footage down from 30 minutes to under 1; 12 enterprise customers live in year one.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

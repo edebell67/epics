@@ -1,0 +1,273 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Operations Copilot",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-15T03:10:41.571Z",
+  "slug": "business-analyst-operations-copilot",
+  "title": "Operations Copilot: Business Analyst case study",
+  "role": {
+    "title": "Business Analyst",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 3,
+        "text": "Elicit, document, and manage business and technical requirements across multiple initiatives"
+      },
+      {
+        "line": 4,
+        "text": "Produce user stories, process maps, and acceptance criteria to support delivery teams"
+      },
+      {
+        "line": 5,
+        "text": "Work with solution architects to define functional and non-functional requirements"
+      },
+      {
+        "line": 6,
+        "text": "Engage with operational teams across multiple sites to understand workflows and pain points"
+      },
+      {
+        "line": 7,
+        "text": "Facilitate workshops, interviews, and working sessions to validate proposed solutions"
+      },
+      {
+        "line": 8,
+        "text": "Support workflow optimisation through digitisation, improved tooling, and clearer processes"
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Proven experience as a Business Analyst within digital transformation programmes"
+      },
+      {
+        "line": 11,
+        "text": "Strong requirements gathering and user story writing skills"
+      },
+      {
+        "line": 12,
+        "text": "Excellent stakeholder engagement and workshop facilitation skills"
+      },
+      {
+        "line": 13,
+        "text": "Previous experience in logistics or working with third-party suppliers is advantageous"
+      }
+    ],
+    "intro": []
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A mid-size UK professional services firm",
+    "sector": "Professional services",
+    "problem": [
+      "Bids, project set-up, finance close and contracting run on email and manual re-keying",
+      "Staff spend about 30% of their week on recurring administration",
+      "Leaders want AI adopted safely, with people keeping judgement and sign-off"
+    ],
+    "outcomes": [
+      [
+        "Bid triage time",
+        "2 days",
+        "3 hours"
+      ],
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed data entries",
+        "1,200/month",
+        "150/month"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ],
+    "process": "core operations"
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 3,
+        "text": "Elicit, document, and manage business and technical requirements across multiple initiatives"
+      },
+      "id": "C1",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 4,
+        "text": "Produce user stories, process maps, and acceptance criteria to support delivery teams"
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Work with solution architects to define functional and non-functional requirements"
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Engage with operational teams across multiple sites to understand workflows and pain points"
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Facilitate workshops, interviews, and working sessions to validate proposed solutions"
+      },
+      "id": "C5",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Support workflow optimisation through digitisation, improved tooling, and clearer processes"
+      },
+      "id": "C6",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 3,
+      "text": "Elicit, document, and manage business and technical requirements across multiple initiatives",
+      "where": "04 C1 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Produce user stories, process maps, and acceptance criteria to support delivery teams",
+      "where": "04 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Work with solution architects to define functional and non-functional requirements",
+      "where": "04 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Engage with operational teams across multiple sites to understand workflows and pain points",
+      "where": "04 C4 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Facilitate workshops, interviews, and working sessions to validate proposed solutions",
+      "where": "04 C5 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Support workflow optimisation through digitisation, improved tooling, and clearer processes",
+      "where": "04 C6 Enterprise integration"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Proven experience as a Business Analyst within digital transformation programmes",
+      "where": "04 C2 Requirements and process redesign · 06 Delivery · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Strong requirements gathering and user story writing skills",
+      "where": "08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Excellent stakeholder engagement and workshop facilitation skills",
+      "where": "06 Delivery · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Previous experience in logistics or working with third-party suppliers is advantageous",
+      "where": "03 End product"
+    }
+  ],
+  "experience": [
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Operations Copilot\nGoal: Deliver the Operations Copilot for a mid-size UK professional services firm: An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver. Success: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: Enterprise integration for the Operations Copilot. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 7: Go-live of the Operations Copilot (depends on D1–D6). A bid, project, month-end or contract task starts; The copilot gathers the documents and data; It drafts the triage, set-up, close or contract pack; A named person reviews and approves; The result is filed, with an audit trail. Acceptance: Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

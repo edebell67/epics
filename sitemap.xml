@@ -3,7 +3,6 @@
   <url><loc>https://thetechprinciple.com/</loc><lastmod>2026-11-02</lastmod><priority>1.0</priority></url>
   <url><loc>https://thetechprinciple.com/api/</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/automation/</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/workflows/</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/platforms/</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/applications/</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
@@ -21,15 +20,10 @@
   <url><loc>https://thetechprinciple.com/case-studies/ep052-agentic-arena.html</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/case-studies/ep053-strategy-finder-ai.html</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://thetechprinciple.com/case-studies/ep054-strategy-fantasy-challenge.html</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/how-we-build/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/case-studies/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/contact/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/directory/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/africa/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/african-currency-waitlist/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/sales-crm-with-an-ai-assistant-for-a-property-developer/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/order-and-lifecycle-messaging-for-an-online-pet-food-brand/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/casework-crm-and-task-control-for-a-consultancy/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/membership-community-customer-engagement/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://thetechprinciple.com/studio-projects/professional-services-ai-operating-model/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/membership-community-customer-engagement/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/professional-services-ai-operating-model/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/sales-crm-with-an-ai-assistant-for-a-property-developer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/order-and-lifecycle-messaging-for-an-online-pet-food-brand/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://thetechprinciple.com/studio-projects/casework-crm-and-task-control-for-a-consultancy/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

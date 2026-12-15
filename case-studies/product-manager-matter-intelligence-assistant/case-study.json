@@ -1,0 +1,265 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Matter Intelligence Assistant",
+    "what": "An AI assistant inside the firm's document system that drafts first-pass contract reviews and matter summaries for lawyers to approve",
+    "journey": [
+      "A lawyer opens a matter or uploads a contract",
+      "The assistant finds the relevant precedents and clauses, with citations",
+      "It drafts a review against the firm's playbook, flagging risks",
+      "The lawyer edits and approves; nothing goes to a client unapproved",
+      "Time saved and accuracy are tracked per matter type"
+    ],
+    "success": "First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers"
+  },
+  "generated": "2026-12-15T03:10:41.852Z",
+  "slug": "product-manager-matter-intelligence-assistant",
+  "title": "Matter Intelligence Assistant: Product Manager – AI & Legal Technology case study",
+  "role": {
+    "title": "Product Manager – AI & Legal Technology",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 3,
+        "text": "Drive the development and delivery of AI-enabled products and solutions."
+      },
+      {
+        "line": 4,
+        "text": "Manage product roadmaps, backlogs and user requirements."
+      },
+      {
+        "line": 5,
+        "text": "Collaborate with engineering teams, lawyers and key stakeholders."
+      },
+      {
+        "line": 6,
+        "text": "Identify opportunities to improve legal processes through AI and automation."
+      },
+      {
+        "line": 7,
+        "text": "Use data and user feedback to guide product decisions."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 9,
+        "text": "Experience in Product Management or Product Ownership."
+      },
+      {
+        "line": 10,
+        "text": "Strong understanding of Agile methodologies and product delivery."
+      },
+      {
+        "line": 11,
+        "text": "Practical knowledge of AI, including Generative AI."
+      },
+      {
+        "line": 12,
+        "text": "Excellent stakeholder management and communication skills."
+      },
+      {
+        "line": 13,
+        "text": "Experience within legal technology or professional services is advantageous."
+      }
+    ],
+    "intro": []
+  },
+  "scenario": {
+    "key": "legal",
+    "client": "A UK top-50 law firm with 900 lawyers",
+    "sector": "Legal services",
+    "problem": [
+      "Associates spend 35% of their time on first-pass document review",
+      "Know-how sits in 2 million unstructured documents with weak search",
+      "Partners will not adopt AI that cannot cite its sources or keep client data confidential"
+    ],
+    "outcomes": [
+      [
+        "First-pass contract review time",
+        "6 h",
+        "2.7 h"
+      ],
+      [
+        "Precedent search time",
+        "40 min",
+        "5 min"
+      ],
+      [
+        "Lawyers using the assistant weekly",
+        "0",
+        "640"
+      ],
+      [
+        "Answers with a source citation",
+        "n/a",
+        "100%"
+      ]
+    ],
+    "process": "contract review and matter work"
+  },
+  "stack": [
+    "Python",
+    "Azure OpenAI",
+    "Azure AI Search",
+    "iManage APIs",
+    "Microsoft 365",
+    "Power BI"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 3,
+        "text": "Drive the development and delivery of AI-enabled products and solutions."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 4,
+        "text": "Manage product roadmaps, backlogs and user requirements."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the contract review and matter work process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Collaborate with engineering teams, lawyers and key stakeholders."
+      },
+      "id": "C3",
+      "key": 13,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Identify opportunities to improve legal processes through AI and automation."
+      },
+      "id": "C4",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Use data and user feedback to guide product decisions."
+      },
+      "id": "C5",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 3,
+      "text": "Drive the development and delivery of AI-enabled products and solutions.",
+      "where": "04 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Manage product roadmaps, backlogs and user requirements.",
+      "where": "04 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Collaborate with engineering teams, lawyers and key stakeholders.",
+      "where": "04 C3 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Identify opportunities to improve legal processes through AI and automation.",
+      "where": "04 C4 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Use data and user feedback to guide product decisions.",
+      "where": "04 C5 Data and governance"
+    },
+    {
+      "kind": "Requirement",
+      "line": 9,
+      "text": "Experience in Product Management or Product Ownership.",
+      "where": "08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Strong understanding of Agile methodologies and product delivery.",
+      "where": "06 Delivery · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Practical knowledge of AI, including Generative AI.",
+      "where": "08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Excellent stakeholder management and communication skills.",
+      "where": "06 Delivery · 08 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Experience within legal technology or professional services is advantageous.",
+      "where": "05 Architecture"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Matter Intelligence Assistant\nGoal: Deliver the Matter Intelligence Assistant for a UK top-50 law firm with 900 lawyers: An AI assistant inside the firm's document system that drafts first-pass contract reviews and matter summaries for lawyers to approve. Success: First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers.\nDeliverable 1: Solution design for the Matter Intelligence Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Requirements and process redesign for the Matter Intelligence Assistant. Current and future-state maps of the contract review and matter work process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Hands-on build for the Matter Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Conversational experience for the Matter Intelligence Assistant. One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: Data and governance for the Matter Intelligence Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 6: Go-live of the Matter Intelligence Assistant (depends on D1–D5). A lawyer opens a matter or uploads a contract; The assistant finds the relevant precedents and clauses, with citations; It drafts a review against the firm's playbook, flagging risks; The lawyer edits and approves; nothing goes to a client unapproved; Time saved and accuracy are tracked per matter type. Acceptance: First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
