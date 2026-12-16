@@ -1,7 +1,7 @@
 {
   "version": "ep056_role_case_study_v2",
   "product": {
-    "name": "Trade-to-Settlement Control Tower",
+    "name": "Regulatory Reporting Assistant",
     "what": "One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets",
     "journey": [
       "Deal captured in the ETRM",
@@ -12,9 +12,9 @@
     ],
     "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
   },
-  "generated": "2026-12-15T14:25:57.617Z",
+  "generated": "2026-12-16T10:44:02.942Z",
   "slug": "orchestrade-business-analyst-trade-to-settlement-control-tower",
-  "title": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
+  "title": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
   "role": {
     "title": "Orchestrade Business Analyst – Front Office ETRM",
     "employer": "",
@@ -66,98 +66,99 @@
     "client": "A mid-size UK energy trading business",
     "sector": "Energy trading",
     "problem": [
-      "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM"
+      "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them"
     ],
     "outcomes": [
       [
-        "Month-end reconciliation",
-        "6 days",
-        "1.5 days"
+        "Report rejection rate",
+        "3.5%",
+        "0.4%"
       ],
       [
-        "Invoice disputes",
-        "8%",
-        "2%"
+        "Time to onboard a new product for reporting",
+        "6 weeks",
+        "1 week"
       ],
       [
-        "Spreadsheet steps",
-        "35",
-        "5"
+        "Rejections fixed same day",
+        "30%",
+        "95%"
       ],
       [
-        "Deals with full audit trail",
-        "60%",
+        "Mappings traceable to the rule",
+        "40%",
         "100%"
       ]
     ],
-    "process": "trade-to-settlement"
+    "process": "regulatory trade reporting"
   },
   "company": null,
   "kase": {
     "fit": {},
-    "process": "trade-to-settlement",
-    "headline": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
-    "situation": "Trade capture, nominations and settlement rely on spreadsheets around an ageing ETRM. Audit asks for a trail from deal to invoice.",
+    "product": "Regulatory Reporting Assistant",
+    "process": "regulatory trade reporting",
+    "headline": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
+    "situation": "The firm trades power, gas, LNG and oil, physical and financial. Each new product or rule change means new fields mapped by hand from the ETRM to the reporting service, and rejected reports are fixed in spreadsheets.",
     "current": [
       [
-        "Deal captured",
-        "Some fields keyed twice"
+        "New product or rule change",
+        "Requirements read by compliance, passed on by email"
       ],
       [
-        "Nominated and scheduled",
-        "Spreadsheets between teams"
+        "Field mapping",
+        "Mapped by hand from the ETRM to the report"
       ],
       [
-        "Actuals received",
-        "Matched by hand"
+        "Reports submitted",
+        "Daily batch"
       ],
       [
-        "Invoice produced",
-        "Errors found by counterparties"
+        "Rejections",
+        "Found the next day, fixed in spreadsheets"
       ],
       [
-        "Month-end",
-        "Six analyst-days"
+        "Audit",
+        "Hard to show why a field was populated as it was"
       ]
     ],
     "role": [
       [
-        "Capture check",
-        "Validates each deal against the confirmation"
+        "Rule-to-field mapping",
+        "Drafts the field mapping for each new rule or product, citing the regulation text"
       ],
       [
-        "Matching",
-        "Matches actuals to nominations and flags differences"
+        "Pre-submission checks",
+        "Validates each report against the rules before it is sent"
       ],
       [
-        "Explanation",
-        "Explains each exception with the data behind it"
+        "Rejection triage",
+        "Explains each rejection and the data behind it"
       ],
       [
         "Trail",
-        "Keeps one record from deal to invoice"
+        "Keeps one record from rule to field to report"
       ]
     ],
-    "people": "Operations approves every exception; traders own deal amendments.",
+    "people": "Compliance approves every mapping; operations corrects source data; IT owns the reporting service.",
     "outcomes": [
       [
-        "Month-end reconciliation",
-        "6 days",
-        "1.5 days"
+        "Report rejection rate",
+        "3.5%",
+        "0.4%"
       ],
       [
-        "Invoice disputes",
-        "8%",
-        "2%"
+        "Time to onboard a new product for reporting",
+        "6 weeks",
+        "1 week"
       ],
       [
-        "Spreadsheet steps",
-        "35",
-        "5"
+        "Rejections fixed same day",
+        "30%",
+        "95%"
       ],
       [
-        "Deals with full audit trail",
-        "60%",
+        "Mappings traceable to the rule",
+        "40%",
         "100%"
       ]
     ]
@@ -332,5 +333,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Trade-to-Settlement Control Tower in trade-to-settlement\nGoal: Solve this problem for a mid-size UK energy trading business: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%.\nDeliverable 1: Conversational experience for the Trade-to-Settlement Control Tower. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Enterprise integration for the Trade-to-Settlement Control Tower. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Hands-on build for the Trade-to-Settlement Control Tower. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Requirements and process redesign for the Trade-to-Settlement Control Tower. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: AI agents and workflows for the Trade-to-Settlement Control Tower. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Solution design for the Trade-to-Settlement Control Tower. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D6). Capture check: Validates each deal against the confirmation; Matching: Matches actuals to nominations and flags differences; Explanation: Explains each exception with the data behind it; Trail: Keeps one record from deal to invoice. Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Regulatory Reporting Assistant in regulatory trade reporting\nGoal: Solve this problem for a mid-size UK energy trading business: New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them. The Regulatory Reporting Assistant supports: Rule-to-field mapping; Pre-submission checks; Rejection triage; Trail. Success: Report rejection rate 3.5% → 0.4%; Time to onboard a new product for reporting 6 weeks → 1 week; Rejections fixed same day 30% → 95%; Mappings traceable to the rule 40% → 100%.\nDeliverable 1: Conversational experience for the Regulatory Reporting Assistant. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Enterprise integration for the Regulatory Reporting Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Hands-on build for the Regulatory Reporting Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Requirements and process redesign for the Regulatory Reporting Assistant. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: AI agents and workflows for the Regulatory Reporting Assistant. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Solution design for the Regulatory Reporting Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Regulatory Reporting Assistant in regulatory trade reporting (depends on D1–D6). Rule-to-field mapping: Drafts the field mapping for each new rule or product, citing the regulation text; Pre-submission checks: Validates each report against the rules before it is sent; Rejection triage: Explains each rejection and the data behind it; Trail: Keeps one record from rule to field to report. Acceptance: Report rejection rate 0.4%; Time to onboard a new product for reporting 1 week; Rejections fixed same day 95%; Mappings traceable to the rule 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }
