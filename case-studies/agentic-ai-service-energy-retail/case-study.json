@@ -12,7 +12,7 @@
     ],
     "success": "52% of requests resolved with no human; vulnerable customers reach a person in under 90 seconds"
   },
-  "generated": "2026-12-17T12:03:54.189Z",
+  "generated": "2026-12-17T16:37:47.247Z",
   "slug": "agentic-ai-service-energy-retail",
   "title": "Customers wait 14 minutes in winter for routine requests an agent follows a script to resolve",
   "role": {
