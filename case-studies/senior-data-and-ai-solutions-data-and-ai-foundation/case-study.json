@@ -1,0 +1,334 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Data and AI Foundation",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-17T12:03:55.283Z",
+  "slug": "senior-data-and-ai-solutions-data-and-ai-foundation",
+  "title": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+  "role": {
+    "title": "Senior Data & AI Solutions Architect",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the technical outcome of customer engagements from discovery through proof-of-value and into delivery."
+      },
+      {
+        "line": 5,
+        "text": "Lead workshops to uncover business goals, technical constraints and success criteria."
+      },
+      {
+        "line": 6,
+        "text": "Qualify value, ROI and TCO to help customers secure investment and stakeholder buy-in."
+      },
+      {
+        "line": 7,
+        "text": "Support proposals, statements of work and RFP responses."
+      },
+      {
+        "line": 8,
+        "text": "Design and deliver demonstrations, proofs-of-concept and reference architectures."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Experience in pre-sales, solution architecture or consulting within Data and AI."
+      },
+      {
+        "line": 11,
+        "text": "Strong understanding of modern data platforms, ETL/ELT, analytics and BI."
+      },
+      {
+        "line": 12,
+        "text": "Familiarity with the ML lifecycle and MLOps."
+      },
+      {
+        "line": 13,
+        "text": "Working knowledge of GenAI technologies, including RAG, MCP and vector databases."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A cloud and platform engineering company growing its Data and AI practice with enterprise customers."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "A cloud and platform engineering company growing its Data and AI practice with enterprise customers",
+    "sector": "Insurance",
+    "problem": [
+      "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven"
+    ],
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ],
+    "process": "AI proof-of-value"
+  },
+  "company": "A cloud and platform engineering company growing its Data and AI practice with enterprise customers",
+  "kase": {
+    "fit": {},
+    "product": "Data and AI Foundation",
+    "process": "AI proof-of-value",
+    "headline": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+    "situation": "Enterprise customers start AI pilots on top of scattered data. Without a clear success measure or a production path, most pilots end at the demo.",
+    "current": [
+      [
+        "Interest in AI",
+        "No agreed use case"
+      ],
+      [
+        "Proof of concept",
+        "Built on a data extract"
+      ],
+      [
+        "Demo",
+        "Impressive but not measured"
+      ],
+      [
+        "Business case",
+        "Written afterwards, weak"
+      ],
+      [
+        "Production",
+        "Rarely reached"
+      ]
+    ],
+    "role": [
+      [
+        "Discovery",
+        "Workshops pick one use case with a measurable outcome"
+      ],
+      [
+        "Data readiness",
+        "Checks the data and builds a governed pipeline"
+      ],
+      [
+        "Proof of value",
+        "RAG or ML solution measured against the baseline"
+      ],
+      [
+        "Path to production",
+        "Architecture, costs and TCO agreed before scaling"
+      ]
+    ],
+    "people": "The customer's sponsor approves the success measure and the decision to scale.",
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ]
+  },
+  "stack": [
+    "RAG",
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [
+    "RAG"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the technical outcome of customer engagements from discovery through proof-of-value and into delivery."
+      },
+      "id": "C1",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real reporting and data work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Lead workshops to uncover business goals, technical constraints and success criteria."
+      },
+      "id": "C2",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Qualify value, ROI and TCO to help customers secure investment and stakeholder buy-in."
+      },
+      "id": "C3",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Support proposals, statements of work and RFP responses."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Design and deliver demonstrations, proofs-of-concept and reference architectures."
+      },
+      "id": "C5",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the technical outcome of customer engagements from discovery through proof-of-value and into delivery.",
+      "where": "05 C1 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Lead workshops to uncover business goals, technical constraints and success criteria.",
+      "where": "05 C2 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Qualify value, ROI and TCO to help customers secure investment and stakeholder buy-in.",
+      "where": "05 C3 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Support proposals, statements of work and RFP responses.",
+      "where": "05 C4 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Design and deliver demonstrations, proofs-of-concept and reference architectures.",
+      "where": "05 C5 Solution design"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Experience in pre-sales, solution architecture or consulting within Data and AI.",
+      "where": "05 C5 Solution design · 05 Architecture · 06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Strong understanding of modern data platforms, ETL/ELT, analytics and BI.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Familiarity with the ML lifecycle and MLOps.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Working knowledge of GenAI technologies, including RAG, MCP and vector databases.",
+      "where": "05 Architecture · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Machine learning and AI: 4 years",
+    "RAG: 1 year of hands-on build",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Built an AI phone-answering service (voice agent) at The Tech Principle",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Data and AI Foundation in AI proof-of-value\nGoal: Solve this problem for a cloud and platform engineering company growing its Data and AI practice with enterprise customers: Customers' AI proofs of concept stall because their data is not ready and the value case is never proven. The Data and AI Foundation supports: Discovery; Data readiness; Proof of value; Path to production. Success: Pilots reaching production 15% → 60%; Time to proof of value 4 months → 6 weeks; Pilots with a measured baseline 20% → 100%; Deals converted after proof of value 25% → 55%.\nDeliverable 1: Discovery and opportunity assessment for the Data and AI Foundation. Shadow real reporting and data work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Delivery leadership for the Data and AI Foundation. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Conversational experience for the Data and AI Foundation. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Data and AI Foundation. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Solution design for the Data and AI Foundation. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 6: Go-live of the Data and AI Foundation in AI proof-of-value (depends on D1–D5). Discovery: Workshops pick one use case with a measurable outcome; Data readiness: Checks the data and builds a governed pipeline; Proof of value: RAG or ML solution measured against the baseline; Path to production: Architecture, costs and TCO agreed before scaling. Acceptance: Pilots reaching production 60%; Time to proof of value 6 weeks; Pilots with a measured baseline 100%; Deals converted after proof of value 55%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

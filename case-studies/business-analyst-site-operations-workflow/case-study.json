@@ -1,0 +1,338 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Site Operations Workflow",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-17T12:04:08.921Z",
+  "slug": "business-analyst-site-operations-workflow",
+  "title": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+  "role": {
+    "title": "Business Analyst",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Elicit, document and manage business and technical requirements across initiatives."
+      },
+      {
+        "line": 5,
+        "text": "Produce user stories, process maps and acceptance criteria."
+      },
+      {
+        "line": 6,
+        "text": "Work with solution architects to define functional and non-functional requirements."
+      },
+      {
+        "line": 7,
+        "text": "Engage operational teams across sites to understand workflows and pain points."
+      },
+      {
+        "line": 8,
+        "text": "Facilitate workshops to gather insights and validate solutions."
+      },
+      {
+        "line": 9,
+        "text": "Support workflow optimisation through digitisation and better tooling."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 11,
+        "text": "Business analyst experience in digital transformation programmes."
+      },
+      {
+        "line": 12,
+        "text": "Ability to assess hardware and software solutions."
+      },
+      {
+        "line": 13,
+        "text": "Experience in logistics or consultancy."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A multi-site logistics organisation running a digital transformation programme."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A multi-site logistics organisation running a digital transformation programme",
+    "sector": "Professional services",
+    "problem": [
+      "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late"
+    ],
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ],
+    "process": "site operations"
+  },
+  "company": "A multi-site logistics organisation running a digital transformation programme",
+  "kase": {
+    "fit": {},
+    "product": "Site Operations Workflow",
+    "process": "site operations",
+    "headline": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+    "situation": "The business operates several logistics sites. Goods-in, picking exceptions and maintenance requests are recorded on paper or local spreadsheets, so central teams cannot see problems until they hit customers.",
+    "current": [
+      [
+        "Goods received",
+        "Checked on paper"
+      ],
+      [
+        "Exceptions",
+        "Shortages noted on spreadsheets"
+      ],
+      [
+        "Escalation",
+        "Phone and email between sites"
+      ],
+      [
+        "Reporting",
+        "Compiled weekly by hand"
+      ],
+      [
+        "Customer impact",
+        "Late deliveries found after the event"
+      ]
+    ],
+    "role": [
+      [
+        "Digital capture",
+        "Handheld forms replace paper at goods-in and picking"
+      ],
+      [
+        "Exception routing",
+        "Sends each exception to the owner with the evidence"
+      ],
+      [
+        "Daily summary",
+        "Drafts a site summary with trends"
+      ],
+      [
+        "Standard process",
+        "One process across all sites"
+      ]
+    ],
+    "people": "Site managers own every exception; central operations sets the standards.",
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Elicit, document and manage business and technical requirements across initiatives."
+      },
+      "id": "C1",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Produce user stories, process maps and acceptance criteria."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with solution architects to define functional and non-functional requirements."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Engage operational teams across sites to understand workflows and pain points."
+      },
+      "id": "C4",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Facilitate workshops to gather insights and validate solutions."
+      },
+      "id": "C5",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 9,
+        "text": "Support workflow optimisation through digitisation and better tooling."
+      },
+      "id": "C6",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Elicit, document and manage business and technical requirements across initiatives.",
+      "where": "05 C1 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Produce user stories, process maps and acceptance criteria.",
+      "where": "05 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with solution architects to define functional and non-functional requirements.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Engage operational teams across sites to understand workflows and pain points.",
+      "where": "05 C4 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Facilitate workshops to gather insights and validate solutions.",
+      "where": "05 C5 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 9,
+      "text": "Support workflow optimisation through digitisation and better tooling.",
+      "where": "05 C6 AI agents and workflows"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Business analyst experience in digital transformation programmes.",
+      "where": "05 C2 Requirements and process redesign · 06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Ability to assess hardware and software solutions.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Experience in logistics or consultancy.",
+      "where": "06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Site Operations Workflow in site operations\nGoal: Solve this problem for a multi-site logistics organisation running a digital transformation programme: Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late. The Site Operations Workflow supports: Digital capture; Exception routing; Daily summary; Standard process. Success: Exceptions resolved same day 35% → 90%; Late deliveries 6% → 2%; Time spent on weekly reporting 2 days → none; Sites on the standard process 1 → all.\nDeliverable 1: Delivery leadership for the Site Operations Workflow. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Requirements and process redesign for the Site Operations Workflow. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Site Operations Workflow. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Discovery and opportunity assessment for the Site Operations Workflow. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 5: Conversational experience for the Site Operations Workflow. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: AI agents and workflows for the Site Operations Workflow. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 7: Go-live of the Site Operations Workflow in site operations (depends on D1–D6). Digital capture: Handheld forms replace paper at goods-in and picking; Exception routing: Sends each exception to the owner with the evidence; Daily summary: Drafts a site summary with trends; Standard process: One process across all sites. Acceptance: Exceptions resolved same day 90%; Late deliveries 2%; Time spent on weekly reporting none; Sites on the standard process all.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

@@ -1,0 +1,358 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Matter Intelligence Assistant",
+    "what": "An AI assistant inside the firm's document system that drafts first-pass contract reviews and matter summaries for lawyers to approve",
+    "journey": [
+      "A lawyer opens a matter or uploads a contract",
+      "The assistant finds the relevant precedents and clauses, with citations",
+      "It drafts a review against the firm's playbook, flagging risks",
+      "The lawyer edits and approves; nothing goes to a client unapproved",
+      "Time saved and accuracy are tracked per matter type"
+    ],
+    "success": "First-pass review time down 55%; 98% of flagged clauses agreed by reviewing lawyers"
+  },
+  "generated": "2026-12-17T12:04:06.712Z",
+  "slug": "legal-tech-product-manager-matter-intelligence-assistant",
+  "title": "Associates spend days on first-pass contract review that clients will no longer pay for",
+  "role": {
+    "title": "Legal Tech Product Manager",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the vision, roadmap and objectives for assigned legal tech platforms."
+      },
+      {
+        "line": 5,
+        "text": "Define success measures and track adoption, usage and business value."
+      },
+      {
+        "line": 6,
+        "text": "Build adoption strategies, self-service resources and role-based enablement."
+      },
+      {
+        "line": 7,
+        "text": "Make sure products meet information security, risk and data protection requirements."
+      },
+      {
+        "line": 8,
+        "text": "Support pilots, proofs of concept and controlled rollouts on client matters."
+      },
+      {
+        "line": 9,
+        "text": "Manage and prioritise product backlogs in an agile team."
+      },
+      {
+        "line": 10,
+        "text": "Deliver training sessions and workshops for practice groups."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 12,
+        "text": "Product management experience with enterprise platforms."
+      },
+      {
+        "line": 13,
+        "text": "Supplier management."
+      },
+      {
+        "line": 14,
+        "text": "Strong stakeholder engagement with senior lawyers."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An international law firm driving adoption of legal technology and AI across its practice groups."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "legal",
+    "client": "An the company driving adoption of legal technology and AI across its practice groups",
+    "sector": "Legal services",
+    "problem": [
+      "Associates spend days on first-pass contract review that clients will no longer pay for"
+    ],
+    "outcomes": [
+      [
+        "First-pass review time",
+        "5 hours",
+        "1.5 hours"
+      ],
+      [
+        "Issues found at partner review",
+        "30%",
+        "8%"
+      ],
+      [
+        "Matters within fee cap",
+        "55%",
+        "90%"
+      ],
+      [
+        "Lawyers using it weekly",
+        "0",
+        "70%"
+      ]
+    ],
+    "process": "contract review"
+  },
+  "company": "An the company driving adoption of legal technology and AI across its practice groups",
+  "kase": {
+    "fit": {},
+    "process": "contract review",
+    "headline": "Associates spend days on first-pass contract review that clients will no longer pay for",
+    "situation": "Corporate and commercial teams review supplier and customer contracts against the firm's playbooks by hand. Clients now cap fees for this work, and know-how sits in two million documents that are hard to search.",
+    "current": [
+      [
+        "Contract received",
+        "Saved to the document system with little metadata"
+      ],
+      [
+        "Associate reads it in full",
+        "Four to six hours per contract"
+      ],
+      [
+        "Playbook check",
+        "Done from memory or old precedents"
+      ],
+      [
+        "Partner review",
+        "Partner reworks issues found late"
+      ],
+      [
+        "Report to client",
+        "Written from scratch each time"
+      ]
+    ],
+    "role": [
+      [
+        "Clause extraction",
+        "Pulls the key clauses and terms out of each contract"
+      ],
+      [
+        "Playbook comparison",
+        "Compares each clause with the firm's playbook and flags deviations, citing the source"
+      ],
+      [
+        "Precedent search",
+        "Finds how the firm handled similar clauses before"
+      ],
+      [
+        "Draft report",
+        "Drafts the issues list for the associate to edit"
+      ]
+    ],
+    "people": "Associates check every flag; partners sign off the advice; client data stays inside the firm's environment.",
+    "outcomes": [
+      [
+        "First-pass review time",
+        "5 hours",
+        "1.5 hours"
+      ],
+      [
+        "Issues found at partner review",
+        "30%",
+        "8%"
+      ],
+      [
+        "Matters within fee cap",
+        "55%",
+        "90%"
+      ],
+      [
+        "Lawyers using it weekly",
+        "0",
+        "70%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure OpenAI",
+    "Azure AI Search",
+    "iManage APIs",
+    "Microsoft 365",
+    "Power BI"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the vision, roadmap and objectives for assigned legal tech platforms."
+      },
+      "id": "C1",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Define success measures and track adoption, usage and business value."
+      },
+      "id": "C2",
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the contract review and matter work tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Build adoption strategies, self-service resources and role-based enablement."
+      },
+      "id": "C3",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Make sure products meet information security, risk and data protection requirements."
+      },
+      "id": "C4",
+      "key": 10,
+      "name": "Security and responsible AI",
+      "does": "Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage.",
+      "proof": "Red-team test suite before each release; access reviews; explainability notes per decision."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Support pilots, proofs of concept and controlled rollouts on client matters."
+      },
+      "id": "C5",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 9,
+        "text": "Manage and prioritise product backlogs in an agile team."
+      },
+      "id": "C6",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 10,
+        "text": "Deliver training sessions and workshops for practice groups."
+      },
+      "id": "C7",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main contract review and matter work tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the vision, roadmap and objectives for assigned legal tech platforms.",
+      "where": "05 C1 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Define success measures and track adoption, usage and business value.",
+      "where": "05 C2 Adoption and training"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Build adoption strategies, self-service resources and role-based enablement.",
+      "where": "05 C3 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Make sure products meet information security, risk and data protection requirements.",
+      "where": "05 C4 Security and responsible AI"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Support pilots, proofs of concept and controlled rollouts on client matters.",
+      "where": "05 C5 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 9,
+      "text": "Manage and prioritise product backlogs in an agile team.",
+      "where": "05 C6 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 10,
+      "text": "Deliver training sessions and workshops for practice groups.",
+      "where": "05 C7 AI agents and workflows"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Product management experience with enterprise platforms.",
+      "where": "06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Supplier management.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 14,
+      "text": "Strong stakeholder engagement with senior lawyers.",
+      "where": "06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered",
+    "Enterprise system replacement and modernisation programmes"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Matter Intelligence Assistant in contract review\nGoal: Solve this problem for an the company driving adoption of legal technology and AI across its practice groups: Associates spend days on first-pass contract review that clients will no longer pay for. The Matter Intelligence Assistant supports: Clause extraction; Playbook comparison; Precedent search; Draft report. Success: First-pass review time 5 hours → 1.5 hours; Issues found at partner review 30% → 8%; Matters within fee cap 55% → 90%; Lawyers using it weekly 0 → 70%.\nDeliverable 1: Enterprise integration for the Matter Intelligence Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 2: Adoption and training for the Matter Intelligence Assistant. Role-based training, champions in each team and simple guides, so people who are new to AI use the contract review and matter work tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 3: Hands-on build for the Matter Intelligence Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Security and responsible AI for the Matter Intelligence Assistant. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Conversational experience for the Matter Intelligence Assistant. One set of agents serves chat, voice and email for lawyers, knowledge managers and paralegals, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: Delivery leadership for the Matter Intelligence Assistant. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 7: AI agents and workflows for the Matter Intelligence Assistant. A supervisor agent routes each request to specialist agents for the main contract review and matter work tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 8: Go-live of the Matter Intelligence Assistant in contract review (depends on D1–D7). Clause extraction: Pulls the key clauses and terms out of each contract; Playbook comparison: Compares each clause with the firm's playbook and flags deviations, citing the source; Precedent search: Finds how the firm handled similar clauses before; Draft report: Drafts the issues list for the associate to edit. Acceptance: First-pass review time 1.5 hours; Issues found at partner review 8%; Matters within fee cap 90%; Lawyers using it weekly 70%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

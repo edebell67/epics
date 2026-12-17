@@ -1,6 +1,6 @@
 {
   "schema": "ep056_implementation_workflow_v1",
-  "project": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+  "project": "Analysts wait days for data because pipelines break silently and fixes are not prioritised",
   "context": {
     "systems": [],
     "languages": [],
@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Solve this problem for a mid-size UK insurer: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "contract": "Goal: Solve this problem for a mid-size UK insurer: Analysts wait days for data because pipelines break silently and fixes are not prioritised. The Data Pipeline Platform supports: One backlog; Standards; Alerts; Usage. Success: Pipeline failures found by users 15 a month → 2 a month; Time from request to data 3 weeks → 5 days; Pipelines with tests and monitoring 20% → 100%; Unused datasets retired 0 → 40. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 → D9 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,11 +41,11 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for Playbook, DecisionRule, WorkflowRun, Approval, SyncRecord, Role, AuditEvent and MetricEvent used by every component.",
+      "summary": "Shared definitions for Lead, PipelineStage, Playbook, DecisionRule, WorkflowRun, Approval, SyncRecord, Role and AuditEvent used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: Playbook, DecisionRule, WorkflowRun, Approval, SyncRecord, Role, AuditEvent, MetricEvent.",
-        "Give every record a stable ID and link it to its parent record and deliverable ID.",
+        "Define each entity: Lead, PipelineStage, Playbook, DecisionRule, WorkflowRun, Approval, SyncRecord, Role, AuditEvent.",
+        "Give every record a stable ID and link it to its Lead ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
         "Validate all inputs at component boundaries; reject unknown fields and values."
@@ -72,18 +72,18 @@
         {
           "id": "F_contract.1",
           "tag": "Entity",
-          "title": "Playbook contract",
-          "summary": "Fields, ID, owner link and status values for Playbook.",
-          "code": "app/contracts.py#Playbook",
+          "title": "Lead contract",
+          "summary": "Fields, ID, owner link and status values for Lead.",
+          "code": "app/contracts.py#Lead",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Playbook.",
+          "purpose": "Fields, ID, owner link and status values for Lead.",
           "steps": [
-            "Fields, ID, owner link and status values for Playbook.",
-            "Write the completion test: Valid and invalid Playbook fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Lead.",
+            "Write the completion test: Valid and invalid Lead fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Playbook fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Playbook plus the result of the completion test.",
+          "test": "Valid and invalid Lead fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Lead plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -110,18 +110,18 @@
         {
           "id": "F_contract.2",
           "tag": "Entity",
-          "title": "DecisionRule contract",
-          "summary": "Fields, ID, owner link and status values for DecisionRule.",
-          "code": "app/contracts.py#DecisionRule",
+          "title": "PipelineStage contract",
+          "summary": "Fields, ID, owner link and status values for PipelineStage.",
+          "code": "app/contracts.py#PipelineStage",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for DecisionRule.",
+          "purpose": "Fields, ID, owner link and status values for PipelineStage.",
           "steps": [
-            "Fields, ID, owner link and status values for DecisionRule.",
-            "Write the completion test: Valid and invalid DecisionRule fixtures behave as expected.",
+            "Fields, ID, owner link and status values for PipelineStage.",
+            "Write the completion test: Valid and invalid PipelineStage fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid DecisionRule fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#DecisionRule plus the result of the completion test.",
+          "test": "Valid and invalid PipelineStage fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#PipelineStage plus the result of the completion test.",
           "deps": [
             "F_contract.1"
           ],
@@ -150,18 +150,18 @@
         {
           "id": "F_contract.3",
           "tag": "Entity",
-          "title": "WorkflowRun contract",
-          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
-          "code": "app/contracts.py#WorkflowRun",
+          "title": "Playbook contract",
+          "summary": "Fields, ID, owner link and status values for Playbook.",
+          "code": "app/contracts.py#Playbook",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
+          "purpose": "Fields, ID, owner link and status values for Playbook.",
           "steps": [
-            "Fields, ID, owner link and status values for WorkflowRun.",
-            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Playbook.",
+            "Write the completion test: Valid and invalid Playbook fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
+          "test": "Valid and invalid Playbook fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Playbook plus the result of the completion test.",
           "deps": [
             "F_contract.2"
           ],
@@ -190,18 +190,18 @@
         {
           "id": "F_contract.4",
           "tag": "Entity",
-          "title": "Approval contract",
-          "summary": "Fields, ID, owner link and status values for Approval.",
-          "code": "app/contracts.py#Approval",
+          "title": "DecisionRule contract",
+          "summary": "Fields, ID, owner link and status values for DecisionRule.",
+          "code": "app/contracts.py#DecisionRule",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "purpose": "Fields, ID, owner link and status values for DecisionRule.",
           "steps": [
-            "Fields, ID, owner link and status values for Approval.",
-            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Fields, ID, owner link and status values for DecisionRule.",
+            "Write the completion test: Valid and invalid DecisionRule fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Approval fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "test": "Valid and invalid DecisionRule fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#DecisionRule plus the result of the completion test.",
           "deps": [
             "F_contract.3"
           ],
@@ -230,18 +230,18 @@
         {
           "id": "F_contract.5",
           "tag": "Entity",
-          "title": "SyncRecord contract",
-          "summary": "Fields, ID, owner link and status values for SyncRecord.",
-          "code": "app/contracts.py#SyncRecord",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
           "steps": [
-            "Fields, ID, owner link and status values for SyncRecord.",
-            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
           "deps": [
             "F_contract.4"
           ],
@@ -270,18 +270,18 @@
         {
           "id": "F_contract.6",
           "tag": "Entity",
-          "title": "Role contract",
-          "summary": "Fields, ID, owner link and status values for Role.",
-          "code": "app/contracts.py#Role",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for Role.",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
           "steps": [
-            "Fields, ID, owner link and status values for Role.",
-            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid Role fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
           "deps": [
             "F_contract.5"
           ],
@@ -310,18 +310,18 @@
         {
           "id": "F_contract.7",
           "tag": "Entity",
-          "title": "AuditEvent contract",
-          "summary": "Fields, ID, owner link and status values for AuditEvent.",
-          "code": "app/contracts.py#AuditEvent",
+          "title": "SyncRecord contract",
+          "summary": "Fields, ID, owner link and status values for SyncRecord.",
+          "code": "app/contracts.py#SyncRecord",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
+          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
           "steps": [
-            "Fields, ID, owner link and status values for AuditEvent.",
-            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
+            "Fields, ID, owner link and status values for SyncRecord.",
+            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
+          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
           "deps": [
             "F_contract.6"
           ],
@@ -350,20 +350,60 @@
         {
           "id": "F_contract.8",
           "tag": "Entity",
-          "title": "MetricEvent contract",
-          "summary": "Fields, ID, owner link and status values for MetricEvent.",
-          "code": "app/contracts.py#MetricEvent",
+          "title": "Role contract",
+          "summary": "Fields, ID, owner link and status values for Role.",
+          "code": "app/contracts.py#Role",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for MetricEvent.",
+          "purpose": "Fields, ID, owner link and status values for Role.",
           "steps": [
-            "Fields, ID, owner link and status values for MetricEvent.",
-            "Write the completion test: Valid and invalid MetricEvent fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Role.",
+            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid MetricEvent fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#MetricEvent plus the result of the completion test.",
+          "test": "Valid and invalid Role fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
           "deps": [
             "F_contract.7"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.9",
+          "tag": "Entity",
+          "title": "AuditEvent contract",
+          "summary": "Fields, ID, owner link and status values for AuditEvent.",
+          "code": "app/contracts.py#AuditEvent",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
+          "steps": [
+            "Fields, ID, owner link and status values for AuditEvent.",
+            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
+          "deps": [
+            "F_contract.8"
           ],
           "questions": [],
           "serves": [
@@ -394,7 +434,7 @@
         "auto": 0,
         "assist": 0,
         "human": 0,
-        "setup": 8
+        "setup": 9
       }
     },
     {
@@ -569,22 +609,21 @@
     {
       "id": "D1",
       "lane": "build",
-      "tag": "Design",
-      "title": "Solution design and playbooks",
-      "code": "docs/design/",
-      "summary": "Agree how each workflow will run, its decision rules, data and approvals, before building.",
-      "purpose": "Turn the agreed scope into designs and playbooks the owner approves, so the build has no open decisions.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages + solution design and playbooks",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "List the workflows in scope with their owner.",
-        "For each, define trigger, inputs, steps, decision rules, exceptions and outputs.",
-        "Mark which decisions stay human and which can be automated.",
-        "Define data sources and the quality each needs.",
-        "Review with the owner and record approval of each playbook."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Architecture decision records and signed-off design. Each playbook is approved by its owner and has no open decision.",
-      "evidence": "Approved playbooks and decision log.",
+      "test": "Owner acceptance: Acceptance: Architecture decision records and signed-off design. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Who approves each playbook?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -593,26 +632,24 @@
       "lines": [
         3
       ],
-      "label": "Solution design for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "F_contract"
-      ],
+      "label": "Solution design for the Data Pipeline Platform",
+      "deps": [],
       "children": [
         {
           "id": "D1.1",
-          "tag": "Playbook",
-          "title": "Workflow playbooks",
-          "summary": "Trigger, steps, rules, exceptions and outputs per workflow.",
-          "code": "docs/design/playbooks/",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Trigger, steps, rules, exceptions and outputs per workflow.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Trigger, steps, rules, exceptions and outputs per workflow.",
-            "Write the completion test: Owner approves each playbook.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves each playbook.",
-          "evidence": "Code at docs/design/playbooks/ plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -632,19 +669,19 @@
         },
         {
           "id": "D1.2",
-          "tag": "Control",
-          "title": "Decision boundary",
-          "summary": "Which decisions are automated, drafted for approval, or human-only.",
-          "code": "docs/design/decisions.md",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Which decisions are automated, drafted for approval, or human-only.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Which decisions are automated, drafted for approval, or human-only.",
-            "Write the completion test: Every decision has a named owner and mode.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Every decision has a named owner and mode.",
-          "evidence": "Code at docs/design/decisions.md plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D1.1"
           ],
@@ -656,7 +693,7 @@
             3
           ],
           "children": [],
-          "mode": "human",
+          "mode": "auto",
           "mix": {
             "auto": 0,
             "assist": 0,
@@ -666,19 +703,19 @@
         },
         {
           "id": "D1.3",
-          "tag": "Data",
-          "title": "Data readiness",
-          "summary": "Sources, quality checks and cleaning needed per workflow.",
-          "code": "docs/design/data.md",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Sources, quality checks and cleaning needed per workflow.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Sources, quality checks and cleaning needed per workflow.",
-            "Write the completion test: Each source passes its quality check or has a fix plan.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Each source passes its quality check or has a fix plan.",
-          "evidence": "Code at docs/design/data.md plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D1.2"
           ],
@@ -690,7 +727,282 @@
             3
           ],
           "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.4",
+          "tag": "Design",
+          "title": "Solution design and playbooks",
+          "summary": "Agree how each workflow will run, its decision rules, data and approvals, before building.",
+          "purpose": "Turn the agreed scope into designs and playbooks the owner approves, so the build has no open decisions.",
+          "code": "docs/design/",
+          "status": "Planned",
+          "steps": [
+            "List the workflows in scope with their owner.",
+            "For each, define trigger, inputs, steps, decision rules, exceptions and outputs.",
+            "Mark which decisions stay human and which can be automated.",
+            "Define data sources and the quality each needs.",
+            "Review with the owner and record approval of each playbook."
+          ],
+          "test": "Each playbook is approved by its owner and has no open decision.",
+          "evidence": "Approved playbooks and decision log.",
+          "deps": [],
+          "questions": [
+            "Who approves each playbook?"
+          ],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [
+            {
+              "id": "D1.4.1",
+              "tag": "Playbook",
+              "title": "Workflow playbooks",
+              "summary": "Trigger, steps, rules, exceptions and outputs per workflow.",
+              "code": "docs/design/playbooks/",
+              "status": "Planned",
+              "purpose": "Trigger, steps, rules, exceptions and outputs per workflow.",
+              "steps": [
+                "Trigger, steps, rules, exceptions and outputs per workflow.",
+                "Write the completion test: Owner approves each playbook.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Owner approves each playbook.",
+              "evidence": "Code at docs/design/playbooks/ plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D1"
+              ],
+              "lines": [
+                3
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D1.4.2",
+              "tag": "Control",
+              "title": "Decision boundary",
+              "summary": "Which decisions are automated, drafted for approval, or human-only.",
+              "code": "docs/design/decisions.md",
+              "status": "Planned",
+              "purpose": "Which decisions are automated, drafted for approval, or human-only.",
+              "steps": [
+                "Which decisions are automated, drafted for approval, or human-only.",
+                "Write the completion test: Every decision has a named owner and mode.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Every decision has a named owner and mode.",
+              "evidence": "Code at docs/design/decisions.md plus the result of the completion test.",
+              "deps": [
+                "D1.4.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D1"
+              ],
+              "lines": [
+                3
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D1.4.3",
+              "tag": "Data",
+              "title": "Data readiness",
+              "summary": "Sources, quality checks and cleaning needed per workflow.",
+              "code": "docs/design/data.md",
+              "status": "Planned",
+              "purpose": "Sources, quality checks and cleaning needed per workflow.",
+              "steps": [
+                "Sources, quality checks and cleaning needed per workflow.",
+                "Write the completion test: Each source passes its quality check or has a fix plan.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Each source passes its quality check or has a fix plan.",
+              "evidence": "Code at docs/design/data.md plus the result of the completion test.",
+              "deps": [
+                "D1.4.2"
+              ],
+              "questions": [],
+              "serves": [
+                "D1"
+              ],
+              "lines": [
+                3
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
           "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 3,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "human",
+      "mix": {
+        "auto": 2,
+        "assist": 0,
+        "human": 5,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D2",
+      "lane": "build",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
+      "steps": [
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
+      ],
+      "test": "Owner acceptance: Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
+      "questions": [
+        "What exactly moves a lead from one stage to the next?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D2"
+      ],
+      "lines": [
+        4
+      ],
+      "label": "Hands-on build for the Data Pipeline Platform",
+      "deps": [],
+      "children": [
+        {
+          "id": "D2.1",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
+          "status": "Planned",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
+          "steps": [
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D2.2",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
+          "status": "Planned",
+          "purpose": "Events move leads between stages.",
+          "steps": [
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
+          "deps": [
+            "D2.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D2.3",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
+          "status": "Planned",
+          "purpose": "Alert when a lead stays too long in a stage.",
+          "steps": [
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
+          "deps": [
+            "D2.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "auto",
           "mix": {
             "auto": 0,
             "assist": 0,
@@ -699,73 +1011,32 @@
           }
         }
       ],
-      "mode": "human",
+      "mode": "auto",
       "mix": {
-        "auto": 0,
+        "auto": 2,
         "assist": 0,
-        "human": 3,
-        "setup": 0
-      }
-    },
-    {
-      "id": "D2",
-      "lane": "build",
-      "tag": "Build",
-      "title": "Workflow build",
-      "code": "app/workflows/",
-      "summary": "Build each workflow in this deliverable against its approved playbook, with approval points kept human.",
-      "purpose": "Implement every workflow named in this deliverable, each one testable on its own with known-answer cases.",
-      "steps": [
-        "Take the approved playbook for each workflow.",
-        "Build inputs, processing and outputs against the data contract.",
-        "Keep human approval at the points the playbook marks.",
-        "Run known-answer cases and record results.",
-        "Package configuration and prompts with version numbers."
-      ],
-      "test": "Owner acceptance: Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Every workflow in the deliverable passes its known-answer cases with approvals recorded.",
-      "evidence": "Code, configuration and the known-answer results per workflow.",
-      "questions": [],
-      "status": "Planned",
-      "serves": [
-        "D2"
-      ],
-      "lines": [
-        4
-      ],
-      "label": "Hands-on build for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "D1",
-        "F_contract",
-        "F_access",
-        "F_controls"
-      ],
-      "children": [],
-      "mode": "assist",
-      "mix": {
-        "auto": 0,
-        "assist": 0,
-        "human": 0,
+        "human": 1,
         "setup": 0
       }
     },
     {
       "id": "D3",
       "lane": "build",
-      "tag": "Integration",
-      "title": "Platform integration",
-      "code": "app/integrations/",
-      "summary": "Connect the channels the owner names so data flows both ways without manual copying.",
-      "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages + platform integration",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Confirm each platform, account and the access level needed.",
-        "Map which records and events move in each direction.",
-        "Build the connection with retries and error logging.",
-        "Run a two-way test with real (test) records."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Integration tests against each system API; audit trail for every write. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
-      "evidence": "Field mapping table and integration test log.",
+      "test": "Owner acceptance: Acceptance: Integration tests against each system API; audit trail for every write. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Which platform is the website or store built on?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -774,27 +1045,24 @@
       "lines": [
         5
       ],
-      "label": "Enterprise integration for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "F_access",
-        "F_contract"
-      ],
+      "label": "Enterprise integration for the Data Pipeline Platform",
+      "deps": [],
       "children": [
         {
           "id": "D3.1",
-          "tag": "Contract",
-          "title": "Field mapping",
-          "summary": "Source and target fields with transformation rules.",
-          "code": "docs/mapping.md",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Source and target fields with transformation rules.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Source and target fields with transformation rules.",
-            "Write the completion test: Every mapped field has a test record.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Every mapped field has a test record.",
-          "evidence": "Code at docs/mapping.md plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -814,19 +1082,19 @@
         },
         {
           "id": "D3.2",
-          "tag": "Adapter",
-          "title": "Connector with retries",
-          "summary": "Authenticated client, retries and dead-letter log.",
-          "code": "app/integrations/client.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Authenticated client, retries and dead-letter log.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Authenticated client, retries and dead-letter log.",
-            "Write the completion test: Forced failure is retried then logged.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Forced failure is retried then logged.",
-          "evidence": "Code at app/integrations/client.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D3.1"
           ],
@@ -845,34 +1113,171 @@
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "D3.3",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
+          "status": "Planned",
+          "purpose": "Alert when a lead stays too long in a stage.",
+          "steps": [
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
+          "deps": [
+            "D3.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D3"
+          ],
+          "lines": [
+            5
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D3.4",
+          "tag": "Integration",
+          "title": "Platform integration",
+          "summary": "Connect the channels the owner names so data flows both ways without manual copying.",
+          "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
+          "code": "app/integrations/",
+          "status": "Planned",
+          "steps": [
+            "Confirm each platform, account and the access level needed.",
+            "Map which records and events move in each direction.",
+            "Build the connection with retries and error logging.",
+            "Run a two-way test with real (test) records."
+          ],
+          "test": "A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
+          "evidence": "Field mapping table and integration test log.",
+          "deps": [],
+          "questions": [
+            "Which platform is the website or store built on?"
+          ],
+          "serves": [
+            "D3"
+          ],
+          "lines": [
+            5
+          ],
+          "children": [
+            {
+              "id": "D3.4.1",
+              "tag": "Contract",
+              "title": "Field mapping",
+              "summary": "Source and target fields with transformation rules.",
+              "code": "docs/mapping.md",
+              "status": "Planned",
+              "purpose": "Source and target fields with transformation rules.",
+              "steps": [
+                "Source and target fields with transformation rules.",
+                "Write the completion test: Every mapped field has a test record.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Every mapped field has a test record.",
+              "evidence": "Code at docs/mapping.md plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D3.4.2",
+              "tag": "Adapter",
+              "title": "Connector with retries",
+              "summary": "Authenticated client, retries and dead-letter log.",
+              "code": "app/integrations/client.py",
+              "status": "Planned",
+              "purpose": "Authenticated client, retries and dead-letter log.",
+              "steps": [
+                "Authenticated client, retries and dead-letter log.",
+                "Write the completion test: Forced failure is retried then logged.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Forced failure is retried then logged.",
+              "evidence": "Code at app/integrations/client.py plus the result of the completion test.",
+              "deps": [
+                "D3.4.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D3"
+              ],
+              "lines": [
+                5
+              ],
+              "children": [],
+              "mode": "auto",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
+          "mode": "auto",
+          "mix": {
+            "auto": 1,
+            "assist": 0,
+            "human": 1,
+            "setup": 0
+          }
         }
       ],
       "mode": "auto",
       "mix": {
-        "auto": 1,
+        "auto": 4,
         "assist": 0,
-        "human": 1,
+        "human": 2,
         "setup": 0
       }
     },
     {
       "id": "D4",
       "lane": "build",
-      "tag": "Build",
-      "title": "Workflow build",
-      "code": "app/workflows/",
-      "summary": "Build each workflow in this deliverable against its approved playbook, with approval points kept human.",
-      "purpose": "Implement every workflow named in this deliverable, each one testable on its own with known-answer cases.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Take the approved playbook for each workflow.",
-        "Build inputs, processing and outputs against the data contract.",
-        "Keep human approval at the points the playbook marks.",
-        "Run known-answer cases and record results.",
-        "Package configuration and prompts with version numbers."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Evaluation suite of 2,500 scored scenarios run before every release. Every workflow in the deliverable passes its known-answer cases with approvals recorded.",
-      "evidence": "Code, configuration and the known-answer results per workflow.",
-      "questions": [],
+      "test": "Owner acceptance: Acceptance: Evaluation suite of 2,500 scored scenarios run before every release. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
+      "questions": [
+        "What exactly moves a lead from one stage to the next?"
+      ],
       "status": "Planned",
       "serves": [
         "D4"
@@ -880,39 +1285,136 @@
       "lines": [
         6
       ],
-      "label": "AI agents and workflows for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "D1",
-        "F_contract",
-        "F_access",
-        "F_controls"
+      "label": "AI agents and workflows for the Data Pipeline Platform",
+      "deps": [],
+      "children": [
+        {
+          "id": "D4.1",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
+          "status": "Planned",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
+          "steps": [
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D4.2",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
+          "status": "Planned",
+          "purpose": "Events move leads between stages.",
+          "steps": [
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
+          "deps": [
+            "D4.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D4.3",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
+          "status": "Planned",
+          "purpose": "Alert when a lead stays too long in a stage.",
+          "steps": [
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
+          "deps": [
+            "D4.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
-      "mode": "assist",
+      "mode": "auto",
       "mix": {
-        "auto": 0,
+        "auto": 2,
         "assist": 0,
-        "human": 0,
+        "human": 1,
         "setup": 0
       }
     },
     {
       "id": "D5",
       "lane": "build",
-      "tag": "Governance",
-      "title": "Governance and controls",
-      "code": "docs/governance/",
-      "summary": "Who may do what, what is logged and how changes are approved.",
-      "purpose": "Make accountability explicit before anything runs unattended.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages + governance and controls",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Define roles and permissions.",
-        "Define what is logged and for how long.",
-        "Agree the change-approval route."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision. An access test shows each role can do only what it should.",
-      "evidence": "Role matrix and access test log.",
+      "test": "Owner acceptance: Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Who signs off autonomy limits?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -921,26 +1423,24 @@
       "lines": [
         7
       ],
-      "label": "Security and responsible AI for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "F_controls"
-      ],
+      "label": "Security and responsible AI for the Data Pipeline Platform",
+      "deps": [],
       "children": [
         {
           "id": "D5.1",
-          "tag": "Control",
-          "title": "Role and autonomy matrix",
-          "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
-          "code": "docs/governance/autonomy.md",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Per workflow: what runs automatically, what needs approval, who approves.",
-            "Write the completion test: Sponsor signs the matrix.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Sponsor signs the matrix.",
-          "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -960,19 +1460,19 @@
         },
         {
           "id": "D5.2",
-          "tag": "Trace",
-          "title": "Audit logging",
-          "summary": "Every action, approval and change is logged with who and when.",
-          "code": "app/audit.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Every action, approval and change is logged with who and when.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Every action, approval and change is logged with who and when.",
-            "Write the completion test: Sample actions are fully traceable in the log.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Sample actions are fully traceable in the log.",
-          "evidence": "Code at app/audit.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D5.1"
           ],
@@ -994,19 +1494,19 @@
         },
         {
           "id": "D5.3",
-          "tag": "Security",
-          "title": "Least-privilege access check",
-          "summary": "Each account has only the access its role needs.",
-          "code": "docs/governance/access_review.md",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Each account has only the access its role needs.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Each account has only the access its role needs.",
-            "Write the completion test: Access test shows no excess permissions.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Access test shows no excess permissions.",
-          "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D5.2"
           ],
@@ -1018,40 +1518,176 @@
             7
           ],
           "children": [],
-          "mode": "human",
+          "mode": "auto",
           "mix": {
             "auto": 0,
             "assist": 0,
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "D5.4",
+          "tag": "Governance",
+          "title": "Governance and controls",
+          "summary": "Who may do what, what is logged and how changes are approved.",
+          "purpose": "Make accountability explicit before anything runs unattended.",
+          "code": "docs/governance/",
+          "status": "Planned",
+          "steps": [
+            "Define roles and permissions.",
+            "Define what is logged and for how long.",
+            "Agree the change-approval route."
+          ],
+          "test": "An access test shows each role can do only what it should.",
+          "evidence": "Role matrix and access test log.",
+          "deps": [],
+          "questions": [
+            "Who signs off autonomy limits?"
+          ],
+          "serves": [
+            "D5"
+          ],
+          "lines": [
+            7
+          ],
+          "children": [
+            {
+              "id": "D5.4.1",
+              "tag": "Control",
+              "title": "Role and autonomy matrix",
+              "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "code": "docs/governance/autonomy.md",
+              "status": "Planned",
+              "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "steps": [
+                "Per workflow: what runs automatically, what needs approval, who approves.",
+                "Write the completion test: Sponsor signs the matrix.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sponsor signs the matrix.",
+              "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D5.4.2",
+              "tag": "Trace",
+              "title": "Audit logging",
+              "summary": "Every action, approval and change is logged with who and when.",
+              "code": "app/audit.py",
+              "status": "Planned",
+              "purpose": "Every action, approval and change is logged with who and when.",
+              "steps": [
+                "Every action, approval and change is logged with who and when.",
+                "Write the completion test: Sample actions are fully traceable in the log.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sample actions are fully traceable in the log.",
+              "evidence": "Code at app/audit.py plus the result of the completion test.",
+              "deps": [
+                "D5.4.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "auto",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D5.4.3",
+              "tag": "Security",
+              "title": "Least-privilege access check",
+              "summary": "Each account has only the access its role needs.",
+              "code": "docs/governance/access_review.md",
+              "status": "Planned",
+              "purpose": "Each account has only the access its role needs.",
+              "steps": [
+                "Each account has only the access its role needs.",
+                "Write the completion test: Access test shows no excess permissions.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Access test shows no excess permissions.",
+              "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+              "deps": [
+                "D5.4.2"
+              ],
+              "questions": [],
+              "serves": [
+                "D5"
+              ],
+              "lines": [
+                7
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
+          "mode": "human",
+          "mix": {
+            "auto": 1,
+            "assist": 0,
+            "human": 2,
+            "setup": 0
+          }
         }
       ],
-      "mode": "human",
+      "mode": "auto",
       "mix": {
-        "auto": 1,
+        "auto": 3,
         "assist": 0,
-        "human": 2,
+        "human": 4,
         "setup": 0
       }
     },
     {
       "id": "D6",
       "lane": "build",
-      "tag": "Governance",
-      "title": "Governance and controls",
-      "code": "docs/governance/",
-      "summary": "Who may do what, what is logged and how changes are approved.",
-      "purpose": "Make accountability explicit before anything runs unattended.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages + governance and controls",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Define roles and permissions.",
-        "Define what is logged and for how long.",
-        "Agree the change-approval route."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. An access test shows each role can do only what it should.",
-      "evidence": "Role matrix and access test log.",
+      "test": "Owner acceptance: Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Who signs off autonomy limits?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -1060,26 +1696,24 @@
       "lines": [
         8
       ],
-      "label": "Data and governance for the Finance and Underwriting Insight Hub",
-      "deps": [
-        "F_controls"
-      ],
+      "label": "Data and governance for the Data Pipeline Platform",
+      "deps": [],
       "children": [
         {
           "id": "D6.1",
-          "tag": "Control",
-          "title": "Role and autonomy matrix",
-          "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
-          "code": "docs/governance/autonomy.md",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Per workflow: what runs automatically, what needs approval, who approves.",
-            "Write the completion test: Sponsor signs the matrix.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Sponsor signs the matrix.",
-          "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -1099,19 +1733,19 @@
         },
         {
           "id": "D6.2",
-          "tag": "Trace",
-          "title": "Audit logging",
-          "summary": "Every action, approval and change is logged with who and when.",
-          "code": "app/audit.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Every action, approval and change is logged with who and when.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Every action, approval and change is logged with who and when.",
-            "Write the completion test: Sample actions are fully traceable in the log.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Sample actions are fully traceable in the log.",
-          "evidence": "Code at app/audit.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D6.1"
           ],
@@ -1133,19 +1767,19 @@
         },
         {
           "id": "D6.3",
-          "tag": "Security",
-          "title": "Least-privilege access check",
-          "summary": "Each account has only the access its role needs.",
-          "code": "docs/governance/access_review.md",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Each account has only the access its role needs.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Each account has only the access its role needs.",
-            "Write the completion test: Access test shows no excess permissions.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Access test shows no excess permissions.",
-          "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D6.2"
           ],
@@ -1157,42 +1791,176 @@
             8
           ],
           "children": [],
-          "mode": "human",
+          "mode": "auto",
           "mix": {
             "auto": 0,
             "assist": 0,
             "human": 0,
             "setup": 0
           }
+        },
+        {
+          "id": "D6.4",
+          "tag": "Governance",
+          "title": "Governance and controls",
+          "summary": "Who may do what, what is logged and how changes are approved.",
+          "purpose": "Make accountability explicit before anything runs unattended.",
+          "code": "docs/governance/",
+          "status": "Planned",
+          "steps": [
+            "Define roles and permissions.",
+            "Define what is logged and for how long.",
+            "Agree the change-approval route."
+          ],
+          "test": "An access test shows each role can do only what it should.",
+          "evidence": "Role matrix and access test log.",
+          "deps": [],
+          "questions": [
+            "Who signs off autonomy limits?"
+          ],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [
+            {
+              "id": "D6.4.1",
+              "tag": "Control",
+              "title": "Role and autonomy matrix",
+              "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "code": "docs/governance/autonomy.md",
+              "status": "Planned",
+              "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+              "steps": [
+                "Per workflow: what runs automatically, what needs approval, who approves.",
+                "Write the completion test: Sponsor signs the matrix.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sponsor signs the matrix.",
+              "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+              "deps": [],
+              "questions": [],
+              "serves": [
+                "D6"
+              ],
+              "lines": [
+                8
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D6.4.2",
+              "tag": "Trace",
+              "title": "Audit logging",
+              "summary": "Every action, approval and change is logged with who and when.",
+              "code": "app/audit.py",
+              "status": "Planned",
+              "purpose": "Every action, approval and change is logged with who and when.",
+              "steps": [
+                "Every action, approval and change is logged with who and when.",
+                "Write the completion test: Sample actions are fully traceable in the log.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Sample actions are fully traceable in the log.",
+              "evidence": "Code at app/audit.py plus the result of the completion test.",
+              "deps": [
+                "D6.4.1"
+              ],
+              "questions": [],
+              "serves": [
+                "D6"
+              ],
+              "lines": [
+                8
+              ],
+              "children": [],
+              "mode": "auto",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            },
+            {
+              "id": "D6.4.3",
+              "tag": "Security",
+              "title": "Least-privilege access check",
+              "summary": "Each account has only the access its role needs.",
+              "code": "docs/governance/access_review.md",
+              "status": "Planned",
+              "purpose": "Each account has only the access its role needs.",
+              "steps": [
+                "Each account has only the access its role needs.",
+                "Write the completion test: Access test shows no excess permissions.",
+                "Record the code location and test result as evidence."
+              ],
+              "test": "Access test shows no excess permissions.",
+              "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+              "deps": [
+                "D6.4.2"
+              ],
+              "questions": [],
+              "serves": [
+                "D6"
+              ],
+              "lines": [
+                8
+              ],
+              "children": [],
+              "mode": "human",
+              "mix": {
+                "auto": 0,
+                "assist": 0,
+                "human": 0,
+                "setup": 0
+              }
+            }
+          ],
+          "mode": "human",
+          "mix": {
+            "auto": 1,
+            "assist": 0,
+            "human": 2,
+            "setup": 0
+          }
         }
       ],
-      "mode": "human",
+      "mode": "auto",
       "mix": {
-        "auto": 1,
+        "auto": 3,
         "assist": 0,
-        "human": 2,
+        "human": 4,
         "setup": 0
       }
     },
     {
       "id": "D7",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Each is gated on measured results before more volume or scope is added. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "test": "Owner acceptance: Each is gated on measured results before more volume or scope is added. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -1201,24 +1969,24 @@
       "lines": [
         9
       ],
-      "label": "Delivery leadership for the Finance and Underwriting Insight Hub",
+      "label": "Delivery leadership for the Data Pipeline Platform",
       "deps": [],
       "children": [
         {
           "id": "D7.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -1238,19 +2006,19 @@
         },
         {
           "id": "D7.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D7.1"
           ],
@@ -1272,19 +2040,19 @@
         },
         {
           "id": "D7.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D7.2"
           ],
@@ -1316,22 +2084,21 @@
     {
       "id": "D8",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "test": "Owner acceptance: Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -1340,24 +2107,24 @@
       "lines": [
         10
       ],
-      "label": "Conversational experience for the Finance and Underwriting Insight Hub",
+      "label": "Conversational experience for the Data Pipeline Platform",
       "deps": [],
       "children": [
         {
           "id": "D8.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -1377,19 +2144,19 @@
         },
         {
           "id": "D8.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D8.1"
           ],
@@ -1411,19 +2178,19 @@
         },
         {
           "id": "D8.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D8.2"
           ],
@@ -1455,22 +2222,21 @@
     {
       "id": "D9",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Pipeline",
+      "title": "Sales pipeline stages",
+      "code": "app/pipeline/",
+      "summary": "Stages, entry and exit rules and an owner for each pipeline, so every lead is always in exactly one place.",
+      "purpose": "Make the sales process explicit: who owns each lead at each stage and what moves it on.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "Define each pipeline and its stages with entry and exit rules.",
+        "Assign an owner role per stage.",
+        "Move leads between stages automatically from events (reply, booking, payment).",
+        "Set stage time limits that raise alerts."
       ],
-      "test": "Owner acceptance: Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "test": "Owner acceptance: One backlog: Every request scored on value and effort; Standards: Shared patterns, tests and monitoring for every pipeline; Alerts: Failures flagged…. Test leads move through every stage only via the defined events, and none sits in two stages.",
+      "evidence": "Stage table and test-lead timelines.",
       "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
+        "What exactly moves a lead from one stage to the next?"
       ],
       "status": "Planned",
       "serves": [
@@ -1479,24 +2245,24 @@
       "lines": [
         11
       ],
-      "label": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
+      "label": "Go-live of the Data Pipeline Platform in data delivery (depends on D1–D8)",
       "deps": [],
       "children": [
         {
           "id": "D9.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
+          "tag": "Design",
+          "title": "Stage definitions",
+          "summary": "Stages, entry and exit rules and owners per pipeline.",
+          "code": "docs/pipeline/stages.md",
           "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
+          "purpose": "Stages, entry and exit rules and owners per pipeline.",
           "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Stages, entry and exit rules and owners per pipeline.",
+            "Write the completion test: Owner approves the stage table.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "test": "Owner approves the stage table.",
+          "evidence": "Code at docs/pipeline/stages.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -1516,19 +2282,19 @@
         },
         {
           "id": "D9.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
+          "tag": "Automation",
+          "title": "Automatic stage moves",
+          "summary": "Events move leads between stages.",
+          "code": "app/pipeline/moves.py",
           "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
+          "purpose": "Events move leads between stages.",
           "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
+            "Events move leads between stages.",
+            "Write the completion test: Each event moves the test lead to the expected stage.",
             "Record the code location and test result as evidence."
           ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "test": "Each event moves the test lead to the expected stage.",
+          "evidence": "Code at app/pipeline/moves.py plus the result of the completion test.",
           "deps": [
             "D9.1"
           ],
@@ -1550,19 +2316,19 @@
         },
         {
           "id": "D9.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
+          "tag": "SLA",
+          "title": "Stage time limits",
+          "summary": "Alert when a lead stays too long in a stage.",
+          "code": "app/pipeline/timers.py",
           "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
+          "purpose": "Alert when a lead stays too long in a stage.",
           "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
+            "Alert when a lead stays too long in a stage.",
+            "Write the completion test: A stale test lead raises one alert.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "test": "A stale test lead raises one alert.",
+          "evidence": "Code at app/pipeline/timers.py plus the result of the completion test.",
           "deps": [
             "D9.2"
           ],
@@ -1637,8 +2403,8 @@
           "id": "V_e2e.1",
           "tag": "D1",
           "title": "D1 scenario",
-          "summary": "Solution design for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D1: Solution design for the Finance and Underwriting Insight Hub",
+          "summary": "Solution design for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D1: Solution design for the Data Pipeline Platform",
           "code": "tests/e2e/test_d1.py",
           "status": "Planned",
           "steps": [
@@ -1671,8 +2437,8 @@
           "id": "V_e2e.2",
           "tag": "D2",
           "title": "D2 scenario",
-          "summary": "Hands-on build for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D2: Hands-on build for the Finance and Underwriting Insight Hub",
+          "summary": "Hands-on build for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D2: Hands-on build for the Data Pipeline Platform",
           "code": "tests/e2e/test_d2.py",
           "status": "Planned",
           "steps": [
@@ -1705,8 +2471,8 @@
           "id": "V_e2e.3",
           "tag": "D3",
           "title": "D3 scenario",
-          "summary": "Enterprise integration for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D3: Enterprise integration for the Finance and Underwriting Insight Hub",
+          "summary": "Enterprise integration for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D3: Enterprise integration for the Data Pipeline Platform",
           "code": "tests/e2e/test_d3.py",
           "status": "Planned",
           "steps": [
@@ -1739,8 +2505,8 @@
           "id": "V_e2e.4",
           "tag": "D4",
           "title": "D4 scenario",
-          "summary": "AI agents and workflows for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D4: AI agents and workflows for the Finance and Underwriting Insight Hub",
+          "summary": "AI agents and workflows for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D4: AI agents and workflows for the Data Pipeline Platform",
           "code": "tests/e2e/test_d4.py",
           "status": "Planned",
           "steps": [
@@ -1773,8 +2539,8 @@
           "id": "V_e2e.5",
           "tag": "D5",
           "title": "D5 scenario",
-          "summary": "Security and responsible AI for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D5: Security and responsible AI for the Finance and Underwriting Insight Hub",
+          "summary": "Security and responsible AI for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D5: Security and responsible AI for the Data Pipeline Platform",
           "code": "tests/e2e/test_d5.py",
           "status": "Planned",
           "steps": [
@@ -1807,8 +2573,8 @@
           "id": "V_e2e.6",
           "tag": "D6",
           "title": "D6 scenario",
-          "summary": "Data and governance for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D6: Data and governance for the Finance and Underwriting Insight Hub",
+          "summary": "Data and governance for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D6: Data and governance for the Data Pipeline Platform",
           "code": "tests/e2e/test_d6.py",
           "status": "Planned",
           "steps": [
@@ -1841,8 +2607,8 @@
           "id": "V_e2e.7",
           "tag": "D7",
           "title": "D7 scenario",
-          "summary": "Delivery leadership for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D7: Delivery leadership for the Finance and Underwriting Insight Hub",
+          "summary": "Delivery leadership for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D7: Delivery leadership for the Data Pipeline Platform",
           "code": "tests/e2e/test_d7.py",
           "status": "Planned",
           "steps": [
@@ -1875,8 +2641,8 @@
           "id": "V_e2e.8",
           "tag": "D8",
           "title": "D8 scenario",
-          "summary": "Conversational experience for the Finance and Underwriting Insight Hub",
-          "purpose": "Acceptance scenario for D8: Conversational experience for the Finance and Underwriting Insight Hub",
+          "summary": "Conversational experience for the Data Pipeline Platform",
+          "purpose": "Acceptance scenario for D8: Conversational experience for the Data Pipeline Platform",
           "code": "tests/e2e/test_d8.py",
           "status": "Planned",
           "steps": [
@@ -1909,8 +2675,8 @@
           "id": "V_e2e.9",
           "tag": "D9",
           "title": "D9 scenario",
-          "summary": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on…",
-          "purpose": "Acceptance scenario for D9: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
+          "summary": "Go-live of the Data Pipeline Platform in data delivery (depends on D1–D8)",
+          "purpose": "Acceptance scenario for D9: Go-live of the Data Pipeline Platform in data delivery (depends on D1–D8)",
           "code": "tests/e2e/test_d9.py",
           "status": "Planned",
           "steps": [
@@ -1918,7 +2684,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4",
+          "test": "One backlog: Every request scored on value and effort; Standards: Shared patterns, tests and monitoring for every pipeline; Alerts: Failures flagged…",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D9"
@@ -2080,56 +2846,56 @@
   "deliverables": [
     {
       "id": "D1",
-      "title": "Solution design for the Finance and Underwriting Insight Hub",
+      "title": "Solution design for the Data Pipeline Platform",
       "accept": "Acceptance: Architecture decision records and signed-off design",
       "line": 3
     },
     {
       "id": "D2",
-      "title": "Hands-on build for the Finance and Underwriting Insight Hub",
+      "title": "Hands-on build for the Data Pipeline Platform",
       "accept": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests",
       "line": 4
     },
     {
       "id": "D3",
-      "title": "Enterprise integration for the Finance and Underwriting Insight Hub",
+      "title": "Enterprise integration for the Data Pipeline Platform",
       "accept": "Acceptance: Integration tests against each system API; audit trail for every write",
       "line": 5
     },
     {
       "id": "D4",
-      "title": "AI agents and workflows for the Finance and Underwriting Insight Hub",
+      "title": "AI agents and workflows for the Data Pipeline Platform",
       "accept": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
       "line": 6
     },
     {
       "id": "D5",
-      "title": "Security and responsible AI for the Finance and Underwriting Insight Hub",
+      "title": "Security and responsible AI for the Data Pipeline Platform",
       "accept": "Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision",
       "line": 7
     },
     {
       "id": "D6",
-      "title": "Data and governance for the Finance and Underwriting Insight Hub",
+      "title": "Data and governance for the Data Pipeline Platform",
       "accept": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live",
       "line": 8
     },
     {
       "id": "D7",
-      "title": "Delivery leadership for the Finance and Underwriting Insight Hub",
+      "title": "Delivery leadership for the Data Pipeline Platform",
       "accept": "Each is gated on measured results before more volume or scope is added",
       "line": 9
     },
     {
       "id": "D8",
-      "title": "Conversational experience for the Finance and Underwriting Insight Hub",
+      "title": "Conversational experience for the Data Pipeline Platform",
       "accept": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
       "line": 10
     },
     {
       "id": "D9",
-      "title": "Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8)",
-      "accept": "Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4",
+      "title": "Go-live of the Data Pipeline Platform in data delivery (depends on D1–D8)",
+      "accept": "One backlog: Every request scored on value and effort; Standards: Shared patterns, tests and monitoring for every pipeline; Alerts: Failures flagged…",
       "line": 11
     }
   ],

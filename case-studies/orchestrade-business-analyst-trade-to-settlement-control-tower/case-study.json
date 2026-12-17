@@ -1,7 +1,7 @@
 {
   "version": "ep056_role_case_study_v2",
   "product": {
-    "name": "Regulatory Reporting Assistant",
+    "name": "Forward Curve Service",
     "what": "One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets",
     "journey": [
       "Deal captured in the ETRM",
@@ -12,9 +12,9 @@
     ],
     "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
   },
-  "generated": "2026-12-16T10:44:02.942Z",
+  "generated": "2026-12-17T12:04:13.363Z",
   "slug": "orchestrade-business-analyst-trade-to-settlement-control-tower",
-  "title": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
+  "title": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
   "role": {
     "title": "Orchestrade Business Analyst – Front Office ETRM",
     "employer": "",
@@ -66,100 +66,100 @@
     "client": "A mid-size UK energy trading business",
     "sector": "Energy trading",
     "problem": [
-      "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them"
+      "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning"
     ],
     "outcomes": [
       [
-        "Report rejection rate",
-        "3.5%",
-        "0.4%"
+        "Morning P&L breaks",
+        "25 a day",
+        "3 a day"
       ],
       [
-        "Time to onboard a new product for reporting",
-        "6 weeks",
-        "1 week"
+        "Curves built in spreadsheets",
+        "40",
+        "0"
       ],
       [
-        "Rejections fixed same day",
-        "30%",
-        "95%"
+        "Time to publish end-of-day curves",
+        "2 hours",
+        "15 minutes"
       ],
       [
-        "Mappings traceable to the rule",
-        "40%",
-        "100%"
+        "Curve errors reaching valuations",
+        "8 a month",
+        "<1 a month"
       ]
     ],
-    "process": "regulatory trade reporting"
+    "process": "forward curve pricing"
   },
   "company": null,
   "kase": {
     "fit": {},
-    "product": "Regulatory Reporting Assistant",
-    "process": "regulatory trade reporting",
-    "headline": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
-    "situation": "The firm trades power, gas, LNG and oil, physical and financial. Each new product or rule change means new fields mapped by hand from the ETRM to the reporting service, and rejected reports are fixed in spreadsheets.",
+    "product": "Forward Curve Service",
+    "process": "forward curve pricing",
+    "headline": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
+    "situation": "Forward and futures curves are built in spreadsheets by each desk. Risk, finance and trading use different versions, and curve errors flow into valuations.",
     "current": [
       [
-        "New product or rule change",
-        "Requirements read by compliance, passed on by email"
+        "Market data arrives",
+        "Loaded into desk spreadsheets"
       ],
       [
-        "Field mapping",
-        "Mapped by hand from the ETRM to the report"
+        "Curves built",
+        "Different methods per desk"
       ],
       [
-        "Reports submitted",
-        "Daily batch"
+        "Curves shared",
+        "Emailed as files"
       ],
       [
-        "Rejections",
-        "Found the next day, fixed in spreadsheets"
+        "Valuations",
+        "Run on whichever curve was loaded"
       ],
       [
-        "Audit",
-        "Hard to show why a field was populated as it was"
+        "Morning",
+        "P&L and risk reconciled by hand"
       ]
     ],
     "role": [
       [
-        "Rule-to-field mapping",
-        "Drafts the field mapping for each new rule or product, citing the regulation text"
+        "One curve service",
+        "Builds every curve once from agreed sources and methods"
       ],
       [
-        "Pre-submission checks",
-        "Validates each report against the rules before it is sent"
+        "Checks",
+        "Flags jumps, stale prices and missing points"
       ],
       [
-        "Rejection triage",
-        "Explains each rejection and the data behind it"
+        "Explain",
+        "Shows what moved each curve overnight"
       ],
       [
-        "Trail",
-        "Keeps one record from rule to field to report"
+        "Publish",
+        "Serves the same curve to trading, risk and finance"
       ]
     ],
-    "people": "Compliance approves every mapping; operations corrects source data; IT owns the reporting service.",
+    "people": "The curve owner approves methods and overrides; risk signs off end-of-day curves.",
     "outcomes": [
       [
-        "Report rejection rate",
-        "3.5%",
-        "0.4%"
+        "Morning P&L breaks",
+        "25 a day",
+        "3 a day"
       ],
       [
-        "Time to onboard a new product for reporting",
-        "6 weeks",
-        "1 week"
+        "Curves built in spreadsheets",
+        "40",
+        "0"
       ],
       [
-        "Rejections fixed same day",
-        "30%",
-        "95%"
+        "Time to publish end-of-day curves",
+        "2 hours",
+        "15 minutes"
       ],
       [
-        "Mappings traceable to the rule",
-        "40%",
-        "100%"
+        "Curve errors reaching valuations",
+        "8 a month",
+        "<1 a month"
       ]
     ]
   },
@@ -333,5 +333,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Regulatory Reporting Assistant in regulatory trade reporting\nGoal: Solve this problem for a mid-size UK energy trading business: New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them. The Regulatory Reporting Assistant supports: Rule-to-field mapping; Pre-submission checks; Rejection triage; Trail. Success: Report rejection rate 3.5% → 0.4%; Time to onboard a new product for reporting 6 weeks → 1 week; Rejections fixed same day 30% → 95%; Mappings traceable to the rule 40% → 100%.\nDeliverable 1: Conversational experience for the Regulatory Reporting Assistant. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Enterprise integration for the Regulatory Reporting Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Hands-on build for the Regulatory Reporting Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Requirements and process redesign for the Regulatory Reporting Assistant. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: AI agents and workflows for the Regulatory Reporting Assistant. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Solution design for the Regulatory Reporting Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Regulatory Reporting Assistant in regulatory trade reporting (depends on D1–D6). Rule-to-field mapping: Drafts the field mapping for each new rule or product, citing the regulation text; Pre-submission checks: Validates each report against the rules before it is sent; Rejection triage: Explains each rejection and the data behind it; Trail: Keeps one record from rule to field to report. Acceptance: Report rejection rate 0.4%; Time to onboard a new product for reporting 1 week; Rejections fixed same day 95%; Mappings traceable to the rule 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Forward Curve Service in forward curve pricing\nGoal: Solve this problem for a mid-size UK energy trading business: Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning. The Forward Curve Service supports: One curve service; Checks; Explain; Publish. Success: Morning P&L breaks 25 a day → 3 a day; Curves built in spreadsheets 40 → 0; Time to publish end-of-day curves 2 hours → 15 minutes; Curve errors reaching valuations 8 a month → <1 a month.\nDeliverable 1: Conversational experience for the Forward Curve Service. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Enterprise integration for the Forward Curve Service. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: Hands-on build for the Forward Curve Service. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Requirements and process redesign for the Forward Curve Service. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 5: AI agents and workflows for the Forward Curve Service. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Solution design for the Forward Curve Service. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 7: Go-live of the Forward Curve Service in forward curve pricing (depends on D1–D6). One curve service: Builds every curve once from agreed sources and methods; Checks: Flags jumps, stale prices and missing points; Explain: Shows what moved each curve overnight; Publish: Serves the same curve to trading, risk and finance. Acceptance: Morning P&L breaks 3 a day; Curves built in spreadsheets 0; Time to publish end-of-day curves 15 minutes; Curve errors reaching valuations <1 a month.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

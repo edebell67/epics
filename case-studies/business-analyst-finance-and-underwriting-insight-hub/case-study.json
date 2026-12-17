@@ -1,0 +1,308 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Finance and Underwriting Insight Hub",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-17T12:04:07.217Z",
+  "slug": "business-analyst-finance-and-underwriting-insight-hub",
+  "title": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+  "role": {
+    "title": "Business Analyst",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Run workshops, write user stories and acceptance criteria, and support testing so that delivered change meets business needs."
+      },
+      {
+        "line": 5,
+        "text": "Use data to support decisions, including analysing data sets to size problems and measure results."
+      },
+      {
+        "line": 6,
+        "text": "Maintain RAID logs, decision logs and documentation for governance forums and steering committees."
+      },
+      {
+        "line": 7,
+        "text": "Work alongside security and AI specialists on client programmes."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 9,
+        "text": "At least three years as a Business Analyst on technology change programmes."
+      },
+      {
+        "line": 10,
+        "text": "Clear communication to technical and non-technical audiences."
+      },
+      {
+        "line": 11,
+        "text": "SQL and hands-on data analysis experience."
+      },
+      {
+        "line": 12,
+        "text": "Experience supporting audit, risk or compliance evidence requests in a regulated environment, ideally insurance."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A digital and software consultancy delivering technology change programmes for clients in a regulated industry."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "A mid-size UK insurer",
+    "sector": "Insurance",
+    "problem": [
+      "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets"
+    ],
+    "outcomes": [
+      [
+        "Time to produce returns",
+        "3 weeks",
+        "4 days"
+      ],
+      [
+        "Metrics with an owner and definition",
+        "20%",
+        "95%"
+      ],
+      [
+        "Manual spreadsheet steps",
+        "40",
+        "6"
+      ],
+      [
+        "Data-quality incidents per quarter",
+        "18",
+        "4"
+      ]
+    ],
+    "process": "regulatory reporting"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "regulatory reporting",
+    "headline": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+    "situation": "Finance and underwriting report from spreadsheets with no agreed owner or definition for core metrics, so figures differ between teams.",
+    "current": [
+      [
+        "Data extracted",
+        "From each system by hand"
+      ],
+      [
+        "Spreadsheets combined",
+        "40 files"
+      ],
+      [
+        "Figures reconciled",
+        "Teams disagree on definitions"
+      ],
+      [
+        "Return assembled",
+        "Three weeks"
+      ],
+      [
+        "Queries from regulator",
+        "Hard to trace numbers back"
+      ]
+    ],
+    "role": [
+      [
+        "Automated loads",
+        "Source data loaded and checked daily"
+      ],
+      [
+        "Agreed metrics",
+        "One owner and definition per metric"
+      ],
+      [
+        "Quality rules",
+        "Failures flagged before reporting"
+      ],
+      [
+        "Lineage",
+        "Every figure traced to its source"
+      ]
+    ],
+    "people": "Metric owners approve definitions; finance signs off the return.",
+    "outcomes": [
+      [
+        "Time to produce returns",
+        "3 weeks",
+        "4 days"
+      ],
+      [
+        "Metrics with an owner and definition",
+        "20%",
+        "95%"
+      ],
+      [
+        "Manual spreadsheet steps",
+        "40",
+        "6"
+      ],
+      [
+        "Data-quality incidents per quarter",
+        "18",
+        "4"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [
+    "SQL"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Run workshops, write user stories and acceptance criteria, and support testing so that delivered change meets business needs."
+      },
+      "id": "C1",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Use data to support decisions, including analysing data sets to size problems and measure results."
+      },
+      "id": "C2",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Maintain RAID logs, decision logs and documentation for governance forums and steering committees."
+      },
+      "id": "C3",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Work alongside security and AI specialists on client programmes."
+      },
+      "id": "C4",
+      "key": 10,
+      "name": "Security and responsible AI",
+      "does": "Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage.",
+      "proof": "Red-team test suite before each release; access reviews; explainability notes per decision."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Run workshops, write user stories and acceptance criteria, and support testing so that delivered change meets business needs.",
+      "where": "05 C1 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Use data to support decisions, including analysing data sets to size problems and measure results.",
+      "where": "05 C2 Benefits measurement and scale-out"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Maintain RAID logs, decision logs and documentation for governance forums and steering committees.",
+      "where": "05 C3 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Work alongside security and AI specialists on client programmes.",
+      "where": "05 C4 Security and responsible AI"
+    },
+    {
+      "kind": "Requirement",
+      "line": 9,
+      "text": "At least three years as a Business Analyst on technology change programmes.",
+      "where": "05 Architecture · 06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Clear communication to technical and non-technical audiences.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "SQL and hands-on data analysis experience.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Experience supporting audit, risk or compliance evidence requests in a regulated environment, ideally insurance.",
+      "where": "04 Assistant's role"
+    }
+  ],
+  "experience": [
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Finance and Underwriting Insight Hub in regulatory reporting\nGoal: Solve this problem for a mid-size UK insurer: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4.\nDeliverable 1: Delivery leadership for the Finance and Underwriting Insight Hub. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Benefits measurement and scale-out for the Finance and Underwriting Insight Hub. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 3: Data and governance for the Finance and Underwriting Insight Hub. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 4: Security and responsible AI for the Finance and Underwriting Insight Hub. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D4). Automated loads: Source data loaded and checked daily; Agreed metrics: One owner and definition per metric; Quality rules: Failures flagged before reporting; Lineage: Every figure traced to its source. Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

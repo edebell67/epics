@@ -1,0 +1,360 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Copilot Meeting Pack Agent",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-17T12:03:56.848Z",
+  "slug": "microsoft-copilot-solutions-lead-copilot-meeting-pack-agent",
+  "title": "Investment teams spend hours assembling each client meeting pack from documents, CRM notes and performance data",
+  "role": {
+    "title": "Microsoft Copilot Solutions Lead",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Lead the discovery, design and delivery of Microsoft Copilot and AI solutions."
+      },
+      {
+        "line": 5,
+        "text": "Assess use cases across Copilot, Copilot Studio, AI agents, Microsoft Graph and Power Platform."
+      },
+      {
+        "line": 6,
+        "text": "Build prototypes and proofs of concept."
+      },
+      {
+        "line": 7,
+        "text": "Translate business requirements into practical technical solutions."
+      },
+      {
+        "line": 8,
+        "text": "Address security, data governance, permissions and AI risks."
+      },
+      {
+        "line": 9,
+        "text": "Ensure solutions deliver measurable business value."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 11,
+        "text": "Hands-on experience with Microsoft Copilot and Microsoft 365."
+      },
+      {
+        "line": 12,
+        "text": "Experience with Copilot Studio, AI agents or Power Platform."
+      },
+      {
+        "line": 13,
+        "text": "Understanding of APIs, connectors, identity and permissions."
+      },
+      {
+        "line": 14,
+        "text": "Knowledge of generative AI, grounding, retrieval and hallucination risks."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A global investment management firm scaling enterprise AI adoption."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A global investment management firm scaling enterprise AI adoption",
+    "sector": "Professional services",
+    "problem": [
+      "Investment teams spend hours assembling each client meeting pack from documents, CRM notes and performance data"
+    ],
+    "outcomes": [
+      [
+        "Time to prepare a meeting pack",
+        "3 hours",
+        "40 minutes"
+      ],
+      [
+        "Packs with all sources cited",
+        "40%",
+        "100%"
+      ],
+      [
+        "Copilot weekly active users",
+        "10%",
+        "65%"
+      ],
+      [
+        "Compliance issues found late",
+        "12 a quarter",
+        "2 a quarter"
+      ]
+    ],
+    "process": "client meeting preparation"
+  },
+  "company": "A global investment management firm scaling enterprise AI adoption",
+  "kase": {
+    "fit": {},
+    "product": "Copilot Meeting Pack Agent",
+    "process": "client meeting preparation",
+    "headline": "Investment teams spend hours assembling each client meeting pack from documents, CRM notes and performance data",
+    "situation": "Relationship managers prepare packs by hand from shared drives, CRM notes and portfolio reports. The firm has Microsoft 365 and Copilot licences, but little structured use.",
+    "current": [
+      [
+        "Meeting booked",
+        "Preparation starts the day before"
+      ],
+      [
+        "Gather documents",
+        "Searched across SharePoint and email"
+      ],
+      [
+        "Performance and notes",
+        "Copied from reports and CRM"
+      ],
+      [
+        "Draft pack",
+        "Built in PowerPoint by hand"
+      ],
+      [
+        "Review",
+        "Compliance checks late"
+      ]
+    ],
+    "role": [
+      [
+        "Collect",
+        "A Copilot Studio agent gathers the right documents, notes and performance figures"
+      ],
+      [
+        "Draft",
+        "Drafts the pack and talking points, citing every source"
+      ],
+      [
+        "Check",
+        "Flags content needing compliance review"
+      ],
+      [
+        "File",
+        "Saves the final pack and actions back to CRM"
+      ]
+    ],
+    "people": "Relationship managers edit and approve every pack; compliance signs off regulated content; access follows existing permissions.",
+    "outcomes": [
+      [
+        "Time to prepare a meeting pack",
+        "3 hours",
+        "40 minutes"
+      ],
+      [
+        "Packs with all sources cited",
+        "40%",
+        "100%"
+      ],
+      [
+        "Copilot weekly active users",
+        "10%",
+        "65%"
+      ],
+      [
+        "Compliance issues found late",
+        "12 a quarter",
+        "2 a quarter"
+      ]
+    ]
+  },
+  "stack": [
+    "Copilot Studio",
+    "Power Platform",
+    "Microsoft 365",
+    "Microsoft Copilot",
+    "Python",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [
+    "Copilot Studio",
+    "Power Platform",
+    "APIs",
+    "Microsoft 365",
+    "Microsoft Copilot"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Lead the discovery, design and delivery of Microsoft Copilot and AI solutions."
+      },
+      "id": "C1",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Assess use cases across Copilot, Copilot Studio, AI agents, Microsoft Graph and Power Platform."
+      },
+      "id": "C2",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Build prototypes and proofs of concept."
+      },
+      "id": "C3",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Translate business requirements into practical technical solutions."
+      },
+      "id": "C4",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Address security, data governance, permissions and AI risks."
+      },
+      "id": "C5",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 9,
+        "text": "Ensure solutions deliver measurable business value."
+      },
+      "id": "C6",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Lead the discovery, design and delivery of Microsoft Copilot and AI solutions.",
+      "where": "05 C1 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Assess use cases across Copilot, Copilot Studio, AI agents, Microsoft Graph and Power Platform.",
+      "where": "05 C2 Workflow automation"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Build prototypes and proofs of concept.",
+      "where": "05 C3 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Translate business requirements into practical technical solutions.",
+      "where": "05 C4 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Address security, data governance, permissions and AI risks.",
+      "where": "05 C5 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 9,
+      "text": "Ensure solutions deliver measurable business value.",
+      "where": "05 C6 Benefits measurement and scale-out"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Hands-on experience with Microsoft Copilot and Microsoft 365.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Experience with Copilot Studio, AI agents or Power Platform.",
+      "where": "05 C2 Workflow automation · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 13,
+      "text": "Understanding of APIs, connectors, identity and permissions.",
+      "where": "05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 14,
+      "text": "Knowledge of generative AI, grounding, retrieval and hallucination risks.",
+      "where": "09 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "RAG: 1 year of hands-on build",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Copilot Meeting Pack Agent in client meeting preparation\nGoal: Solve this problem for a global investment management firm scaling enterprise AI adoption: Investment teams spend hours assembling each client meeting pack from documents, CRM notes and performance data. The Copilot Meeting Pack Agent supports: Collect; Draft; Check; File. Success: Time to prepare a meeting pack 3 hours → 40 minutes; Packs with all sources cited 40% → 100%; Copilot weekly active users 10% → 65%; Compliance issues found late 12 a quarter → 2 a quarter.\nDeliverable 1: Discovery and opportunity assessment for the Copilot Meeting Pack Agent. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Workflow automation for the Copilot Meeting Pack Agent. Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 3: Hands-on build for the Copilot Meeting Pack Agent. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Solution design for the Copilot Meeting Pack Agent. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 5: Data and governance for the Copilot Meeting Pack Agent. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 6: Benefits measurement and scale-out for the Copilot Meeting Pack Agent. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 7: Go-live of the Copilot Meeting Pack Agent in client meeting preparation (depends on D1–D6). Collect: A Copilot Studio agent gathers the right documents, notes and performance figures; Draft: Drafts the pack and talking points, citing every source; Check: Flags content needing compliance review; File: Saves the final pack and actions back to CRM. Acceptance: Time to prepare a meeting pack 40 minutes; Packs with all sources cited 100%; Copilot weekly active users 65%; Compliance issues found late 2 a quarter.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

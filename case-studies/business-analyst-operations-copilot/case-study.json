@@ -1,7 +1,7 @@
 {
   "version": "ep056_role_case_study_v2",
   "product": {
-    "name": "Operations Copilot",
+    "name": "Site Operations Workflow",
     "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
     "journey": [
       "A bid, project, month-end or contract task starts",
@@ -12,9 +12,9 @@
     ],
     "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
   },
-  "generated": "2026-12-16T10:43:54.236Z",
+  "generated": "2026-12-17T12:04:08.477Z",
   "slug": "business-analyst-operations-copilot",
-  "title": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+  "title": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
   "role": {
     "title": "Business Analyst",
     "employer": "",
@@ -70,99 +70,100 @@
     "client": "A mid-size UK professional services firm",
     "sector": "Professional services",
     "problem": [
-      "Month-end close takes eight days because shared-services teams re-key and chase data by email"
+      "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late"
     ],
     "outcomes": [
       [
-        "Month-end close",
-        "8 days",
-        "4 days"
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
       ],
       [
-        "Re-keyed entries",
-        "1,200 a month",
-        "150 a month"
+        "Late deliveries",
+        "6%",
+        "2%"
       ],
       [
-        "Reconciliation breaks open at day 5",
-        "90",
-        "15"
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
       ],
       [
-        "Staff time on recurring admin",
-        "30%",
-        "15%"
+        "Sites on the standard process",
+        "1",
+        "all"
       ]
     ],
-    "process": "month-end close"
+    "process": "site operations"
   },
   "company": null,
   "kase": {
     "fit": {},
-    "process": "month-end close",
-    "headline": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
-    "situation": "Finance runs from a shared-services centre serving several business units, each with its own systems. Journals, accruals and reconciliations are prepared in spreadsheets and chased by email.",
+    "product": "Site Operations Workflow",
+    "process": "site operations",
+    "headline": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+    "situation": "The business operates several logistics sites. Goods-in, picking exceptions and maintenance requests are recorded on paper or local spreadsheets, so central teams cannot see problems until they hit customers.",
     "current": [
       [
-        "Period ends",
-        "Data requested from each unit by email"
+        "Goods received",
+        "Checked on paper"
       ],
       [
-        "Data collected",
-        "Arrives late and in different formats"
+        "Exceptions",
+        "Shortages noted on spreadsheets"
       ],
       [
-        "Journals and accruals",
-        "Prepared in spreadsheets"
+        "Escalation",
+        "Phone and email between sites"
       ],
       [
-        "Reconciliations",
-        "Breaks investigated by hand"
+        "Reporting",
+        "Compiled weekly by hand"
       ],
       [
-        "Reporting pack",
-        "Ready on day eight"
+        "Customer impact",
+        "Late deliveries found after the event"
       ]
     ],
     "role": [
       [
-        "Data collection",
-        "Pulls period data from each unit's system"
+        "Digital capture",
+        "Handheld forms replace paper at goods-in and picking"
       ],
       [
-        "Draft journals",
-        "Prepares recurring journals and accruals for review"
+        "Exception routing",
+        "Sends each exception to the owner with the evidence"
       ],
       [
-        "Reconciliation",
-        "Matches balances and explains differences"
+        "Daily summary",
+        "Drafts a site summary with trends"
       ],
       [
-        "Close tracker",
-        "Shows what is done, late or blocked"
+        "Standard process",
+        "One process across all sites"
       ]
     ],
-    "people": "Accountants approve every journal; the financial controller signs off the close.",
+    "people": "Site managers own every exception; central operations sets the standards.",
     "outcomes": [
       [
-        "Month-end close",
-        "8 days",
-        "4 days"
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
       ],
       [
-        "Re-keyed entries",
-        "1,200 a month",
-        "150 a month"
+        "Late deliveries",
+        "6%",
+        "2%"
       ],
       [
-        "Reconciliation breaks open at day 5",
-        "90",
-        "15"
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
       ],
       [
-        "Staff time on recurring admin",
-        "30%",
-        "15%"
+        "Sites on the standard process",
+        "1",
+        "all"
       ]
     ]
   },
@@ -337,5 +338,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Operations Copilot in month-end close\nGoal: Solve this problem for a mid-size UK professional services firm: Month-end close takes eight days because shared-services teams re-key and chase data by email. The Operations Copilot supports: Data collection; Draft journals; Reconciliation; Close tracker. Success: Month-end close 8 days → 4 days; Re-keyed entries 1,200 a month → 150 a month; Reconciliation breaks open at day 5 90 → 15; Staff time on recurring admin 30% → 15%.\nDeliverable 1: Delivery leadership for the Operations Copilot. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Discovery and opportunity assessment for the Operations Copilot. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 5: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 7: Go-live of the Operations Copilot in month-end close (depends on D1–D6). Data collection: Pulls period data from each unit's system; Draft journals: Prepares recurring journals and accruals for review; Reconciliation: Matches balances and explains differences; Close tracker: Shows what is done, late or blocked. Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Site Operations Workflow in site operations\nGoal: Solve this problem for a mid-size UK professional services firm: Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late. The Site Operations Workflow supports: Digital capture; Exception routing; Daily summary; Standard process. Success: Exceptions resolved same day 35% → 90%; Late deliveries 6% → 2%; Time spent on weekly reporting 2 days → none; Sites on the standard process 1 → all.\nDeliverable 1: Delivery leadership for the Site Operations Workflow. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Requirements and process redesign for the Site Operations Workflow. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Site Operations Workflow. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Discovery and opportunity assessment for the Site Operations Workflow. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 5: Conversational experience for the Site Operations Workflow. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: AI agents and workflows for the Site Operations Workflow. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 7: Go-live of the Site Operations Workflow in site operations (depends on D1–D6). Digital capture: Handheld forms replace paper at goods-in and picking; Exception routing: Sends each exception to the owner with the evidence; Daily summary: Drafts a site summary with trends; Standard process: One process across all sites. Acceptance: Exceptions resolved same day 90%; Late deliveries 2%; Time spent on weekly reporting none; Sites on the standard process all.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

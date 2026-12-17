@@ -1,7 +1,7 @@
 {
   "version": "ep056_role_case_study_v2",
   "product": {
-    "name": "Finance and Underwriting Insight Hub",
+    "name": "Data Pipeline Platform",
     "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
     "journey": [
       "Source systems load automatically",
@@ -12,9 +12,9 @@
     ],
     "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
   },
-  "generated": "2026-12-16T10:43:42.303Z",
+  "generated": "2026-12-17T12:03:59.605Z",
   "slug": "ai-architect-finance-and-underwriting-insight-hub",
-  "title": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+  "title": "Analysts wait days for data because pipelines break silently and fixes are not prioritised",
   "role": {
     "title": "AI Architect – Cloud Data & Platform Architecture",
     "employer": "",
@@ -70,99 +70,100 @@
     "client": "A mid-size UK insurer",
     "sector": "Insurance",
     "problem": [
-      "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets"
+      "Analysts wait days for data because pipelines break silently and fixes are not prioritised"
     ],
     "outcomes": [
       [
-        "Time to produce returns",
+        "Pipeline failures found by users",
+        "15 a month",
+        "2 a month"
+      ],
+      [
+        "Time from request to data",
         "3 weeks",
-        "4 days"
+        "5 days"
       ],
       [
-        "Metrics with an owner and definition",
+        "Pipelines with tests and monitoring",
         "20%",
-        "95%"
+        "100%"
       ],
       [
-        "Manual spreadsheet steps",
-        "40",
-        "6"
-      ],
-      [
-        "Data-quality incidents per quarter",
-        "18",
-        "4"
+        "Unused datasets retired",
+        "0",
+        "40"
       ]
     ],
-    "process": "regulatory reporting"
+    "process": "data delivery"
   },
   "company": null,
   "kase": {
     "fit": {},
-    "process": "regulatory reporting",
-    "headline": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
-    "situation": "Finance and underwriting report from spreadsheets with no agreed owner or definition for core metrics, so figures differ between teams.",
+    "product": "Data Pipeline Platform",
+    "process": "data delivery",
+    "headline": "Analysts wait days for data because pipelines break silently and fixes are not prioritised",
+    "situation": "The organisation's data engineering backlog mixes new requests, fixes and platform work with no clear priorities. Pipelines fail without alerts, so analysts find gaps in their reports.",
     "current": [
       [
-        "Data extracted",
-        "From each system by hand"
+        "Request raised",
+        "Email or chat to an engineer"
       ],
       [
-        "Spreadsheets combined",
-        "40 files"
+        "Prioritised",
+        "By whoever asks loudest"
       ],
       [
-        "Figures reconciled",
-        "Teams disagree on definitions"
+        "Pipeline built",
+        "No shared standards"
       ],
       [
-        "Return assembled",
-        "Three weeks"
+        "Pipeline fails",
+        "Found by users"
       ],
       [
-        "Queries from regulator",
-        "Hard to trace numbers back"
+        "Fix",
+        "Interrupts planned work"
       ]
     ],
     "role": [
       [
-        "Automated loads",
-        "Source data loaded and checked daily"
+        "One backlog",
+        "Every request scored on value and effort"
       ],
       [
-        "Agreed metrics",
-        "One owner and definition per metric"
+        "Standards",
+        "Shared patterns, tests and monitoring for every pipeline"
       ],
       [
-        "Quality rules",
-        "Failures flagged before reporting"
+        "Alerts",
+        "Failures flagged to the owner before users notice"
       ],
       [
-        "Lineage",
-        "Every figure traced to its source"
+        "Usage",
+        "Shows which datasets are used and which can be retired"
       ]
     ],
-    "people": "Metric owners approve definitions; finance signs off the return.",
+    "people": "The product owner sets priorities with stakeholders; engineers own standards.",
     "outcomes": [
       [
-        "Time to produce returns",
+        "Pipeline failures found by users",
+        "15 a month",
+        "2 a month"
+      ],
+      [
+        "Time from request to data",
         "3 weeks",
-        "4 days"
+        "5 days"
       ],
       [
-        "Metrics with an owner and definition",
+        "Pipelines with tests and monitoring",
         "20%",
-        "95%"
+        "100%"
       ],
       [
-        "Manual spreadsheet steps",
-        "40",
-        "6"
-      ],
-      [
-        "Data-quality incidents per quarter",
-        "18",
-        "4"
+        "Unused datasets retired",
+        "0",
+        "40"
       ]
     ]
   },
@@ -372,5 +373,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Finance and Underwriting Insight Hub in regulatory reporting\nGoal: Solve this problem for a mid-size UK insurer: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4.\nDeliverable 1: Solution design for the Finance and Underwriting Insight Hub. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Hands-on build for the Finance and Underwriting Insight Hub. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 3: Enterprise integration for the Finance and Underwriting Insight Hub. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: AI agents and workflows for the Finance and Underwriting Insight Hub. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Security and responsible AI for the Finance and Underwriting Insight Hub. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 6: Data and governance for the Finance and Underwriting Insight Hub. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 7: Delivery leadership for the Finance and Underwriting Insight Hub. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 8: Conversational experience for the Finance and Underwriting Insight Hub. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 9: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D8). Automated loads: Source data loaded and checked daily; Agreed metrics: One owner and definition per metric; Quality rules: Failures flagged before reporting; Lineage: Every figure traced to its source. Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Data Pipeline Platform in data delivery\nGoal: Solve this problem for a mid-size UK insurer: Analysts wait days for data because pipelines break silently and fixes are not prioritised. The Data Pipeline Platform supports: One backlog; Standards; Alerts; Usage. Success: Pipeline failures found by users 15 a month → 2 a month; Time from request to data 3 weeks → 5 days; Pipelines with tests and monitoring 20% → 100%; Unused datasets retired 0 → 40.\nDeliverable 1: Solution design for the Data Pipeline Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Hands-on build for the Data Pipeline Platform. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 3: Enterprise integration for the Data Pipeline Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: AI agents and workflows for the Data Pipeline Platform. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Security and responsible AI for the Data Pipeline Platform. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 6: Data and governance for the Data Pipeline Platform. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 7: Delivery leadership for the Data Pipeline Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 8: Conversational experience for the Data Pipeline Platform. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 9: Go-live of the Data Pipeline Platform in data delivery (depends on D1–D8). One backlog: Every request scored on value and effort; Standards: Shared patterns, tests and monitoring for every pipeline; Alerts: Failures flagged to the owner before users notice; Usage: Shows which datasets are used and which can be retired. Acceptance: Pipeline failures found by users 2 a month; Time from request to data 5 days; Pipelines with tests and monitoring 100%; Unused datasets retired 40.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

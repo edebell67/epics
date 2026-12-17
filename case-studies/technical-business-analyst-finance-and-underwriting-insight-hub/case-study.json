@@ -1,0 +1,309 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Finance and Underwriting Insight Hub",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-17T12:04:02.057Z",
+  "slug": "technical-business-analyst-finance-and-underwriting-insight-hub",
+  "title": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+  "role": {
+    "title": "Technical Business Analyst",
+    "employer": "",
+    "location": "London (Contract)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Gather and analyse business requirements with product owners."
+      },
+      {
+        "line": 5,
+        "text": "Translate requirements into user stories and functional specifications."
+      },
+      {
+        "line": 6,
+        "text": "Perform source system analysis, data mapping and source-to-target mapping."
+      },
+      {
+        "line": 7,
+        "text": "Support data validation and reconciliation."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 9,
+        "text": "Insurance and reinsurance (specialty, property and casualty) knowledge."
+      },
+      {
+        "line": 10,
+        "text": "SQL for analysis and mapping, ideally Snowflake."
+      },
+      {
+        "line": 11,
+        "text": "Understanding of lineage, metadata and medallion layers."
+      },
+      {
+        "line": 12,
+        "text": "Data governance, security and compliance knowledge."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A specialty insurance and reinsurance business building a modern data platform."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "A specialty insurance and reinsurance business building a modern data platform",
+    "sector": "Insurance",
+    "problem": [
+      "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets"
+    ],
+    "outcomes": [
+      [
+        "Time to produce returns",
+        "3 weeks",
+        "4 days"
+      ],
+      [
+        "Metrics with an owner and definition",
+        "20%",
+        "95%"
+      ],
+      [
+        "Manual spreadsheet steps",
+        "40",
+        "6"
+      ],
+      [
+        "Data-quality incidents per quarter",
+        "18",
+        "4"
+      ]
+    ],
+    "process": "regulatory reporting"
+  },
+  "company": "A specialty insurance and reinsurance business building a modern data platform",
+  "kase": {
+    "fit": {},
+    "process": "regulatory reporting",
+    "headline": "Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets",
+    "situation": "Finance and underwriting report from spreadsheets with no agreed owner or definition for core metrics, so figures differ between teams.",
+    "current": [
+      [
+        "Data extracted",
+        "From each system by hand"
+      ],
+      [
+        "Spreadsheets combined",
+        "40 files"
+      ],
+      [
+        "Figures reconciled",
+        "Teams disagree on definitions"
+      ],
+      [
+        "Return assembled",
+        "Three weeks"
+      ],
+      [
+        "Queries from regulator",
+        "Hard to trace numbers back"
+      ]
+    ],
+    "role": [
+      [
+        "Automated loads",
+        "Source data loaded and checked daily"
+      ],
+      [
+        "Agreed metrics",
+        "One owner and definition per metric"
+      ],
+      [
+        "Quality rules",
+        "Failures flagged before reporting"
+      ],
+      [
+        "Lineage",
+        "Every figure traced to its source"
+      ]
+    ],
+    "people": "Metric owners approve definitions; finance signs off the return.",
+    "outcomes": [
+      [
+        "Time to produce returns",
+        "3 weeks",
+        "4 days"
+      ],
+      [
+        "Metrics with an owner and definition",
+        "20%",
+        "95%"
+      ],
+      [
+        "Manual spreadsheet steps",
+        "40",
+        "6"
+      ],
+      [
+        "Data-quality incidents per quarter",
+        "18",
+        "4"
+      ]
+    ]
+  },
+  "stack": [
+    "Snowflake",
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [
+    "SQL",
+    "Snowflake"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Gather and analyse business requirements with product owners."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Translate requirements into user stories and functional specifications."
+      },
+      "id": "C2",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Perform source system analysis, data mapping and source-to-target mapping."
+      },
+      "id": "C3",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Support data validation and reconciliation."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Gather and analyse business requirements with product owners.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Translate requirements into user stories and functional specifications.",
+      "where": "05 C2 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Perform source system analysis, data mapping and source-to-target mapping.",
+      "where": "05 C3 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Support data validation and reconciliation.",
+      "where": "05 C4 AI agents and workflows"
+    },
+    {
+      "kind": "Requirement",
+      "line": 9,
+      "text": "Insurance and reinsurance (specialty, property and casualty) knowledge.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "SQL for analysis and mapping, ideally Snowflake.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Understanding of lineage, metadata and medallion layers.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Data governance, security and compliance knowledge.",
+      "where": "05 C3 Data and governance"
+    }
+  ],
+  "experience": [
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Finance and Underwriting Insight Hub in regulatory reporting\nGoal: Solve this problem for a specialty insurance and reinsurance business building a modern data platform: Regulatory returns take three weeks to assemble from 40 unreconciled spreadsheets. The Finance and Underwriting Insight Hub supports: Automated loads; Agreed metrics; Quality rules; Lineage. Success: Time to produce returns 3 weeks → 4 days; Metrics with an owner and definition 20% → 95%; Manual spreadsheet steps 40 → 6; Data-quality incidents per quarter 18 → 4.\nDeliverable 1: Requirements and process redesign for the Finance and Underwriting Insight Hub. Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Conversational experience for the Finance and Underwriting Insight Hub. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Data and governance for the Finance and Underwriting Insight Hub. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 4: AI agents and workflows for the Finance and Underwriting Insight Hub. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Go-live of the Finance and Underwriting Insight Hub in regulatory reporting (depends on D1–D4). Automated loads: Source data loaded and checked daily; Agreed metrics: One owner and definition per metric; Quality rules: Failures flagged before reporting; Lineage: Every figure traced to its source. Acceptance: Time to produce returns 4 days; Metrics with an owner and definition 95%; Manual spreadsheet steps 6; Data-quality incidents per quarter 4.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
