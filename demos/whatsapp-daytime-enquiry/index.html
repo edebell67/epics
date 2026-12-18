@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WhatsApp after a missed call | The Tech Principle</title>
+<style>:root{font:17px/1.55 system-ui,sans-serif;color:#122f29;background:#f1f5f2}*{box-sizing:border-box}body{margin:0}main{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{border-bottom:1px solid #95aba2;padding-bottom:1.25rem}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.02;letter-spacing:-.055em;margin:.4em 0}.tag{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}section{margin-top:1.75rem;background:white;border-radius:1rem;padding:clamp(1rem,4vw,2rem);border:1px solid #d1dfd7}h2{line-height:1.15;margin:.4rem 0}button,select{font:inherit;border-radius:.45rem;padding:.54rem .8rem;border:1px solid #426d5f}button{background:#124c3b;color:white;cursor:pointer;font-weight:bold}select{max-width:100%;background:white;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid #c16c00;outline-offset:3px}blockquote{margin:1rem 0;padding:.7rem 1rem;background:#e6f3ec;border-radius:.55rem}footer{margin-top:1.5rem;font-size:.84rem}</style>
+<main><header><div class="tag">The Tech Principle · interactive example</div><h1>Missed the call.<br>Keep the enquiry.</h1><p>See how a visitor can start a WhatsApp conversation after a missed call during opening hours, and how a member of staff can pick it up.</p><label for="case">Example </label><select id="case"></select></header>
+<section aria-labelledby="scene"><div class="tag" id="step"></div><h2 id="scene" tabindex="-1"></h2><p id="desc"></p><div id="conversation"></div><button id="next"></button></section>
+<footer>Simulation only. No WhatsApp account opens, no messaging data is collected and nothing is sent. It does not detect missed calls, send automated texts or use AI.</footer>
+<noscript>Please enable JavaScript to run this simulation.</noscript></main>
+<script>
+const scenarios={
+'brake-inspection':['Garage · brake inspection','Could someone look at my brakes?','We can help arrange an inspection. What’s your registration, and when can you bring the car in?'],
+'van-service':['Garage · van service','Can I book my van in for a service?','What’s the van registration, and what days suit you? I’ll check the diary.'],
+'plumbing-quote':['Trades · plumbing quote','Could you quote for replacing a kitchen tap?','Could you share your postcode and a photo of the tap? I’ll see what we need for a quote.'],
+'boiler-service':['Trades · boiler service','Can I arrange a routine boiler service?','Please send your postcode and the boiler make, if known. I’ll check appointment availability.'],
+'haircut':['Salon · haircut','Do you have any haircut appointments this week?','What days suit you, and what type of cut are you after? I’ll check the diary.'],
+'colour-consultation':['Salon · colour consultation','Do you offer colour consultations?','Yes. Could you tell me what colour you’d like and what’s on your hair now? I’ll check consultation times.'],
+'haircut-or-colour':['Salon · haircut or colour','Can I book a ladies’ haircut and ask about colour?','Yes. What days suit you? Let me know if you want to discuss colour at the same visit.'],
+'new-colour':['Salon · new colour enquiry','I’m thinking of trying a new colour. Where do I start?','Let’s start with a consultation. Could you tell me your current colour and what you have in mind?'],
+'first-groom':['Dog grooming · first groom','Can I book my dog’s first groom?','What breed, age and approximate size is your dog? I’ll check which appointments suit a first visit.']
+};
+const $=id=>document.getElementById(id), select=$('case'), initial=new URLSearchParams(location.search).get('case');
+for(const [key,[label]] of Object.entries(scenarios)) select.add(new Option(label,key));
+select.value=Object.hasOwn(scenarios,initial)?initial:'brake-inspection';
+let stage=0;
+function show(){
+const [,customer,staff]=scenarios[select.value];
+const titles=['A call goes unanswered','The visitor starts the chat','The team receives the enquiry','A member of staff replies'];
+const descriptions=['It’s 11:20 am. Everyone is busy and the call isn’t answered. The visitor goes to the business website.','On the website, the visitor chooses the WhatsApp button and types a message. A missed call alone doesn’t trigger anything.','The visitor sends the message manually. It appears in the same business WhatsApp inbox the team uses.','When a member of staff is free, they read the message and reply from the same business inbox. No booking is made automatically.'];
+$('step').textContent='Step '+(stage+1)+' of 4';$('scene').textContent=titles[stage];$('desc').textContent=descriptions[stage];
+const convo=$('conversation');convo.replaceChildren();
+for(const [speaker,line] of (stage===3?[['Visitor',customer],['Staff',staff]]:stage>=1?[['Visitor',customer]]:[])){const bubble=document.createElement('blockquote');bubble.textContent=speaker+': '+line;convo.append(bubble);}
+$('next').textContent=['Open WhatsApp from website (demo)','Send message (demo)','Show staff reply','Replay example'][stage];
+}
+$('next').onclick=()=>{stage=(stage+1)%4;show();$('scene').focus();};select.onchange=()=>{stage=0;show();};show();
+</script></html>
