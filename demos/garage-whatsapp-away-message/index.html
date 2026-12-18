@@ -7,37 +7,129 @@
   <title>Garage WhatsApp enquiry demo</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: clamp(18px, 5vw, 64px); background: #f4f7f3; color: #152a21; font: 1rem/1.55 system-ui, sans-serif; }
-    main { max-width: 36rem; margin: auto; }
-    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.5rem); line-height: 1.07; }
-    .panel { margin-top: 1.5rem; padding: clamp(16px, 5vw, 28px); border: 1px solid #cbd9ce; border-radius: 16px; background: white; }
-    button { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 8px; background: #126343; color: white; font: inherit; font-weight: 650; cursor: pointer; }
-    button:focus-visible { outline: 3px solid #152a21; outline-offset: 3px; }
-    .bubble { max-width: 92%; padding: 10px 14px; border-radius: 12px; background: #edf2ed; }
+    body { margin: 0; padding: clamp(16px, 5vw, 56px); background: #f4f7f3; color: #152a21; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 48rem; margin: auto; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 3.4rem); line-height: 1.08; }
+    h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    h3 { margin: 0 0 4px; font-size: 1rem; }
+    p { margin: 0 0 12px; }
+    .intro { margin-top: 12px; }
+    .comparison { display: grid; gap: 10px; margin: 20px 0; }
+    .comparison div, .panel { padding: clamp(14px, 4vw, 24px); border: 1px solid #cbd9ce; border-radius: 14px; background: white; }
+    .comparison p, .bubble p { margin: 0; }
+    .comparison .with { background: #e6f3e9; }
+    .panel { margin-top: 14px; }
+    .chat { padding: 0; list-style: none; }
+    .chat li:not([hidden]) { display: flow-root; }
+    .milestone { color: #42574c; font-size: .88rem; font-weight: 650; margin: 12px 0 6px; }
+    .bubble { width: fit-content; max-width: min(94%, 31rem); margin-bottom: 8px; padding: 10px 13px; border-radius: 12px; background: #edf2ed; overflow-wrap: anywhere; }
     .customer { margin-left: auto; background: #d9efdf; }
-    small { display: block; margin-top: 1rem; color: #42574c; }
+    .sender { display: block; margin-bottom: 2px; font-size: .82rem; font-weight: 700; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    button { min-height: 46px; padding: 8px 14px; border: 1px solid #126343; border-radius: 8px; background: #126343; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button.secondary { background: white; color: #126343; }
+    button:focus-visible { outline: 3px solid #152a21; outline-offset: 3px; }
+    small { display: block; color: #42574c; }
+    ul { padding-left: 1.25rem; }
+    @media (min-width: 40rem) { .comparison { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>When a customer messages after closing</h1>
-    <p>Try a sample garage enquiry to see what a WhatsApp Business away message can do.</p>
-    <section class="panel" aria-label="Example WhatsApp conversation">
-      <button type="button" id="try" aria-controls="conversation" aria-expanded="false">Try a WhatsApp enquiry</button>
-      <div id="conversation" hidden>
-        <p class="bubble customer"><strong>Customer</strong><br>Hi, could I get a quote for replacing my front brake pads?</p>
-        <p class="bubble"><strong>Garage · automatic away message</strong><br>Thanks for getting in touch. We’re closed right now and will reply when we reopen. If you have a photo or more details about the job, you can send them here.</p>
+    <h1>Turn an after-hours enquiry into a job you can follow up</h1>
+    <p class="intro">Follow one customer from the WhatsApp button on your website to a booking confirmed by your team the next morning.</p>
+
+    <section class="comparison" aria-label="What changes for the garage">
+      <div>
+        <h2>Without WhatsApp</h2>
+        <p>If the caller hangs up without leaving a message, you have no job details to act on, and they may try another garage.</p>
       </div>
-      <small>This simulation uses sample messages and sends nothing.</small>
+      <div class="with">
+        <h2>With WhatsApp</h2>
+        <p>The customer gets an acknowledgement and can leave vehicle details, symptoms, a photo and availability. Your team can pick up the same chat when you open.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="walkthrough">
+      <h2 id="walkthrough">Try the enquiry</h2>
+      <small>Illustrative conversation. The demo sends nothing.</small>
+      <ol class="chat" id="conversation" aria-live="polite">
+        <li>
+          <p class="milestone">1 · After closing · The customer taps WhatsApp on the garage website</p>
+          <div class="bubble customer"><span class="sender">Customer · 19:42</span><p>Hi, my Golf makes a scraping noise when I brake. Could you take a look?</p></div>
+        </li>
+        <li hidden>
+          <p class="milestone">2 · The WhatsApp Business app acknowledges the message</p>
+          <div class="bubble"><span class="sender">Automatic away message · 19:42</span><p>Thanks for messaging. We’re closed now and will reply when we reopen. If it helps, leave your name, vehicle make and model, what you’ve noticed and when you can bring it in. You can attach a photo if it’s safe to take one.</p></div>
+        </li>
+        <li hidden>
+          <p class="milestone">3 · The customer leaves the details in the same chat</p>
+          <div class="bubble customer"><span class="sender">Customer · 19:44</span><p>I’m Sam. It’s a 2017 VW Golf. It started yesterday and sounds like it’s coming from the front left.</p></div>
+          <div class="bubble customer"><span class="sender">Customer · 19:45</span><p>Here’s a photo of the front wheel. I can drop it off tomorrow morning or Friday.</p><small>Sample photo attachment</small></div>
+        </li>
+        <li hidden>
+          <p class="milestone">4 · The next morning · The garage opens the chat and replies</p>
+          <div class="bubble"><span class="sender">Garage team · 08:12</span><p>Morning Sam. Thanks for the details and photo. We can inspect it at 9 tomorrow and call you with a quote before any repair. Does that work?</p></div>
+        </li>
+        <li hidden>
+          <p class="milestone">5 · The customer accepts and the garage confirms</p>
+          <div class="bubble customer"><span class="sender">Customer · 08:16</span><p>Yes, 9 tomorrow works. Thanks.</p></div>
+          <div class="bubble"><span class="sender">Garage team · 08:18</span><p>Booked for 9 tomorrow for a brake inspection. We’ll speak to you before carrying out any repairs.</p></div>
+        </li>
+      </ol>
+      <div class="actions">
+        <button type="button" id="next" aria-controls="conversation">Show automatic reply</button>
+        <button type="button" class="secondary" id="show-all" aria-controls="conversation">Show full conversation</button>
+        <button type="button" class="secondary" id="reset" aria-controls="conversation" hidden>Start again</button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="owner-view">
+      <h2 id="owner-view">What you see when you open WhatsApp Business</h2>
+      <p>The enquiry is in your business inbox. In this example, the chat already contains:</p>
+      <ul>
+        <li><strong>Customer:</strong> Sam and their WhatsApp contact.</li>
+        <li><strong>Vehicle and problem:</strong> 2017 VW Golf, scraping under braking since yesterday.</li>
+        <li><strong>Attachment and availability:</strong> wheel photo, with two possible drop-off days.</li>
+      </ul>
+      <p>Your team reads the thread, replies and confirms the booking using your usual process. The app's away message asks for the details, and the customer’s answers stay in the chat.</p>
     </section>
   </main>
   <script>
-    const button = document.querySelector('#try');
-    const conversation = document.querySelector('#conversation');
-    button.addEventListener('click', () => {
-      conversation.hidden = !conversation.hidden;
-      button.setAttribute('aria-expanded', String(!conversation.hidden));
-      button.textContent = conversation.hidden ? 'Try a WhatsApp enquiry' : 'Reset demo';
+    const steps = [...document.querySelectorAll('#conversation > li')];
+    const next = document.querySelector('#next');
+    const showAll = document.querySelector('#show-all');
+    const reset = document.querySelector('#reset');
+    const labels = [
+      'Show automatic reply',
+      'Show what the customer sends',
+      'Show the garage’s morning reply',
+      'Show booking confirmation'
+    ];
+    let visibleSteps = 1;
+
+    function render() {
+      steps.forEach((step, index) => { step.hidden = index >= visibleSteps; });
+      const complete = visibleSteps === steps.length;
+      next.hidden = complete;
+      showAll.hidden = complete;
+      reset.hidden = visibleSteps === 1;
+      if (!complete) next.textContent = labels[visibleSteps - 1];
+    }
+
+    next.addEventListener('click', () => {
+      visibleSteps += 1;
+      render();
+      if (next.hidden) reset.focus();
+    });
+    showAll.addEventListener('click', () => {
+      visibleSteps = steps.length;
+      render();
+      reset.focus();
+    });
+    reset.addEventListener('click', () => {
+      visibleSteps = 1;
+      render();
+      next.focus();
     });
   </script>
 </body>
