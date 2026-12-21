@@ -125,6 +125,11 @@ section.block h2{font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.03em;marg
 .cta .request-form input{font:inherit;border:1px solid #9fb6ad;border-radius:.5rem;padding:.7rem;width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#073b2b}
 .cta .request-submit{background:var(--wa);color:#073b2b;font:inherit;font-weight:800;border:0;border-radius:.6rem;padding:.8rem 1.1rem;cursor:pointer;justify-self:start}
 .cta .request-submit:disabled{opacity:.65;cursor:wait}
+.cta #setupForm[hidden],.cta #setupDone[hidden],.cta #setupFallback[hidden]{display:none!important}
+.cta .request-done{max-width:48rem;border:1px solid #6baf93;background:#21493e;padding:1.25rem;border-radius:.8rem;display:grid;gap:.7rem}
+.cta .request-done h3{margin:0;font-size:1.3rem;color:#d4ffe3}
+.cta .request-done p{overflow-wrap:anywhere}
+.cta .request-done button{justify-self:start;font:inherit;border:1px solid #b9dbc9;color:#fff;background:transparent;padding:.55rem .85rem;border-radius:.5rem;cursor:pointer}
 .cta .request-status{font-size:.95rem;line-height:1.45;color:#fff}
 .cta .request-submit:focus-visible,.cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta .request-note{font-size:.82rem;line-height:1.45;opacity:.95}
@@ -220,7 +225,13 @@ footer{margin-top:2rem;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <button class="request-submit" type="submit" id="setupSubmit">Request setup</button>
     <p id="setupStatus" role="status" aria-live="polite" class="request-status" hidden></p>
   </form>
-  <div class="actions">
+  <section id="setupDone" class="request-done" hidden aria-labelledby="setupDoneTitle">
+    <h3 id="setupDoneTitle" tabindex="-1">Request received</h3>
+    <p>Thank you. Your enquiry was accepted. We will contact you at <strong id="setupReply"></strong>.</p>
+    <p>No further action is needed. Nothing has been charged.</p>
+    <button type="button" id="setupAnother">Send another enquiry</button>
+  </section>
+  <div class="actions" id="setupFallback">
     <span class="addr">Prefer email?</span>
     <a class="fallback" id="ctaGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edward.bell%40thetechprinciple.com&amp;su=WhatsApp%20enquiry%20button" target="_blank" rel="noopener">Open Gmail</a>
     <a class="fallback" id="ctaMail" href="mailto:edward.bell@thetechprinciple.com?subject=WhatsApp%20enquiry%20button&amp;body=Hi%20Edward%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20%C2%A3195%20one-off%20WhatsApp%20setup%20for%20my%20business.%20Please%20send%20me%20the%20next%20steps.%0D%0A%0D%0AThanks">Use email app</a>
@@ -404,12 +415,25 @@ async function sendSetupRequest(ev){
   if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Not confirmed');
   setupSent=true;setupStatus.textContent='Thank you. Your setup request was accepted. We will reply to your email address.';
   setupSubmit.textContent='Request sent';
+  $('setupReply').textContent=data.email;
+  setupForm.hidden=true;$('setupFallback').hidden=true;$('setupDone').hidden=false;
+  $('setupDoneTitle').focus();
  }catch(err){
   setupStatus.textContent='We could not confirm delivery. Your request may already have been received. You can use the email links below if needed.';
   setupSubmit.textContent='Request setup again';setupSubmit.disabled=false;
  }finally{clearTimeout(limit);clearTimeout(slow);setupBusy=false;}
 }
 setupForm.addEventListener('submit',sendSetupRequest);
+function resetSetupRequest(){
+ if(setupBusy||!setupSent)return;
+ setupSent=false;setupForm.reset();$('setupBiz').value=named()||'';
+ $('setupCase').value=select.value;
+ setupSubmit.textContent='Request setup';setupSubmit.disabled=false;
+ setupStatus.hidden=true;setupStatus.textContent='';
+ $('setupDone').hidden=true;$('setupReply').textContent='';
+ setupForm.hidden=false;$('setupFallback').hidden=false;$('setupBiz').focus();
+}
+$('setupAnother').addEventListener('click',resetSetupRequest);
 </script>
 </body>
 </html>
