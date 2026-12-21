@@ -124,6 +124,8 @@ section.block h2{font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.03em;marg
 .cta .request-form label{display:grid;gap:.3rem;font-weight:650;font-size:.95rem}
 .cta .request-form input{font:inherit;border:1px solid #9fb6ad;border-radius:.5rem;padding:.7rem;width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#073b2b}
 .cta .request-submit{background:var(--wa);color:#073b2b;font:inherit;font-weight:800;border:0;border-radius:.6rem;padding:.8rem 1.1rem;cursor:pointer;justify-self:start}
+.cta .request-submit:disabled{opacity:.65;cursor:wait}
+.cta .request-status{font-size:.95rem;line-height:1.45;color:#fff}
 .cta .request-submit:focus-visible,.cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta .request-note{font-size:.82rem;line-height:1.45;opacity:.95}
 .cta .request-note a,.cta .fallback{color:#fff;text-underline-offset:3px}
@@ -215,7 +217,8 @@ footer{margin-top:2rem;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <input type="hidden" name="demo_case" id="setupCase" value="">
     <div hidden aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
     <p class="request-note">Your details are sent via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a> to The Tech Principle so we can reply about setup. No payment or commitment is made here.</p>
-    <button class="request-submit" type="submit">Request setup</button>
+    <button class="request-submit" type="submit" id="setupSubmit">Request setup</button>
+    <p id="setupStatus" role="status" aria-live="polite" class="request-status" hidden></p>
   </form>
   <div class="actions">
     <span class="addr">Prefer email?</span>
@@ -363,7 +366,7 @@ function render(){
  $('ctaMail').href=`mailto:edward.bell@thetechprinciple.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
  $('ctaGmail').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:'edward.bell@thetechprinciple.com',su:emailSubject,body:emailBody});
  if(!$('setupBiz').value && emailName) $('setupBiz').value=emailName;
- $('setupCase').value=new URLSearchParams(location.search).get('case')||'';
+ $('setupCase').value=select.value;
  $('priceNote').hidden=!!n;
  document.title=n?`${n}: missed the call? Keep the enquiry`:'Missed the call? Keep the enquiry | The Tech Principle';
 }
@@ -377,6 +380,36 @@ function syncUrl(){const p=new URLSearchParams();p.set('case',select.value);if(n
 select.onchange=()=>{stopPlay();syncUrl();go(0);};
 bizIn.oninput=()=>{syncUrl();render();};
 go(0);
+const setupForm=$('setupForm'),setupSubmit=$('setupSubmit'),setupStatus=$('setupStatus');
+let setupBusy=false,setupSent=false;
+async function sendSetupRequest(ev){
+ ev.preventDefault();
+ if(setupBusy||setupSent||!setupForm.reportValidity())return;
+ const data=Object.fromEntries(new FormData(setupForm));
+ if(data._honey)return;
+ data.business=data.business.trim();
+ if(!data.business){$('setupBiz').focus();return;}
+ data._subject='WhatsApp setup enquiry - '+data.business.replace(/[\r\n]+/g,' ');
+ setupBusy=true;setupSubmit.disabled=true;setupStatus.hidden=false;
+ setupSubmit.textContent='Sending...';setupStatus.textContent='Sending your setup request. Please wait.';
+ const controller=new AbortController();
+ const limit=setTimeout(()=>controller.abort(),90000);
+ const slow=setTimeout(()=>{setupStatus.textContent='Still sending. Please leave this page open.';},10000);
+ try{
+  const response=await fetch(setupForm.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify(data),signal:controller.signal
+  });
+  const result=await response.json();
+  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Not confirmed');
+  setupSent=true;setupStatus.textContent='Thank you. Your setup request was accepted. We will reply to your email address.';
+  setupSubmit.textContent='Request sent';
+ }catch(err){
+  setupStatus.textContent='We could not confirm delivery. Your request may already have been received. You can use the email links below if needed.';
+  setupSubmit.textContent='Request setup again';setupSubmit.disabled=false;
+ }finally{clearTimeout(limit);clearTimeout(slow);setupBusy=false;}
+}
+setupForm.addEventListener('submit',sendSetupRequest);
 </script>
 </body>
 </html>
