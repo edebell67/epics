@@ -1,0 +1,309 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Data and AI Foundation",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-21T00:35:25.942Z",
+  "slug": "ai-practice-solutions-lead-data-and-ai-foundation",
+  "title": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+  "role": {
+    "title": "AI Practice Solutions Lead",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Engage senior client stakeholders, including CTOs, on AI strategy and transformation."
+      },
+      {
+        "line": 5,
+        "text": "Gather requirements and design solutions with technical teams."
+      },
+      {
+        "line": 6,
+        "text": "Architect and deploy AI solutions at scale across cloud and hyperscalers, with governance."
+      },
+      {
+        "line": 7,
+        "text": "Lead and guide AI consultants across client projects."
+      },
+      {
+        "line": 8,
+        "text": "Support client conversations from strategy through design and implementation."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Solution architecture for AI at scale."
+      },
+      {
+        "line": 11,
+        "text": "Client-facing consulting leadership."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A consultancy building an AI practice for clients across sectors."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "A mid-size UK insurer",
+    "sector": "Insurance",
+    "problem": [
+      "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven"
+    ],
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ],
+    "process": "AI proof-of-value"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "product": "Data and AI Foundation",
+    "process": "AI proof-of-value",
+    "headline": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+    "situation": "Enterprise customers start AI pilots on top of scattered data. Without a clear success measure or a production path, most pilots end at the demo.",
+    "current": [
+      [
+        "Interest in AI",
+        "No agreed use case"
+      ],
+      [
+        "Proof of concept",
+        "Built on a data extract"
+      ],
+      [
+        "Demo",
+        "Impressive but not measured"
+      ],
+      [
+        "Business case",
+        "Written afterwards, weak"
+      ],
+      [
+        "Production",
+        "Rarely reached"
+      ]
+    ],
+    "role": [
+      [
+        "Discovery",
+        "Workshops pick one use case with a measurable outcome"
+      ],
+      [
+        "Data readiness",
+        "Checks the data and builds a governed pipeline"
+      ],
+      [
+        "Proof of value",
+        "RAG or ML solution measured against the baseline"
+      ],
+      [
+        "Path to production",
+        "Architecture, costs and TCO agreed before scaling"
+      ]
+    ],
+    "people": "The customer's sponsor approves the success measure and the decision to scale.",
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Engage senior client stakeholders, including CTOs, on AI strategy and transformation."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Gather requirements and design solutions with technical teams."
+      },
+      "id": "C2",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Architect and deploy AI solutions at scale across cloud and hyperscalers, with governance."
+      },
+      "id": "C3",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Lead and guide AI consultants across client projects."
+      },
+      "id": "C4",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Support client conversations from strategy through design and implementation."
+      },
+      "id": "C5",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Engage senior client stakeholders, including CTOs, on AI strategy and transformation.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Gather requirements and design solutions with technical teams.",
+      "where": "05 C2 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Architect and deploy AI solutions at scale across cloud and hyperscalers, with governance.",
+      "where": "05 C3 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Lead and guide AI consultants across client projects.",
+      "where": "05 C4 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Support client conversations from strategy through design and implementation.",
+      "where": "05 C5 Conversational experience"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Solution architecture for AI at scale.",
+      "where": "05 C2 Solution design · 05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Client-facing consulting leadership.",
+      "where": "06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Machine learning and AI: 4 years",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered",
+    "Azure and cloud platforms: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Data and AI Foundation in AI proof-of-value\nGoal: Solve this problem for a mid-size UK insurer: Customers' AI proofs of concept stall because their data is not ready and the value case is never proven. The Data and AI Foundation supports: Discovery; Data readiness; Proof of value; Path to production. Success: Pilots reaching production 15% → 60%; Time to proof of value 4 months → 6 weeks; Pilots with a measured baseline 20% → 100%; Deals converted after proof of value 25% → 55%.\nDeliverable 1: Requirements and process redesign for the Data and AI Foundation. Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Solution design for the Data and AI Foundation. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 3: Enterprise integration for the Data and AI Foundation. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Delivery leadership for the Data and AI Foundation. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 5: Conversational experience for the Data and AI Foundation. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: Go-live of the Data and AI Foundation in AI proof-of-value (depends on D1–D5). Discovery: Workshops pick one use case with a measurable outcome; Data readiness: Checks the data and builds a governed pipeline; Proof of value: RAG or ML solution measured against the baseline; Path to production: Architecture, costs and TCO agreed before scaling. Acceptance: Pilots reaching production 60%; Time to proof of value 6 weeks; Pilots with a measured baseline 100%; Deals converted after proof of value 55%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

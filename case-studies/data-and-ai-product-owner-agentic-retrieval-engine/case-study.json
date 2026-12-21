@@ -1,0 +1,298 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Agentic Retrieval Engine",
+    "what": "One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited",
+    "journey": [
+      "Content from document stores, wikis and email is indexed",
+      "Each item is classified, given an owner and a retention rule",
+      "Staff ask questions in plain English",
+      "Answers cite sources the user is permitted to see",
+      "Gaps and stale content go back to content owners"
+    ],
+    "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
+  },
+  "generated": "2026-12-21T00:35:11.869Z",
+  "slug": "data-and-ai-product-owner-agentic-retrieval-engine",
+  "title": "Users stop trusting the AI retrieval product because answer quality is never measured",
+  "role": {
+    "title": "Data & AI Product Owner",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the product roadmap for data and AI solutions, aligned with business objectives and technology strategy."
+      },
+      {
+        "line": 5,
+        "text": "Lead end-to-end delivery of AI initiatives, including generative AI, from scoping and MVP to production."
+      },
+      {
+        "line": 6,
+        "text": "Work with senior stakeholders to identify business challenges, define high-value use cases and translate requirements into product solutions."
+      },
+      {
+        "line": 7,
+        "text": "Manage product backlogs, sprint planning and prioritisation with technical teams."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 9,
+        "text": "Product ownership, product management or business analysis in data or AI environments."
+      },
+      {
+        "line": 10,
+        "text": "Understanding of AI, machine learning and generative AI, and of data platforms and pipelines."
+      },
+      {
+        "line": 11,
+        "text": "Agile delivery with Jira and Confluence."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A London organisation delivering data and generative AI products for the business."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "documents",
+    "client": "A London organisation delivering data and generative AI products for the business",
+    "sector": "Banking",
+    "problem": [
+      "Users stop trusting the AI retrieval product because answer quality is never measured"
+    ],
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ],
+    "process": "research and answer retrieval"
+  },
+  "company": "A London organisation delivering data and generative AI products for the business",
+  "kase": {
+    "fit": {},
+    "product": "Agentic Retrieval Engine",
+    "process": "research and answer retrieval",
+    "headline": "Users stop trusting the AI retrieval product because answer quality is never measured",
+    "situation": "A global organisation runs an AI product that searches its own content and answers questions for professional users. New sources and tools are added often, but there is no shared way to measure answer quality, so regressions reach users first.",
+    "current": [
+      [
+        "User asks a question",
+        "Single retrieval pass over all sources"
+      ],
+      [
+        "Answer generated",
+        "Citations sometimes missing or wrong"
+      ],
+      [
+        "New source or tool added",
+        "Tested by spot checks"
+      ],
+      [
+        "Release",
+        "No quality gate"
+      ],
+      [
+        "Feedback",
+        "Complaints arrive after users lose trust"
+      ]
+    ],
+    "role": [
+      [
+        "Plan the search",
+        "An agent breaks the question down and chooses which sources and tools to use"
+      ],
+      [
+        "Retrieve and cite",
+        "Every claim in the answer links to its source passage"
+      ],
+      [
+        "Evaluate",
+        "A scored test set runs before every release, with quality thresholds"
+      ],
+      [
+        "Monitor",
+        "Live quality, cost and latency tracked per source and tool"
+      ]
+    ],
+    "people": "Product owns the quality thresholds; content owners approve new sources; users rate answers.",
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ]
+  },
+  "stack": [
+    "GCP",
+    "Vertex AI",
+    "Document AI",
+    "BigQuery",
+    "Collibra",
+    "SharePoint APIs",
+    "Python"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the product roadmap for data and AI solutions, aligned with business objectives and technology strategy."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Lead end-to-end delivery of AI initiatives, including generative AI, from scoping and MVP to production."
+      },
+      "id": "C2",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with senior stakeholders to identify business challenges, define high-value use cases and translate requirements into product solutions."
+      },
+      "id": "C3",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Manage product backlogs, sprint planning and prioritisation with technical teams."
+      },
+      "id": "C4",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the product roadmap for data and AI solutions, aligned with business objectives and technology strategy.",
+      "where": "05 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Lead end-to-end delivery of AI initiatives, including generative AI, from scoping and MVP to production.",
+      "where": "05 C2 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with senior stakeholders to identify business challenges, define high-value use cases and translate requirements into product solutions.",
+      "where": "05 C3 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Manage product backlogs, sprint planning and prioritisation with technical teams.",
+      "where": "05 C4 Conversational experience"
+    },
+    {
+      "kind": "Requirement",
+      "line": 9,
+      "text": "Product ownership, product management or business analysis in data or AI environments.",
+      "where": "05 C3 Requirements and process redesign · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Understanding of AI, machine learning and generative AI, and of data platforms and pipelines.",
+      "where": "09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Agile delivery with Jira and Confluence.",
+      "where": "06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Machine learning and AI: 4 years",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Agentic Retrieval Engine in research and answer retrieval\nGoal: Solve this problem for a London organisation delivering data and generative AI products for the business: Users stop trusting the AI retrieval product because answer quality is never measured. The Agentic Retrieval Engine supports: Plan the search; Retrieve and cite; Evaluate; Monitor. Success: Answers with correct citations 78% → 97%; Quality regressions reaching users 6 a quarter → 0–1 a quarter; Time to add a new source safely 6 weeks → 1 week; Weekly active users 100% → 145%.\nDeliverable 1: Solution design for the Agentic Retrieval Engine. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Delivery leadership for the Agentic Retrieval Engine. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Requirements and process redesign for the Agentic Retrieval Engine. Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: Conversational experience for the Agentic Retrieval Engine. One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: Go-live of the Agentic Retrieval Engine in research and answer retrieval (depends on D1–D4). Plan the search: An agent breaks the question down and chooses which sources and tools to use; Retrieve and cite: Every claim in the answer links to its source passage; Evaluate: A scored test set runs before every release, with quality thresholds; Monitor: Live quality, cost and latency tracked per source and tool. Acceptance: Answers with correct citations 97%; Quality regressions reaching users 0–1 a quarter; Time to add a new source safely 1 week; Weekly active users 145%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
