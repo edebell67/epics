@@ -195,7 +195,7 @@ footer{margin-top:2rem;font-size:.82rem;color:var(--muted);border-top:1px solid 
   <h2 id="ctaHead">Want this on your website?</h2>
   <div class="offer"><b>£195 one-off setup, no monthly fee.</b><br>We add the WhatsApp button and message template to your website, connect your team to one business inbox, and test it end to end.</div>
   <div class="actions">
-    <a class="btn-wa" id="ctaMail" href="mailto:edward.bell@thetechprinciple.com">Email Edward →</a>
+    <a class="btn-wa" id="ctaMail" href="mailto:edward.bell@thetechprinciple.com?subject=WhatsApp%20enquiry%20button&amp;body=Hi%20Edward%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20%C2%A3195%20one-off%20WhatsApp%20setup%20for%20my%20business.%20Please%20send%20me%20the%20next%20steps.%0D%0A%0D%0AThanks">Request setup by email →</a>
     <span class="addr">edward.bell@thetechprinciple.com</span>
   </div>
 </section>
@@ -332,7 +332,9 @@ function render(){
  $('forLine').hidden=!n;$('forLine').textContent=n?`Illustrative demo prepared for ${n}`:'';
  $('whyHead').textContent=`A missed call to ${b} could still turn into a booking.`;
  $('ctaHead').textContent=n?`Want this on the ${n} website?`:'Want this on your website?';
- $('ctaMail').href=`mailto:edward.bell@thetechprinciple.com?subject=${encodeURIComponent('WhatsApp enquiry button'+(n?' for '+n:''))}`;
+ const emailName=n?n.replace(/[\r\n]+/g,' ').trim():'';
+ const emailBody=`Hi Edward,\r\n\r\nI'm interested in the £195 one-off WhatsApp setup for ${emailName||'my business'}. Please send me the next steps.\r\n\r\nThanks`;
+ $('ctaMail').href=`mailto:edward.bell@thetechprinciple.com?subject=${encodeURIComponent('WhatsApp enquiry button'+(emailName?' for '+emailName:''))}&body=${encodeURIComponent(emailBody)}`;
  $('priceNote').hidden=!!n;
  document.title=n?`${n}: missed the call? Keep the enquiry`:'Missed the call? Keep the enquiry | The Tech Principle';
 }
