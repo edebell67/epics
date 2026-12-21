@@ -119,6 +119,16 @@ section.block h2{font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.03em;marg
 .cta .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
 .cta a.btn-wa{background:var(--wa);color:#073b2b;text-decoration:none;font-weight:800;border-radius:.6rem;padding:.7rem 1.1rem}
 .cta .addr{font-size:.9rem;opacity:.85}
+.cta .request-form{max-width:48rem;display:grid;gap:.8rem;margin:.5rem 0}
+.cta .request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.cta .request-form label{display:grid;gap:.3rem;font-weight:650;font-size:.95rem}
+.cta .request-form input{font:inherit;border:1px solid #9fb6ad;border-radius:.5rem;padding:.7rem;width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#073b2b}
+.cta .request-submit{background:var(--wa);color:#073b2b;font:inherit;font-weight:800;border:0;border-radius:.6rem;padding:.8rem 1.1rem;cursor:pointer;justify-self:start}
+.cta .request-submit:focus-visible,.cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta .request-note{font-size:.82rem;line-height:1.45;opacity:.95}
+.cta .request-note a,.cta .fallback{color:#fff;text-underline-offset:3px}
+@media(max-width:560px){.cta .request-fields{grid-template-columns:1fr}.cta .request-submit{width:100%}}
+
 footer{margin-top:2rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -194,13 +204,28 @@ footer{margin-top:2rem;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <section class="cta" aria-labelledby="ctaHead">
   <h2 id="ctaHead">Want this on your website?</h2>
   <div class="offer"><b>£195 one-off setup, no monthly fee.</b><br>We add the WhatsApp button and message template to your website, connect your team to one business inbox, and test it end to end.</div>
+  <form class="request-form" id="setupForm" action="https://formsubmit.co/5db15983c21227d367013a9914f823ae" method="POST">
+    <div class="request-fields">
+      <label>Business name<input id="setupBiz" name="business" type="text" autocomplete="organization" maxlength="150" required placeholder="Your business name"></label>
+      <label>Reply email<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@yourbusiness.co.uk"></label>
+    </div>
+    <input type="hidden" name="_subject" value="WhatsApp setup enquiry - The Tech Principle">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="request" value="Interested in the one-off WhatsApp setup. Please send next steps.">
+    <input type="hidden" name="demo_case" id="setupCase" value="">
+    <div hidden aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <p class="request-note">Your details are sent via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a> to The Tech Principle so we can reply about setup. No payment or commitment is made here.</p>
+    <button class="request-submit" type="submit">Request setup</button>
+  </form>
   <div class="actions">
-    <a class="btn-wa" id="ctaMail" href="mailto:edward.bell@thetechprinciple.com?subject=WhatsApp%20enquiry%20button&amp;body=Hi%20Edward%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20%C2%A3195%20one-off%20WhatsApp%20setup%20for%20my%20business.%20Please%20send%20me%20the%20next%20steps.%0D%0A%0D%0AThanks">Request setup by email →</a>
+    <span class="addr">Prefer email?</span>
+    <a class="fallback" id="ctaGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edward.bell%40thetechprinciple.com&amp;su=WhatsApp%20enquiry%20button" target="_blank" rel="noopener">Open Gmail</a>
+    <a class="fallback" id="ctaMail" href="mailto:edward.bell@thetechprinciple.com?subject=WhatsApp%20enquiry%20button&amp;body=Hi%20Edward%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20%C2%A3195%20one-off%20WhatsApp%20setup%20for%20my%20business.%20Please%20send%20me%20the%20next%20steps.%0D%0A%0D%0AThanks">Use email app</a>
     <span class="addr">edward.bell@thetechprinciple.com</span>
   </div>
 </section>
 
-<footer><span id="priceNote">Prices shown are examples only. </span>Interactive example only. No WhatsApp account opens, no data is collected and nothing is sent. The setup shown does not detect missed calls, send automatic texts or use AI: the customer starts the chat from your website and a member of staff replies. WhatsApp is a trademark of Meta; this page is not affiliated with Meta. The website, staff, customer, prices, appointment dates, availability and response times are fictional examples, even when a business name is supplied.</footer>
+<footer><span id="priceNote">Prices shown are examples only. </span>The interactive example does not open WhatsApp, collect data or send messages. The optional setup request above is a real enquiry. The setup shown does not detect missed calls, send automatic texts or use AI: the customer starts the chat from your website and a member of staff replies. WhatsApp is a trademark of Meta; this page is not affiliated with Meta. The website, staff, customer, prices, appointment dates, availability and response times are fictional examples, even when a business name is supplied.</footer>
 </div>
 
 <script>
@@ -334,7 +359,11 @@ function render(){
  $('ctaHead').textContent=n?`Want this on the ${n} website?`:'Want this on your website?';
  const emailName=n?n.replace(/[\r\n]+/g,' ').trim():'';
  const emailBody=`Hi Edward,\r\n\r\nI'm interested in the £195 one-off WhatsApp setup for ${emailName||'my business'}. Please send me the next steps.\r\n\r\nThanks`;
- $('ctaMail').href=`mailto:edward.bell@thetechprinciple.com?subject=${encodeURIComponent('WhatsApp enquiry button'+(emailName?' for '+emailName:''))}&body=${encodeURIComponent(emailBody)}`;
+ const emailSubject='WhatsApp enquiry button'+(emailName?' for '+emailName:'');
+ $('ctaMail').href=`mailto:edward.bell@thetechprinciple.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+ $('ctaGmail').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:'edward.bell@thetechprinciple.com',su:emailSubject,body:emailBody});
+ if(!$('setupBiz').value && emailName) $('setupBiz').value=emailName;
+ $('setupCase').value=new URLSearchParams(location.search).get('case')||'';
  $('priceNote').hidden=!!n;
  document.title=n?`${n}: missed the call? Keep the enquiry`:'Missed the call? Keep the enquiry | The Tech Principle';
 }
