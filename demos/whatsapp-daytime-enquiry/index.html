@@ -14,7 +14,11 @@ const scenarios={
 'colour-consultation':['Salon · colour consultation','Do you offer colour consultations?','Yes. Could you tell me what colour you’d like and what’s on your hair now? I’ll check consultation times.'],
 'haircut-or-colour':['Salon · haircut or colour','Can I book a ladies’ haircut and ask about colour?','Yes. What days suit you? Let me know if you want to discuss colour at the same visit.'],
 'new-colour':['Salon · new colour enquiry','I’m thinking of trying a new colour. Where do I start?','Let’s start with a consultation. Could you tell me your current colour and what you have in mind?'],
-'first-groom':['Dog grooming · first groom','Can I book my dog’s first groom?','What breed, age and approximate size is your dog? I’ll check which appointments suit a first visit.']
+'first-groom':['Dog grooming · first groom','Can I book my dog’s first groom?','What breed, age and approximate size is your dog? I’ll check which appointments suit a first visit.'],
+"nail-appointment":["Beauty · nail appointment","Hi, I’m Alex. Could I book a gel manicure? Tuesday or Thursday afternoon would suit me.","Thanks, Alex. I’ll check those times. Do you need existing gel removed as well?"],
+"massage-appointment":["Beauty · massage appointment","Hi, I’m Alex. Could I arrange a relaxing back and shoulder massage next week? I’m free Tuesday or Friday.","Thanks, Alex. I’ll check our appointment times and confirm what we can offer."],
+"first-waxing":["Beauty · first waxing enquiry","Hi, I’m Alex. I’d like to ask about my first waxing appointment. Do you have time Wednesday or Friday?","Thanks, Alex. I can explain the treatment and preparation, then check the diary and confirm a suitable time."],
+"chimney-sweep":["Trades · chimney sweep","Hi, I’m Alex. Could I arrange a chimney sweep? I’m free Tuesday or Thursday. It’s a wood-burning stove.","Thanks, Alex. Could you share your postcode and whether there are any access restrictions? I’ll check our route and confirm availability."]
 };
 const $=id=>document.getElementById(id), select=$('case'), initial=new URLSearchParams(location.search).get('case');
 for(const [key,[label]] of Object.entries(scenarios)) select.add(new Option(label,key));
