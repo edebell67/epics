@@ -1,0 +1,305 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Governed Knowledge Assistant",
+    "what": "One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited",
+    "journey": [
+      "Content from document stores, wikis and email is indexed",
+      "Each item is classified, given an owner and a retention rule",
+      "Staff ask questions in plain English",
+      "Answers cite sources the user is permitted to see",
+      "Gaps and stale content go back to content owners"
+    ],
+    "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
+  },
+  "generated": "2026-12-22T03:55:44.911Z",
+  "slug": "business-analyst-governed-knowledge-assistant",
+  "title": "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one",
+  "role": {
+    "title": "Business Analyst",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Translate business requirements into technical specifications."
+      },
+      {
+        "line": 5,
+        "text": "Constructively challenge requirements so they stay fit for purpose."
+      },
+      {
+        "line": 6,
+        "text": "Write user stories and acceptance criteria in an Agile team."
+      },
+      {
+        "line": 7,
+        "text": "Act as first point of contact for the delivery team."
+      },
+      {
+        "line": 8,
+        "text": "Play back solutions and designs to stakeholders."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Capturing user needs through workshops and interviews."
+      },
+      {
+        "line": 11,
+        "text": "Structured business analysis techniques."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A digital consultancy delivering public-sector and enterprise services."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "documents",
+    "client": "A UK bank",
+    "sector": "Banking",
+    "problem": [
+      "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one"
+    ],
+    "outcomes": [
+      [
+        "Time to find a policy",
+        "20 min",
+        "1 min"
+      ],
+      [
+        "Answers from outdated documents",
+        "15%",
+        "<1%"
+      ],
+      [
+        "Documents with metadata",
+        "30%",
+        "98%"
+      ],
+      [
+        "Staff using it weekly",
+        "0",
+        "65%"
+      ]
+    ],
+    "process": "policy and procedure lookup"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "policy and procedure lookup",
+    "headline": "Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one",
+    "situation": "Policies and procedures sit in six repositories with no common metadata. Front-line staff search by keyword, and regulators expect retention and access control on everything.",
+    "current": [
+      [
+        "Staff need an answer",
+        "Not sure which repository holds it"
+      ],
+      [
+        "Search",
+        "Keyword search returns old versions"
+      ],
+      [
+        "Ask a colleague",
+        "Answers vary"
+      ],
+      [
+        "Act on it",
+        "Sometimes on an outdated policy"
+      ],
+      [
+        "Audit",
+        "Hard to show which version was used"
+      ]
+    ],
+    "role": [
+      [
+        "Classify",
+        "Tags each document with owner, version and retention"
+      ],
+      [
+        "Answer",
+        "Answers questions from current documents only"
+      ],
+      [
+        "Cite",
+        "Links each answer to the exact clause and version"
+      ],
+      [
+        "Control access",
+        "Shows only what each person is cleared to see"
+      ]
+    ],
+    "people": "Policy owners approve sources; staff decide what to do.",
+    "outcomes": [
+      [
+        "Time to find a policy",
+        "20 min",
+        "1 min"
+      ],
+      [
+        "Answers from outdated documents",
+        "15%",
+        "<1%"
+      ],
+      [
+        "Documents with metadata",
+        "30%",
+        "98%"
+      ],
+      [
+        "Staff using it weekly",
+        "0",
+        "65%"
+      ]
+    ]
+  },
+  "stack": [
+    "GCP",
+    "Vertex AI",
+    "Document AI",
+    "BigQuery",
+    "Collibra",
+    "SharePoint APIs",
+    "Python"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Translate business requirements into technical specifications."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Constructively challenge requirements so they stay fit for purpose."
+      },
+      "id": "C2",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Write user stories and acceptance criteria in an Agile team."
+      },
+      "id": "C3",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Act as first point of contact for the delivery team."
+      },
+      "id": "C4",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Play back solutions and designs to stakeholders."
+      },
+      "id": "C5",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Translate business requirements into technical specifications.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Constructively challenge requirements so they stay fit for purpose.",
+      "where": "05 C2 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Write user stories and acceptance criteria in an Agile team.",
+      "where": "05 C3 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Act as first point of contact for the delivery team.",
+      "where": "05 C4 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Play back solutions and designs to stakeholders.",
+      "where": "05 C5 Solution design"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Capturing user needs through workshops and interviews.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Structured business analysis techniques.",
+      "where": "05 C1 Requirements and process redesign · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Governed Knowledge Assistant in policy and procedure lookup\nGoal: Solve this problem for a UK bank: Staff spend hours a week searching six repositories for the right policy, and sometimes use the wrong one. The Governed Knowledge Assistant supports: Classify; Answer; Cite; Control access. Success: Time to find a policy 20 min → 1 min; Answers from outdated documents 15% → <1%; Documents with metadata 30% → 98%; Staff using it weekly 0 → 65%.\nDeliverable 1: Requirements and process redesign for the Governed Knowledge Assistant. Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Conversational experience for the Governed Knowledge Assistant. One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the Governed Knowledge Assistant. A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Delivery leadership for the Governed Knowledge Assistant. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 5: Solution design for the Governed Knowledge Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 6: Go-live of the Governed Knowledge Assistant in policy and procedure lookup (depends on D1–D5). Classify: Tags each document with owner, version and retention; Answer: Answers questions from current documents only; Cite: Links each answer to the exact clause and version; Control access: Shows only what each person is cleared to see. Acceptance: Time to find a policy 1 min; Answers from outdated documents <1%; Documents with metadata 98%; Staff using it weekly 65%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

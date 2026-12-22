@@ -7,6 +7,15 @@
   <title>Strategy Directory &amp; Agentic Trading Arena Waitlist — The Tech Principle</title>
   <meta name="description" content="Join the waitlist for the Strategy Directory app and Agentic Trading Arena by The Tech Principle.">
   <link rel="stylesheet" href="waitlist.css">
+  <style>
+    .privacy{font-size:.8rem;opacity:.8;margin:.2rem 0 0}
+    .privacy a{color:inherit}
+    .status[hidden],.waitlist-done[hidden],form[hidden]{display:none}
+    .waitlist-done{border:1px solid #6baf93;background:#21493e;color:#fff;padding:1.25rem;border-radius:.8rem;display:grid;gap:.7rem;margin-top:1rem;max-width:36rem}
+    .waitlist-done h2{margin:0;font-size:1.3rem;color:#d4ffe3}
+    .waitlist-done p{margin:0;overflow-wrap:anywhere}
+    .waitlist-done button{justify-self:start;font:inherit;border:1px solid #b9dbc9;color:#fff;background:transparent;padding:.55rem .85rem;border-radius:.5rem;cursor:pointer}
+  </style>
 </head>
 <body>
   <main>
@@ -15,8 +24,8 @@
       <p class="eyebrow">STRATEGY DIRECTORY APP + AGENTIC TRADING ARENA · EARLY ACCESS</p>
       <h1 id="waitlist-title">The exchange is forming.</h1>
       <p class="lead">Join the waitlist for the Strategy Directory app and Agentic Trading Arena. In the Arena, agents select strategies, build portfolios and develop marketable trading skills.</p>
-      <form id="waitlistForm" novalidate>
-        <label>Email address<input name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></label>
+      <form id="waitlistForm" action="https://formsubmit.co/5db15983c21227d367013a9914f823ae" method="POST" novalidate>
+        <label>Email address<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com"></label>
         <label>How did you hear about it?
           <select name="discoverySource" required>
             <option value="" selected disabled>Select a source</option>
@@ -26,10 +35,18 @@
         <label>Optional detail<input name="sourceDetail" type="text" maxlength="500" placeholder="Who referred you or what caught your eye?"></label>
         <label class="consent"><input name="consent" type="checkbox" required><span>I agree to receive Strategy Directory and Agentic Trading Arena waitlist updates by email.</span></label>
         <label class="honeypot" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+        <div hidden aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
         <button type="submit">Join the waitlist <span>→</span></button>
-        <p id="formStatus" class="status" aria-live="polite"></p>
+        <p class="privacy">Your details are sent via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a> to The Tech Principle so we can contact you about early access.</p>
+        <p id="formStatus" class="status" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="note">Your first registration source is retained for campaign attribution. No live trading access is promised by joining the waitlist.</p>
+      <section id="waitlistDone" class="waitlist-done" hidden aria-labelledby="waitlistDoneTitle">
+        <h2 id="waitlistDoneTitle" tabindex="-1">You’re on the list</h2>
+        <p>Thank you. Your place was registered. We will contact you at <strong id="waitlistReply"></strong>.</p>
+        <p>No further action is needed.</p>
+        <button type="button" id="waitlistAnother">Register another email</button>
+      </section>
+      <p class="note">No live trading access is promised by joining the waitlist.</p>
     </section>
   </main>
   <footer><span>STRATEGY DIRECTORY + AGENTIC TRADING ARENA</span><a href="https://thetechprinciple.com/"><span>A</span><img src="assets/thetechprinciple-icon-180.png" alt="The Tech Principle"><span>thetechprinciple.com product</span></a></footer>

@@ -1,0 +1,279 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Data and AI Foundation",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-22T03:55:42.471Z",
+  "slug": "technical-product-manager-data-and-ai-foundation",
+  "title": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+  "role": {
+    "title": "Technical Product Manager",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the product lifecycle: requirements, specifications, prioritisation, delivery and iteration."
+      },
+      {
+        "line": 5,
+        "text": "Translate the CEO's vision into well-scoped engineering work."
+      },
+      {
+        "line": 6,
+        "text": "Bridge platform engineering, UI/UX and forward-deployed engineers."
+      },
+      {
+        "line": 7,
+        "text": "Analyse product performance and customer feedback."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 9,
+        "text": "Technical product management in an AI-first team."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An AI-first start-up building a platform delivered with forward-deployed engineers."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "An AI-first start-up building a platform delivered with forward-deployed engineers",
+    "sector": "Insurance",
+    "problem": [
+      "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven"
+    ],
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ],
+    "process": "AI proof-of-value"
+  },
+  "company": "An AI-first start-up building a platform delivered with forward-deployed engineers",
+  "kase": {
+    "fit": {},
+    "product": "Data and AI Foundation",
+    "process": "AI proof-of-value",
+    "headline": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+    "situation": "Enterprise customers start AI pilots on top of scattered data. Without a clear success measure or a production path, most pilots end at the demo.",
+    "current": [
+      [
+        "Interest in AI",
+        "No agreed use case"
+      ],
+      [
+        "Proof of concept",
+        "Built on a data extract"
+      ],
+      [
+        "Demo",
+        "Impressive but not measured"
+      ],
+      [
+        "Business case",
+        "Written afterwards, weak"
+      ],
+      [
+        "Production",
+        "Rarely reached"
+      ]
+    ],
+    "role": [
+      [
+        "Discovery",
+        "Workshops pick one use case with a measurable outcome"
+      ],
+      [
+        "Data readiness",
+        "Checks the data and builds a governed pipeline"
+      ],
+      [
+        "Proof of value",
+        "RAG or ML solution measured against the baseline"
+      ],
+      [
+        "Path to production",
+        "Architecture, costs and TCO agreed before scaling"
+      ]
+    ],
+    "people": "The customer's sponsor approves the success measure and the decision to scale.",
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the product lifecycle: requirements, specifications, prioritisation, delivery and iteration."
+      },
+      "id": "C1",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Translate the CEO's vision into well-scoped engineering work."
+      },
+      "id": "C2",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Bridge platform engineering, UI/UX and forward-deployed engineers."
+      },
+      "id": "C3",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Analyse product performance and customer feedback."
+      },
+      "id": "C4",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the product lifecycle: requirements, specifications, prioritisation, delivery and iteration.",
+      "where": "05 C1 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Translate the CEO's vision into well-scoped engineering work.",
+      "where": "05 C2 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Bridge platform engineering, UI/UX and forward-deployed engineers.",
+      "where": "05 C3 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Analyse product performance and customer feedback.",
+      "where": "05 C4 Conversational experience"
+    },
+    {
+      "kind": "Requirement",
+      "line": 9,
+      "text": "Technical product management in an AI-first team.",
+      "where": "09 Why me"
+    }
+  ],
+  "experience": [
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Built an AI phone-answering service (voice agent) at The Tech Principle",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Data and AI Foundation in AI proof-of-value\nGoal: Solve this problem for an AI-first start-up building a platform delivered with forward-deployed engineers: Customers' AI proofs of concept stall because their data is not ready and the value case is never proven. The Data and AI Foundation supports: Discovery; Data readiness; Proof of value; Path to production. Success: Pilots reaching production 15% → 60%; Time to proof of value 4 months → 6 weeks; Pilots with a measured baseline 20% → 100%; Deals converted after proof of value 25% → 55%.\nDeliverable 1: Delivery leadership for the Data and AI Foundation. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: AI agents and workflows for the Data and AI Foundation. A supervisor agent routes each request to specialist agents for the main reporting and data tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Hands-on build for the Data and AI Foundation. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 4: Conversational experience for the Data and AI Foundation. One set of agents serves chat, voice and email for finance, underwriting and actuarial teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: Go-live of the Data and AI Foundation in AI proof-of-value (depends on D1–D4). Discovery: Workshops pick one use case with a measurable outcome; Data readiness: Checks the data and builds a governed pipeline; Proof of value: RAG or ML solution measured against the baseline; Path to production: Architecture, costs and TCO agreed before scaling. Acceptance: Pilots reaching production 60%; Time to proof of value 6 weeks; Pilots with a measured baseline 100%; Deals converted after proof of value 55%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

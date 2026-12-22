@@ -1,0 +1,1543 @@
+{
+  "schema": "ep056_implementation_workflow_v1",
+  "project": "Software contracts renew automatically because nobody has the usage and cost evidence in time to decide",
+  "context": {
+    "systems": [],
+    "languages": [],
+    "channels": [],
+    "aiTools": [],
+    "ai": true,
+    "personal": true,
+    "approvals": true
+  },
+  "contract": "Goal: Solve this problem for a mid-size UK professional services firm: Software contracts renew automatically because nobody has the usage and cost evidence in time to decide. The Software Decision Assistant supports: Estate map; Early warning; Options; Decision record. Success: Renewals reviewed before the deadline 25% → 95%; Duplicate tools retired few → 40 a year; Software spend 100% → 88%; Time to prepare a renewal decision 3 weeks → 2 days. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
+  "lanes": [
+    {
+      "id": "contract",
+      "title": "Stage 1 — Contracts, access and controls",
+      "who": "Definitions and access every component depends on; no customer-facing change."
+    },
+    {
+      "id": "build",
+      "title": "Stage 2 — Components (one per agreed deliverable)",
+      "who": "Each node implements one deliverable; IDs match the owner slide."
+    },
+    {
+      "id": "verify",
+      "title": "Stage 3 — Acceptance and go-live",
+      "who": "Evidence before anything is trusted or switched on."
+    },
+    {
+      "id": "operate",
+      "title": "Stage 4 — Operate and hand over",
+      "who": "The client can run it alone; failures are noticed early."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "F_contract",
+      "lane": "contract",
+      "tag": "Boundary",
+      "title": "Data contract and identifiers",
+      "code": "app/contracts.py",
+      "summary": "Shared definitions for MetricEvent, SyncRecord, WorkflowRun, Approval, Role, AuditEvent, Request and Deadline used by every component.",
+      "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
+      "steps": [
+        "Define each entity: MetricEvent, SyncRecord, WorkflowRun, Approval, Role, AuditEvent, Request, Deadline.",
+        "Give every record a stable ID and link it to its parent record and deliverable ID.",
+        "Define status values and allowed transitions.",
+        "Write fixture files with realistic sample records.",
+        "Validate all inputs at component boundaries; reject unknown fields and values."
+      ],
+      "test": "All fixtures validate; every input and output named in Stage 2 maps to a contract field.",
+      "evidence": "Contract module, fixture files and a validation test run.",
+      "deps": [],
+      "questions": [
+        "Confirm the implementation stack (this workflow assumes a Python reference build)."
+      ],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [
+        {
+          "id": "F_contract.1",
+          "tag": "Entity",
+          "title": "MetricEvent contract",
+          "summary": "Fields, ID, owner link and status values for MetricEvent.",
+          "code": "app/contracts.py#MetricEvent",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for MetricEvent.",
+          "steps": [
+            "Fields, ID, owner link and status values for MetricEvent.",
+            "Write the completion test: Valid and invalid MetricEvent fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid MetricEvent fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#MetricEvent plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.2",
+          "tag": "Entity",
+          "title": "SyncRecord contract",
+          "summary": "Fields, ID, owner link and status values for SyncRecord.",
+          "code": "app/contracts.py#SyncRecord",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for SyncRecord.",
+          "steps": [
+            "Fields, ID, owner link and status values for SyncRecord.",
+            "Write the completion test: Valid and invalid SyncRecord fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid SyncRecord fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#SyncRecord plus the result of the completion test.",
+          "deps": [
+            "F_contract.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.3",
+          "tag": "Entity",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
+          "steps": [
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
+          "deps": [
+            "F_contract.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.4",
+          "tag": "Entity",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
+          "steps": [
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
+          "deps": [
+            "F_contract.3"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.5",
+          "tag": "Entity",
+          "title": "Role contract",
+          "summary": "Fields, ID, owner link and status values for Role.",
+          "code": "app/contracts.py#Role",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Role.",
+          "steps": [
+            "Fields, ID, owner link and status values for Role.",
+            "Write the completion test: Valid and invalid Role fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Role fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Role plus the result of the completion test.",
+          "deps": [
+            "F_contract.4"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.6",
+          "tag": "Entity",
+          "title": "AuditEvent contract",
+          "summary": "Fields, ID, owner link and status values for AuditEvent.",
+          "code": "app/contracts.py#AuditEvent",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for AuditEvent.",
+          "steps": [
+            "Fields, ID, owner link and status values for AuditEvent.",
+            "Write the completion test: Valid and invalid AuditEvent fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid AuditEvent fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#AuditEvent plus the result of the completion test.",
+          "deps": [
+            "F_contract.5"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.7",
+          "tag": "Entity",
+          "title": "Request contract",
+          "summary": "Fields, ID, owner link and status values for Request.",
+          "code": "app/contracts.py#Request",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Request.",
+          "steps": [
+            "Fields, ID, owner link and status values for Request.",
+            "Write the completion test: Valid and invalid Request fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Request fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Request plus the result of the completion test.",
+          "deps": [
+            "F_contract.6"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "F_contract.8",
+          "tag": "Entity",
+          "title": "Deadline contract",
+          "summary": "Fields, ID, owner link and status values for Deadline.",
+          "code": "app/contracts.py#Deadline",
+          "status": "Planned",
+          "purpose": "Fields, ID, owner link and status values for Deadline.",
+          "steps": [
+            "Fields, ID, owner link and status values for Deadline.",
+            "Write the completion test: Valid and invalid Deadline fixtures behave as expected.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Valid and invalid Deadline fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Deadline plus the result of the completion test.",
+          "deps": [
+            "F_contract.7"
+          ],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "status": "Planned",
+      "mode": "setup",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 8
+      }
+    },
+    {
+      "id": "F_access",
+      "lane": "contract",
+      "tag": "Access",
+      "title": "Accounts, access and credentials",
+      "code": "config/access.md · .env.example",
+      "summary": "Identify every system and account in scope and confirm access.",
+      "purpose": "Have working, least-privilege access to every system before building against it; keep secrets out of code.",
+      "steps": [
+        "List each system and account with its owner.",
+        "Request the minimum access each component needs.",
+        "Store credentials in environment variables or a secret store; commit only .env.example.",
+        "Verify each credential with a read-only call.",
+        "Record who granted access and when it should be reviewed."
+      ],
+      "test": "A smoke script authenticates to every system with the stored credentials and performs one read.",
+      "evidence": "Access register and smoke-test output.",
+      "deps": [],
+      "questions": [
+        "Which systems and accounts are used today?"
+      ],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [
+        {
+          "id": "F_access.1",
+          "tag": "Credential",
+          "title": "Customer channels (to confirm) access",
+          "summary": "Account, owner, scope and secret name for Customer channels (to confirm).",
+          "code": "config/access.md#customer_channels_to_confirm",
+          "status": "Planned",
+          "purpose": "Account, owner, scope and secret name for Customer channels (to confirm).",
+          "steps": [
+            "Account, owner, scope and secret name for Customer channels (to confirm).",
+            "Write the completion test: Read-only call to Customer channels (to confirm) succeeds.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Read-only call to Customer channels (to confirm) succeeds.",
+          "evidence": "Code at config/access.md#customer_channels_to_confirm plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6"
+          ],
+          "lines": [],
+          "children": [],
+          "mode": "setup",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "status": "Planned",
+      "mode": "setup",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 1
+      }
+    },
+    {
+      "id": "F_privacy",
+      "lane": "contract",
+      "tag": "Privacy",
+      "title": "Personal data and consent",
+      "code": "docs/privacy.md · app/leads/retention.py",
+      "summary": "Lawful basis, consent, retention and deletion for personal data handled.",
+      "purpose": "Handle personal data lawfully from day one: know why it is held, how long, and how to remove it.",
+      "steps": [
+        "List the personal data each component holds.",
+        "Record the lawful basis and consent for contact.",
+        "Set retention periods and the deletion route.",
+        "Honour opt-outs across every channel."
+      ],
+      "test": "An opt-out and a deletion request are both applied everywhere within the agreed time.",
+      "evidence": "Data inventory, retention table and test log.",
+      "deps": [
+        "F_contract"
+      ],
+      "questions": [
+        "Is there an existing privacy policy and consent wording?"
+      ],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [],
+      "status": "Planned",
+      "mode": "human",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "F_controls",
+      "lane": "contract",
+      "tag": "Control",
+      "title": "Approval and audit trail",
+      "code": "app/audit.py",
+      "summary": "Every AI draft and outbound action is attributable and approved where required.",
+      "purpose": "Make it impossible to act without the required approval, and possible to explain every action later.",
+      "steps": [
+        "Define which actions need approval and by whom.",
+        "Write an append-only audit record for each draft, approval and send.",
+        "Block outbound actions that lack a required approval."
+      ],
+      "test": "Negative test: an unapproved action is refused; every allowed action has an audit record.",
+      "evidence": "Audit log sample and negative-test output.",
+      "deps": [
+        "F_contract"
+      ],
+      "questions": [
+        "Who is the named approver?"
+      ],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [],
+      "status": "Planned",
+      "mode": "auto",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D1",
+      "lane": "build",
+      "tag": "Reporting",
+      "title": "Engagement tracking and weekly report",
+      "code": "app/reporting/",
+      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
+      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "steps": [
+        "Agree the metric list and exact definitions with the owner.",
+        "Capture the events each metric needs from intake, replies, follow-up and booking.",
+        "Compute weekly figures with the previous week for comparison.",
+        "Render the report (one page) and deliver it on a fixed day.",
+        "Keep each week's figures so trends can be shown."
+      ],
+      "test": "Owner acceptance: Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel. For a test week, every figure in the report can be recomputed from the stored events.",
+      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "questions": [
+        "Which metrics matter most, and who receives the weekly report, in what format?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D1"
+      ],
+      "lines": [
+        3
+      ],
+      "label": "Conversational experience for the Software Decision Assistant",
+      "deps": [],
+      "children": [
+        {
+          "id": "D1.1",
+          "tag": "Contract",
+          "title": "Metric definitions",
+          "summary": "Name, formula, source events and owner per metric.",
+          "code": "config/metrics.yaml",
+          "status": "Planned",
+          "purpose": "Name, formula, source events and owner per metric.",
+          "steps": [
+            "Name, formula, source events and owner per metric.",
+            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner approves definitions before any report is sent.",
+          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.2",
+          "tag": "Data",
+          "title": "Event capture",
+          "summary": "Emit an event at each step the metrics need.",
+          "code": "app/reporting/events.py",
+          "status": "Planned",
+          "purpose": "Emit an event at each step the metrics need.",
+          "steps": [
+            "Emit an event at each step the metrics need.",
+            "Write the completion test: No metric depends on data that is not captured.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "No metric depends on data that is not captured.",
+          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "deps": [
+            "D1.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.3",
+          "tag": "Output",
+          "title": "Weekly report job",
+          "summary": "Scheduled job builds and sends the one-page report.",
+          "code": "app/reporting/weekly.py",
+          "status": "Planned",
+          "purpose": "Scheduled job builds and sends the one-page report.",
+          "steps": [
+            "Scheduled job builds and sends the one-page report.",
+            "Write the completion test: Report figures reconcile to stored events.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Report figures reconcile to stored events.",
+          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "deps": [
+            "D1.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "auto",
+      "mix": {
+        "auto": 2,
+        "assist": 0,
+        "human": 1,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D2",
+      "lane": "build",
+      "tag": "Integration",
+      "title": "Platform integration",
+      "code": "app/integrations/",
+      "summary": "Connect the channels the owner names so data flows both ways without manual copying.",
+      "purpose": "Connect the systems named in the brief so events and records move automatically and can be traced.",
+      "steps": [
+        "Confirm each platform, account and the access level needed.",
+        "Map which records and events move in each direction.",
+        "Build the connection with retries and error logging.",
+        "Run a two-way test with real (test) records."
+      ],
+      "test": "Owner acceptance: Acceptance: Integration tests against each system API; audit trail for every write. A test record created on each side appears on the other within the agreed delay; failures are logged and retried.",
+      "evidence": "Field mapping table and integration test log.",
+      "questions": [
+        "Which platform is the website or store built on?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D2"
+      ],
+      "lines": [
+        4
+      ],
+      "label": "Enterprise integration for the Software Decision Assistant",
+      "deps": [
+        "F_access",
+        "F_contract"
+      ],
+      "children": [
+        {
+          "id": "D2.1",
+          "tag": "Contract",
+          "title": "Field mapping",
+          "summary": "Source and target fields with transformation rules.",
+          "code": "docs/mapping.md",
+          "status": "Planned",
+          "purpose": "Source and target fields with transformation rules.",
+          "steps": [
+            "Source and target fields with transformation rules.",
+            "Write the completion test: Every mapped field has a test record.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Every mapped field has a test record.",
+          "evidence": "Code at docs/mapping.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D2.2",
+          "tag": "Adapter",
+          "title": "Connector with retries",
+          "summary": "Authenticated client, retries and dead-letter log.",
+          "code": "app/integrations/client.py",
+          "status": "Planned",
+          "purpose": "Authenticated client, retries and dead-letter log.",
+          "steps": [
+            "Authenticated client, retries and dead-letter log.",
+            "Write the completion test: Forced failure is retried then logged.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Forced failure is retried then logged.",
+          "evidence": "Code at app/integrations/client.py plus the result of the completion test.",
+          "deps": [
+            "D2.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "auto",
+      "mix": {
+        "auto": 1,
+        "assist": 0,
+        "human": 1,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D3",
+      "lane": "build",
+      "tag": "Build",
+      "title": "Workflow build",
+      "code": "app/workflows/",
+      "summary": "Build each workflow in this deliverable against its approved playbook, with approval points kept human.",
+      "purpose": "Implement every workflow named in this deliverable, each one testable on its own with known-answer cases.",
+      "steps": [
+        "Take the approved playbook for each workflow.",
+        "Build inputs, processing and outputs against the data contract.",
+        "Keep human approval at the points the playbook marks.",
+        "Run known-answer cases and record results.",
+        "Package configuration and prompts with version numbers."
+      ],
+      "test": "Owner acceptance: Acceptance: Evaluation suite of 2,500 scored scenarios run before every release. Every workflow in the deliverable passes its known-answer cases with approvals recorded.",
+      "evidence": "Code, configuration and the known-answer results per workflow.",
+      "questions": [],
+      "status": "Planned",
+      "serves": [
+        "D3"
+      ],
+      "lines": [
+        5
+      ],
+      "label": "AI agents and workflows for the Software Decision Assistant",
+      "deps": [
+        "F_contract",
+        "F_access",
+        "F_controls"
+      ],
+      "children": [],
+      "mode": "assist",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D4",
+      "lane": "build",
+      "tag": "Governance",
+      "title": "Governance and controls",
+      "code": "docs/governance/",
+      "summary": "Who may do what, what is logged and how changes are approved.",
+      "purpose": "Make accountability explicit before anything runs unattended.",
+      "steps": [
+        "Define roles and permissions.",
+        "Define what is logged and for how long.",
+        "Agree the change-approval route."
+      ],
+      "test": "Owner acceptance: Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. An access test shows each role can do only what it should.",
+      "evidence": "Role matrix and access test log.",
+      "questions": [
+        "Who signs off autonomy limits?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D4"
+      ],
+      "lines": [
+        6
+      ],
+      "label": "Data and governance for the Software Decision Assistant",
+      "deps": [
+        "F_controls"
+      ],
+      "children": [
+        {
+          "id": "D4.1",
+          "tag": "Control",
+          "title": "Role and autonomy matrix",
+          "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
+          "code": "docs/governance/autonomy.md",
+          "status": "Planned",
+          "purpose": "Per workflow: what runs automatically, what needs approval, who approves.",
+          "steps": [
+            "Per workflow: what runs automatically, what needs approval, who approves.",
+            "Write the completion test: Sponsor signs the matrix.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Sponsor signs the matrix.",
+          "evidence": "Code at docs/governance/autonomy.md plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D4.2",
+          "tag": "Trace",
+          "title": "Audit logging",
+          "summary": "Every action, approval and change is logged with who and when.",
+          "code": "app/audit.py",
+          "status": "Planned",
+          "purpose": "Every action, approval and change is logged with who and when.",
+          "steps": [
+            "Every action, approval and change is logged with who and when.",
+            "Write the completion test: Sample actions are fully traceable in the log.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Sample actions are fully traceable in the log.",
+          "evidence": "Code at app/audit.py plus the result of the completion test.",
+          "deps": [
+            "D4.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D4.3",
+          "tag": "Security",
+          "title": "Least-privilege access check",
+          "summary": "Each account has only the access its role needs.",
+          "code": "docs/governance/access_review.md",
+          "status": "Planned",
+          "purpose": "Each account has only the access its role needs.",
+          "steps": [
+            "Each account has only the access its role needs.",
+            "Write the completion test: Access test shows no excess permissions.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Access test shows no excess permissions.",
+          "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
+          "deps": [
+            "D4.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "human",
+      "mix": {
+        "auto": 1,
+        "assist": 0,
+        "human": 2,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D5",
+      "lane": "build",
+      "tag": "Build",
+      "title": "Workflow build",
+      "code": "app/workflows/",
+      "summary": "Build each workflow in this deliverable against its approved playbook, with approval points kept human.",
+      "purpose": "Implement every workflow named in this deliverable, each one testable on its own with known-answer cases.",
+      "steps": [
+        "Take the approved playbook for each workflow.",
+        "Build inputs, processing and outputs against the data contract.",
+        "Keep human approval at the points the playbook marks.",
+        "Run known-answer cases and record results.",
+        "Package configuration and prompts with version numbers."
+      ],
+      "test": "Owner acceptance: Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Every workflow in the deliverable passes its known-answer cases with approvals recorded.",
+      "evidence": "Code, configuration and the known-answer results per workflow.",
+      "questions": [],
+      "status": "Planned",
+      "serves": [
+        "D5"
+      ],
+      "lines": [
+        7
+      ],
+      "label": "Hands-on build for the Software Decision Assistant",
+      "deps": [
+        "F_contract",
+        "F_access",
+        "F_controls"
+      ],
+      "children": [],
+      "mode": "assist",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "D6",
+      "lane": "build",
+      "tag": "Tracking",
+      "title": "Request and deadline tracking",
+      "code": "app/tracking/",
+      "summary": "Track each client request from sent to acknowledged, done and verified, with deadline alerts.",
+      "purpose": "Never miss a client action or a deadline: every request has a status and a due date.",
+      "steps": [
+        "List request types and their deadlines.",
+        "Record each request with sent, acknowledged, completed and verified dates.",
+        "Remind clients and staff before deadlines and alert on overdue items.",
+        "Show what is waiting on whom."
+      ],
+      "test": "Owner acceptance: Acceptance: Renewals reviewed before the deadline 95%; Duplicate tools retired 40 a year; Software spend 88%; Time to prepare a renewal decision 2…. A test request moves through sent, acknowledged, completed and verified; an overdue one raises an alert.",
+      "evidence": "Request register sample and alert log.",
+      "questions": [
+        "Which request types and deadlines matter most?"
+      ],
+      "status": "Planned",
+      "serves": [
+        "D6"
+      ],
+      "lines": [
+        8
+      ],
+      "label": "Go-live of the Software Decision Assistant in software renewal decisions (depends on D1–D5)",
+      "deps": [
+        "F_contract"
+      ],
+      "children": [
+        {
+          "id": "D6.1",
+          "tag": "Data",
+          "title": "Request register",
+          "summary": "One row per request with type, client, dates and status.",
+          "code": "app/tracking/register.py",
+          "status": "Planned",
+          "purpose": "One row per request with type, client, dates and status.",
+          "steps": [
+            "One row per request with type, client, dates and status.",
+            "Write the completion test: Every request has exactly one current status.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Every request has exactly one current status.",
+          "evidence": "Code at app/tracking/register.py plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.2",
+          "tag": "Rules",
+          "title": "Status lifecycle",
+          "summary": "Sent, acknowledged, completed, verified, with who did each step.",
+          "code": "app/tracking/lifecycle.py",
+          "status": "Planned",
+          "purpose": "Sent, acknowledged, completed, verified, with who did each step.",
+          "steps": [
+            "Sent, acknowledged, completed, verified, with who did each step.",
+            "Write the completion test: Skipping a step is refused.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Skipping a step is refused.",
+          "evidence": "Code at app/tracking/lifecycle.py plus the result of the completion test.",
+          "deps": [
+            "D6.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D6.3",
+          "tag": "Scheduler",
+          "title": "Deadline reminders",
+          "summary": "Reminders before due dates and overdue alerts.",
+          "code": "app/tracking/deadlines.py",
+          "status": "Planned",
+          "purpose": "Reminders before due dates and overdue alerts.",
+          "steps": [
+            "Reminders before due dates and overdue alerts.",
+            "Write the completion test: A due-soon test request triggers one reminder.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "A due-soon test request triggers one reminder.",
+          "evidence": "Code at app/tracking/deadlines.py plus the result of the completion test.",
+          "deps": [
+            "D6.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "mode": "auto",
+      "mix": {
+        "auto": 2,
+        "assist": 0,
+        "human": 1,
+        "setup": 0
+      }
+    },
+    {
+      "id": "V_e2e",
+      "lane": "verify",
+      "tag": "Acceptance",
+      "title": "End-to-end acceptance run",
+      "code": "tests/e2e/",
+      "summary": "One scripted scenario per deliverable, run against test accounts, with recorded evidence.",
+      "purpose": "Prove the deliverables work together on realistic cases before anything goes live.",
+      "steps": [
+        "Write one end-to-end scenario per deliverable from its acceptance criterion.",
+        "Prepare test accounts and synthetic records (no live customers).",
+        "Run all scenarios; record input, expected, actual and verdict.",
+        "Fix failures and re-run until all pass or a decision is recorded.",
+        "Owner reviews the evidence and signs acceptance per deliverable."
+      ],
+      "test": "Every deliverable has a passing scenario or a signed decision.",
+      "evidence": "Scenario table with results and the signed acceptance record.",
+      "deps": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "questions": [],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [
+        {
+          "id": "V_e2e.1",
+          "tag": "D1",
+          "title": "D1 scenario",
+          "summary": "Conversational experience for the Software Decision Assistant",
+          "purpose": "Acceptance scenario for D1: Conversational experience for the Software Decision Assistant",
+          "code": "tests/e2e/test_d1.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D1"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "V_e2e.2",
+          "tag": "D2",
+          "title": "D2 scenario",
+          "summary": "Enterprise integration for the Software Decision Assistant",
+          "purpose": "Acceptance scenario for D2: Enterprise integration for the Software Decision Assistant",
+          "code": "tests/e2e/test_d2.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Acceptance: Integration tests against each system API; audit trail for every write",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D2"
+          ],
+          "questions": [],
+          "serves": [
+            "D2"
+          ],
+          "lines": [
+            4
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "V_e2e.3",
+          "tag": "D3",
+          "title": "D3 scenario",
+          "summary": "AI agents and workflows for the Software Decision Assistant",
+          "purpose": "Acceptance scenario for D3: AI agents and workflows for the Software Decision Assistant",
+          "code": "tests/e2e/test_d3.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D3"
+          ],
+          "questions": [],
+          "serves": [
+            "D3"
+          ],
+          "lines": [
+            5
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "V_e2e.4",
+          "tag": "D4",
+          "title": "D4 scenario",
+          "summary": "Data and governance for the Software Decision Assistant",
+          "purpose": "Acceptance scenario for D4: Data and governance for the Software Decision Assistant",
+          "code": "tests/e2e/test_d4.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D4"
+          ],
+          "questions": [],
+          "serves": [
+            "D4"
+          ],
+          "lines": [
+            6
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "V_e2e.5",
+          "tag": "D5",
+          "title": "D5 scenario",
+          "summary": "Hands-on build for the Software Decision Assistant",
+          "purpose": "Acceptance scenario for D5: Hands-on build for the Software Decision Assistant",
+          "code": "tests/e2e/test_d5.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D5"
+          ],
+          "questions": [],
+          "serves": [
+            "D5"
+          ],
+          "lines": [
+            7
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "V_e2e.6",
+          "tag": "D6",
+          "title": "D6 scenario",
+          "summary": "Go-live of the Software Decision Assistant in software renewal decisions (depends on…",
+          "purpose": "Acceptance scenario for D6: Go-live of the Software Decision Assistant in software renewal decisions (depends on D1–D5)",
+          "code": "tests/e2e/test_d6.py",
+          "status": "Planned",
+          "steps": [
+            "Set up test data.",
+            "Run the scenario.",
+            "Record evidence."
+          ],
+          "test": "Acceptance: Renewals reviewed before the deadline 95%; Duplicate tools retired 40 a year; Software spend 88%; Time to prepare a renewal decision 2…",
+          "evidence": "Run log and screenshots.",
+          "deps": [
+            "D6"
+          ],
+          "questions": [],
+          "serves": [
+            "D6"
+          ],
+          "lines": [
+            8
+          ],
+          "children": [],
+          "mode": "assist",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
+      ],
+      "status": "Planned",
+      "mode": "assist",
+      "mix": {
+        "auto": 0,
+        "assist": 6,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "V_live",
+      "lane": "verify",
+      "tag": "Go-live",
+      "title": "Controlled go-live",
+      "code": "docs/go_live.md",
+      "summary": "Switch on component by component with monitoring and a rollback route.",
+      "purpose": "Move from test to live without losing messages, leads or data.",
+      "steps": [
+        "Agree the go-live order and date.",
+        "Switch on one component at a time; watch the first day closely.",
+        "Keep the previous manual route available until the owner confirms.",
+        "Record issues and fixes."
+      ],
+      "test": "First live week runs with no lost messages or duplicate sends; issues are logged and closed.",
+      "evidence": "Go-live checklist and first-week issue log.",
+      "deps": [
+        "V_e2e"
+      ],
+      "questions": [
+        "Is there a date or event the go-live must meet?"
+      ],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [],
+      "status": "Planned",
+      "mode": "human",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "H_handover",
+      "lane": "operate",
+      "tag": "Handover",
+      "title": "Runbook and handover",
+      "code": "docs/handover/",
+      "summary": "Runbook, walkthrough and an owner-run cycle.",
+      "purpose": "Leave the owner able to run the system without help.",
+      "steps": [
+        "Write the runbook: daily, weekly and exception tasks.",
+        "Record a walkthrough of each component.",
+        "Owner runs a full cycle while observed.",
+        "Agree the support and change process after handover."
+      ],
+      "test": "Owner completes a full cycle unaided and signs the handover record.",
+      "evidence": "Runbook, recording and signed handover record.",
+      "deps": [
+        "V_live"
+      ],
+      "questions": [],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [],
+      "status": "Planned",
+      "mode": "human",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    },
+    {
+      "id": "H_monitor",
+      "lane": "operate",
+      "tag": "Operate",
+      "title": "Monitoring and weekly review",
+      "code": "app/ops/health.py",
+      "summary": "Health checks, error alerts and a short weekly review with the owner.",
+      "purpose": "Notice failures before the client does and keep improving the setup.",
+      "steps": [
+        "Health check each connection and scheduled job.",
+        "Alert on failures and stuck queues.",
+        "Review the week's issues and metrics with the owner."
+      ],
+      "test": "A simulated connection failure raises one alert within the agreed time.",
+      "evidence": "Alert test log and review notes.",
+      "deps": [
+        "V_live"
+      ],
+      "questions": [],
+      "serves": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "lines": [],
+      "children": [],
+      "status": "Planned",
+      "mode": "auto",
+      "mix": {
+        "auto": 0,
+        "assist": 0,
+        "human": 0,
+        "setup": 0
+      }
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "D1",
+      "title": "Conversational experience for the Software Decision Assistant",
+      "accept": "Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel",
+      "line": 3
+    },
+    {
+      "id": "D2",
+      "title": "Enterprise integration for the Software Decision Assistant",
+      "accept": "Acceptance: Integration tests against each system API; audit trail for every write",
+      "line": 4
+    },
+    {
+      "id": "D3",
+      "title": "AI agents and workflows for the Software Decision Assistant",
+      "accept": "Acceptance: Evaluation suite of 2,500 scored scenarios run before every release",
+      "line": 5
+    },
+    {
+      "id": "D4",
+      "title": "Data and governance for the Software Decision Assistant",
+      "accept": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live",
+      "line": 6
+    },
+    {
+      "id": "D5",
+      "title": "Hands-on build for the Software Decision Assistant",
+      "accept": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests",
+      "line": 7
+    },
+    {
+      "id": "D6",
+      "title": "Go-live of the Software Decision Assistant in software renewal decisions (depends on D1–D5)",
+      "accept": "Acceptance: Renewals reviewed before the deadline 95%; Duplicate tools retired 40 a year; Software spend 88%; Time to prepare a renewal decision 2…",
+      "line": 8
+    }
+  ],
+  "aiRule": " AI drafts never act without an approval record."
+}

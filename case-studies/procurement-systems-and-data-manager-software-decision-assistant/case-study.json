@@ -1,0 +1,302 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Software Decision Assistant",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-22T03:55:25.608Z",
+  "slug": "procurement-systems-and-data-manager-software-decision-assistant",
+  "title": "Software contracts renew automatically because nobody has the usage and cost evidence in time to decide",
+  "role": {
+    "title": "Procurement Systems and Data Manager",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Administer, configure and support e-tendering and procurement systems."
+      },
+      {
+        "line": 5,
+        "text": "Implement the new e-tendering platform."
+      },
+      {
+        "line": 6,
+        "text": "Analyse spend data and identify savings."
+      },
+      {
+        "line": 7,
+        "text": "Set data standards and quality checks for procurement data."
+      },
+      {
+        "line": 8,
+        "text": "Build dashboards and KPIs on spend, savings, compliance and supplier performance."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Procurement systems and e-procurement experience."
+      },
+      {
+        "line": 11,
+        "text": "Procurement Act 2023 transparency."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A London public body implementing a new e-tendering platform."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A mid-size UK professional services firm",
+    "sector": "Professional services",
+    "problem": [
+      "Software contracts renew automatically because nobody has the usage and cost evidence in time to decide"
+    ],
+    "outcomes": [
+      [
+        "Renewals reviewed before the deadline",
+        "25%",
+        "95%"
+      ],
+      [
+        "Duplicate tools retired",
+        "few",
+        "40 a year"
+      ],
+      [
+        "Software spend",
+        "100%",
+        "88%"
+      ],
+      [
+        "Time to prepare a renewal decision",
+        "3 weeks",
+        "2 days"
+      ]
+    ],
+    "process": "software renewal decisions"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "product": "Software Decision Assistant",
+    "process": "software renewal decisions",
+    "headline": "Software contracts renew automatically because nobody has the usage and cost evidence in time to decide",
+    "situation": "The organisation runs hundreds of software products. Contracts, usage and costs sit in different systems, and AI tools are adding more every month.",
+    "current": [
+      [
+        "Renewal approaching",
+        "Found weeks before the deadline"
+      ],
+      [
+        "Usage checked",
+        "Pulled by hand, if at all"
+      ],
+      [
+        "Alternatives reviewed",
+        "Rarely, no time"
+      ],
+      [
+        "Decision",
+        "Renew by default"
+      ],
+      [
+        "Savings",
+        "Missed"
+      ]
+    ],
+    "role": [
+      [
+        "Estate map",
+        "Combines contracts, spend and usage for every product"
+      ],
+      [
+        "Early warning",
+        "Flags renewals 120 days ahead with the evidence"
+      ],
+      [
+        "Options",
+        "Compares renew, consolidate, replace or build, with costs"
+      ],
+      [
+        "Decision record",
+        "Keeps each decision and its reasons"
+      ]
+    ],
+    "people": "Owners and procurement decide; the assistant prepares the evidence.",
+    "outcomes": [
+      [
+        "Renewals reviewed before the deadline",
+        "25%",
+        "95%"
+      ],
+      [
+        "Duplicate tools retired",
+        "few",
+        "40 a year"
+      ],
+      [
+        "Software spend",
+        "100%",
+        "88%"
+      ],
+      [
+        "Time to prepare a renewal decision",
+        "3 weeks",
+        "2 days"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Administer, configure and support e-tendering and procurement systems."
+      },
+      "id": "C1",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Implement the new e-tendering platform."
+      },
+      "id": "C2",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Analyse spend data and identify savings."
+      },
+      "id": "C3",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Set data standards and quality checks for procurement data."
+      },
+      "id": "C4",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Build dashboards and KPIs on spend, savings, compliance and supplier performance."
+      },
+      "id": "C5",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Administer, configure and support e-tendering and procurement systems.",
+      "where": "05 C1 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Implement the new e-tendering platform.",
+      "where": "05 C2 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Analyse spend data and identify savings.",
+      "where": "05 C3 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Set data standards and quality checks for procurement data.",
+      "where": "05 C4 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Build dashboards and KPIs on spend, savings, compliance and supplier performance.",
+      "where": "05 C5 Hands-on build"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Procurement systems and e-procurement experience.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Procurement Act 2023 transparency.",
+      "where": "04 Assistant's role"
+    }
+  ],
+  "experience": [],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Software Decision Assistant in software renewal decisions\nGoal: Solve this problem for a mid-size UK professional services firm: Software contracts renew automatically because nobody has the usage and cost evidence in time to decide. The Software Decision Assistant supports: Estate map; Early warning; Options; Decision record. Success: Renewals reviewed before the deadline 25% → 95%; Duplicate tools retired few → 40 a year; Software spend 100% → 88%; Time to prepare a renewal decision 3 weeks → 2 days.\nDeliverable 1: Conversational experience for the Software Decision Assistant. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Enterprise integration for the Software Decision Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 3: AI agents and workflows for the Software Decision Assistant. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Data and governance for the Software Decision Assistant. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 5: Hands-on build for the Software Decision Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: Go-live of the Software Decision Assistant in software renewal decisions (depends on D1–D5). Estate map: Combines contracts, spend and usage for every product; Early warning: Flags renewals 120 days ahead with the evidence; Options: Compares renew, consolidate, replace or build, with costs; Decision record: Keeps each decision and its reasons. Acceptance: Renewals reviewed before the deadline 95%; Duplicate tools retired 40 a year; Software spend 88%; Time to prepare a renewal decision 2 days.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

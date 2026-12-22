@@ -1,0 +1,305 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Site Operations Workflow",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-22T03:55:34.565Z",
+  "slug": "transformation-delivery-manager-site-operations-workflow",
+  "title": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+  "role": {
+    "title": "Transformation Delivery Manager",
+    "employer": "",
+    "location": "London (Hybrid, FTC)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own operational improvement initiatives from discovery to handover."
+      },
+      {
+        "line": 5,
+        "text": "Map and analyse processes and find inefficiencies."
+      },
+      {
+        "line": 6,
+        "text": "Design future-state processes and ways of working."
+      },
+      {
+        "line": 7,
+        "text": "Gather requirements and work with IT on automation."
+      },
+      {
+        "line": 8,
+        "text": "Manage delivery plans, risks and dependencies."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Consulting, transformation or process improvement."
+      },
+      {
+        "line": 11,
+        "text": "Process mapping and operating model implementation."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A business delivering operational improvement and a new operating model."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A business delivering operational improvement and a new operating model",
+    "sector": "Professional services",
+    "problem": [
+      "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late"
+    ],
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ],
+    "process": "site operations"
+  },
+  "company": "A business delivering operational improvement and a new operating model",
+  "kase": {
+    "fit": {},
+    "product": "Site Operations Workflow",
+    "process": "site operations",
+    "headline": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+    "situation": "The business operates several logistics sites. Goods-in, picking exceptions and maintenance requests are recorded on paper or local spreadsheets, so central teams cannot see problems until they hit customers.",
+    "current": [
+      [
+        "Goods received",
+        "Checked on paper"
+      ],
+      [
+        "Exceptions",
+        "Shortages noted on spreadsheets"
+      ],
+      [
+        "Escalation",
+        "Phone and email between sites"
+      ],
+      [
+        "Reporting",
+        "Compiled weekly by hand"
+      ],
+      [
+        "Customer impact",
+        "Late deliveries found after the event"
+      ]
+    ],
+    "role": [
+      [
+        "Digital capture",
+        "Handheld forms replace paper at goods-in and picking"
+      ],
+      [
+        "Exception routing",
+        "Sends each exception to the owner with the evidence"
+      ],
+      [
+        "Daily summary",
+        "Drafts a site summary with trends"
+      ],
+      [
+        "Standard process",
+        "One process across all sites"
+      ]
+    ],
+    "people": "Site managers own every exception; central operations sets the standards.",
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own operational improvement initiatives from discovery to handover."
+      },
+      "id": "C1",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Map and analyse processes and find inefficiencies."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Design future-state processes and ways of working."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Gather requirements and work with IT on automation."
+      },
+      "id": "C4",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Manage delivery plans, risks and dependencies."
+      },
+      "id": "C5",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own operational improvement initiatives from discovery to handover.",
+      "where": "05 C1 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Map and analyse processes and find inefficiencies.",
+      "where": "05 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Design future-state processes and ways of working.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Gather requirements and work with IT on automation.",
+      "where": "05 C4 Workflow automation"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Manage delivery plans, risks and dependencies.",
+      "where": "05 C5 Delivery leadership"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Consulting, transformation or process improvement.",
+      "where": "06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Process mapping and operating model implementation.",
+      "where": "04 Assistant's role"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Site Operations Workflow in site operations\nGoal: Solve this problem for a business delivering operational improvement and a new operating model: Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late. The Site Operations Workflow supports: Digital capture; Exception routing; Daily summary; Standard process. Success: Exceptions resolved same day 35% → 90%; Late deliveries 6% → 2%; Time spent on weekly reporting 2 days → none; Sites on the standard process 1 → all.\nDeliverable 1: Discovery and opportunity assessment for the Site Operations Workflow. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Requirements and process redesign for the Site Operations Workflow. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Site Operations Workflow. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Workflow automation for the Site Operations Workflow. Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 5: Delivery leadership for the Site Operations Workflow. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Go-live of the Site Operations Workflow in site operations (depends on D1–D5). Digital capture: Handheld forms replace paper at goods-in and picking; Exception routing: Sends each exception to the owner with the evidence; Daily summary: Drafts a site summary with trends; Standard process: One process across all sites. Acceptance: Exceptions resolved same day 90%; Late deliveries 2%; Time spent on weekly reporting none; Sites on the standard process all.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

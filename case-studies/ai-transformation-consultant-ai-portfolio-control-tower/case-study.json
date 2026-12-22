@@ -1,0 +1,320 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Portfolio Control Tower",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-22T03:55:24.161Z",
+  "slug": "ai-transformation-consultant-ai-portfolio-control-tower",
+  "title": "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped",
+  "role": {
+    "title": "AI Transformation Consultant",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Identify and prioritise generative and agentic AI opportunities by commercial value, feasibility and risk."
+      },
+      {
+        "line": 5,
+        "text": "Engage frontline teams, assess workflows and identify automation and efficiency opportunities."
+      },
+      {
+        "line": 6,
+        "text": "Design AI-enabled processes and support pilots and implementation with technology teams and vendors."
+      },
+      {
+        "line": 7,
+        "text": "Facilitate workshops, support training and drive responsible AI adoption."
+      },
+      {
+        "line": 8,
+        "text": "Partner with senior leaders, translating AI capabilities into practical business solutions."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Business transformation, consulting, business analysis or process improvement background."
+      },
+      {
+        "line": 11,
+        "text": "Understanding of generative AI, agentic AI and LLMs."
+      },
+      {
+        "line": 12,
+        "text": "Track record delivering commercially valuable AI or automation use cases."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A consultancy helping financial services firms adopt generative and agentic AI."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A mid-size UK professional services firm",
+    "sector": "Professional services",
+    "problem": [
+      "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped"
+    ],
+    "outcomes": [
+      [
+        "Pilots with a baseline and target",
+        "15%",
+        "100%"
+      ],
+      [
+        "Time to prepare the portfolio review",
+        "5 days",
+        "half a day"
+      ],
+      [
+        "Pilots stopped or scaled within 3 months",
+        "20%",
+        "80%"
+      ],
+      [
+        "AI spend tracked against value",
+        "30%",
+        "100%"
+      ]
+    ],
+    "process": "AI portfolio management"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "product": "AI Portfolio Control Tower",
+    "process": "AI portfolio management",
+    "headline": "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped",
+    "situation": "The AI Centre of Excellence grew quickly. Pilots are tracked in slides and spreadsheets, budgets sit in different cost centres, and leadership decides on funding without comparable evidence.",
+    "current": [
+      [
+        "Idea raised",
+        "Logged differently by each team"
+      ],
+      [
+        "Pilot started",
+        "No common baseline or success measure"
+      ],
+      [
+        "Progress reported",
+        "Monthly slides, inconsistent"
+      ],
+      [
+        "Funding decision",
+        "Based on who presents best"
+      ],
+      [
+        "Scale or stop",
+        "Rarely decided; pilots linger"
+      ]
+    ],
+    "role": [
+      [
+        "Intake",
+        "One intake with a value, risk and effort estimate for every idea"
+      ],
+      [
+        "Baseline",
+        "Each pilot records its baseline and target before it starts"
+      ],
+      [
+        "Portfolio view",
+        "Live view of milestones, spend, risks and value across all pilots"
+      ],
+      [
+        "Decision pack",
+        "Drafts the monthly scale, continue or stop recommendations"
+      ]
+    ],
+    "people": "The AI steering group makes every funding decision; pilot owners confirm their figures.",
+    "outcomes": [
+      [
+        "Pilots with a baseline and target",
+        "15%",
+        "100%"
+      ],
+      [
+        "Time to prepare the portfolio review",
+        "5 days",
+        "half a day"
+      ],
+      [
+        "Pilots stopped or scaled within 3 months",
+        "20%",
+        "80%"
+      ],
+      [
+        "AI spend tracked against value",
+        "30%",
+        "100%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [
+    "LLMs"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Identify and prioritise generative and agentic AI opportunities by commercial value, feasibility and risk."
+      },
+      "id": "C1",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Engage frontline teams, assess workflows and identify automation and efficiency opportunities."
+      },
+      "id": "C2",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Design AI-enabled processes and support pilots and implementation with technology teams and vendors."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Facilitate workshops, support training and drive responsible AI adoption."
+      },
+      "id": "C4",
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the core operations tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Partner with senior leaders, translating AI capabilities into practical business solutions."
+      },
+      "id": "C5",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Identify and prioritise generative and agentic AI opportunities by commercial value, feasibility and risk.",
+      "where": "05 C1 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Engage frontline teams, assess workflows and identify automation and efficiency opportunities.",
+      "where": "05 C2 Workflow automation"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Design AI-enabled processes and support pilots and implementation with technology teams and vendors.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Facilitate workshops, support training and drive responsible AI adoption.",
+      "where": "05 C4 Adoption and training"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Partner with senior leaders, translating AI capabilities into practical business solutions.",
+      "where": "05 C5 Delivery leadership"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Business transformation, consulting, business analysis or process improvement background.",
+      "where": "06 Delivery · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Understanding of generative AI, agentic AI and LLMs.",
+      "where": "05 C1 AI agents and workflows · 05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Track record delivering commercially valuable AI or automation use cases.",
+      "where": "05 C2 Workflow automation · 06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Portfolio Control Tower in AI portfolio management\nGoal: Solve this problem for a mid-size UK professional services firm: Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped. The AI Portfolio Control Tower supports: Intake; Baseline; Portfolio view; Decision pack. Success: Pilots with a baseline and target 15% → 100%; Time to prepare the portfolio review 5 days → half a day; Pilots stopped or scaled within 3 months 20% → 80%; AI spend tracked against value 30% → 100%.\nDeliverable 1: AI agents and workflows for the AI Portfolio Control Tower. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 2: Workflow automation for the AI Portfolio Control Tower. Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 3: Solution design for the AI Portfolio Control Tower. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Adoption and training for the AI Portfolio Control Tower. Role-based training, champions in each team and simple guides, so people who are new to AI use the core operations tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 5: Delivery leadership for the AI Portfolio Control Tower. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 6: Go-live of the AI Portfolio Control Tower in AI portfolio management (depends on D1–D5). Intake: One intake with a value, risk and effort estimate for every idea; Baseline: Each pilot records its baseline and target before it starts; Portfolio view: Live view of milestones, spend, risks and value across all pilots; Decision pack: Drafts the monthly scale, continue or stop recommendations. Acceptance: Pilots with a baseline and target 100%; Time to prepare the portfolio review half a day; Pilots stopped or scaled within 3 months 80%; AI spend tracked against value 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

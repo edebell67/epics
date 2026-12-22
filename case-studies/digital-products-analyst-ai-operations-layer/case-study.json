@@ -1,0 +1,295 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Operations Layer",
+    "what": "Self-service data and embedded AI that run the fintech's onboarding, support and compliance work across jurisdictions",
+    "journey": [
+      "Data from product, payments and support lands in one governed warehouse",
+      "Teams answer their own questions with self-service analytics",
+      "AI drafts onboarding checks and support replies for staff approval",
+      "Compliance rules are applied per jurisdiction",
+      "Leaders see adoption and impact weekly"
+    ],
+    "success": "Onboarding time down 60%; 70% of data questions answered without the data team"
+  },
+  "generated": "2026-12-22T03:55:49.386Z",
+  "slug": "digital-products-analyst-ai-operations-layer",
+  "title": "Business customers wait nine days to be onboarded because every check is manual",
+  "role": {
+    "title": "Digital Products Analyst",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Engage business and operations teams to understand processes and challenges."
+      },
+      {
+        "line": 5,
+        "text": "Review manual, repetitive processes to find digitisation and automation opportunities."
+      },
+      {
+        "line": 6,
+        "text": "Document current-state processes and design future-state workflows."
+      },
+      {
+        "line": 7,
+        "text": "Identify bottlenecks, control weaknesses and root causes of recurring issues."
+      },
+      {
+        "line": 8,
+        "text": "Gather and document business requirements."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Business analysis with an understanding of banking operations and digital technologies."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A UK bank improving operational efficiency and customer experience through digitisation and automation."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "fintech",
+    "client": "A UK bank improving operational efficiency and customer experience through digitisation and automation",
+    "sector": "Financial services",
+    "problem": [
+      "Business customers wait nine days to be onboarded because every check is manual"
+    ],
+    "outcomes": [
+      [
+        "Time to onboard",
+        "9 days",
+        "2 days"
+      ],
+      [
+        "Applications needing follow-up",
+        "60%",
+        "25%"
+      ],
+      [
+        "Analyst hours per case",
+        "3",
+        "0.8"
+      ],
+      [
+        "Abandoned applications",
+        "22%",
+        "9%"
+      ]
+    ],
+    "process": "business customer onboarding"
+  },
+  "company": "A UK bank improving operational efficiency and customer experience through digitisation and automation",
+  "kase": {
+    "fit": {},
+    "process": "business customer onboarding",
+    "headline": "Business customers wait nine days to be onboarded because every check is manual",
+    "situation": "The fintech is expanding into new jurisdictions. Each business application is checked by hand against different rules, and the data team is a bottleneck for every question.",
+    "current": [
+      [
+        "Application submitted",
+        "Documents in different formats"
+      ],
+      [
+        "KYB checks",
+        "Analyst checks registries by hand"
+      ],
+      [
+        "Risk review",
+        "Rules differ per country"
+      ],
+      [
+        "Questions to customer",
+        "Back-and-forth by email"
+      ],
+      [
+        "Account opened",
+        "Nine days on average"
+      ]
+    ],
+    "role": [
+      [
+        "Document reading",
+        "Extracts company, owner and address details"
+      ],
+      [
+        "Registry checks",
+        "Runs the checks for that jurisdiction automatically"
+      ],
+      [
+        "Risk summary",
+        "Summarises the risk with each source cited"
+      ],
+      [
+        "Customer follow-up",
+        "Drafts precise requests for missing items"
+      ]
+    ],
+    "people": "Compliance approves every account and every risk decision.",
+    "outcomes": [
+      [
+        "Time to onboard",
+        "9 days",
+        "2 days"
+      ],
+      [
+        "Applications needing follow-up",
+        "60%",
+        "25%"
+      ],
+      [
+        "Analyst hours per case",
+        "3",
+        "0.8"
+      ],
+      [
+        "Abandoned applications",
+        "22%",
+        "9%"
+      ]
+    ]
+  },
+  "stack": [
+    "SQL",
+    "dbt",
+    "Snowflake",
+    "Python",
+    "Azure OpenAI",
+    "Looker",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Engage business and operations teams to understand processes and challenges."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the onboarding, support and compliance process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Review manual, repetitive processes to find digitisation and automation opportunities."
+      },
+      "id": "C2",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive onboarding, support and compliance steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Document current-state processes and design future-state workflows."
+      },
+      "id": "C3",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real onboarding, support and compliance work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Identify bottlenecks, control weaknesses and root causes of recurring issues."
+      },
+      "id": "C4",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Gather and document business requirements."
+      },
+      "id": "C5",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Engage business and operations teams to understand processes and challenges.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Review manual, repetitive processes to find digitisation and automation opportunities.",
+      "where": "05 C2 Workflow automation"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Document current-state processes and design future-state workflows.",
+      "where": "05 C3 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Identify bottlenecks, control weaknesses and root causes of recurring issues.",
+      "where": "05 C4 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Gather and document business requirements.",
+      "where": "05 C5 AI agents and workflows"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Business analysis with an understanding of banking operations and digital technologies.",
+      "where": "05 C1 Requirements and process redesign · 05 Architecture · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Operations Layer in business customer onboarding\nGoal: Solve this problem for a UK bank improving operational efficiency and customer experience through digitisation and automation: Business customers wait nine days to be onboarded because every check is manual. The AI Operations Layer supports: Document reading; Registry checks; Risk summary; Customer follow-up. Success: Time to onboard 9 days → 2 days; Applications needing follow-up 60% → 25%; Analyst hours per case 3 → 0.8; Abandoned applications 22% → 9%.\nDeliverable 1: Requirements and process redesign for the AI Operations Layer. Current and future-state maps of the onboarding, support and compliance process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Workflow automation for the AI Operations Layer. Repetitive onboarding, support and compliance steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 3: Discovery and opportunity assessment for the AI Operations Layer. Shadow real onboarding, support and compliance work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 4: Conversational experience for the AI Operations Layer. One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: AI agents and workflows for the AI Operations Layer. A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Go-live of the AI Operations Layer in business customer onboarding (depends on D1–D5). Document reading: Extracts company, owner and address details; Registry checks: Runs the checks for that jurisdiction automatically; Risk summary: Summarises the risk with each source cited; Customer follow-up: Drafts precise requests for missing items. Acceptance: Time to onboard 2 days; Applications needing follow-up 25%; Analyst hours per case 0.8; Abandoned applications 9%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

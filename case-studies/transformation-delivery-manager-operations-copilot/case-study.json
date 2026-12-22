@@ -1,0 +1,294 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Operations Copilot",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-22T03:55:38.566Z",
+  "slug": "transformation-delivery-manager-operations-copilot",
+  "title": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+  "role": {
+    "title": "Transformation Delivery Manager",
+    "employer": "",
+    "location": "London (Hybrid, FTC)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Lead business transformation and operational improvement from discovery to implementation."
+      },
+      {
+        "line": 5,
+        "text": "Map current and future-state processes."
+      },
+      {
+        "line": 6,
+        "text": "Drive process redesign and operating model change."
+      },
+      {
+        "line": 7,
+        "text": "Gather requirements and run workshops."
+      },
+      {
+        "line": 8,
+        "text": "Identify automation and system improvements with technology teams."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Transformation delivery, consulting or senior business analysis."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A growing organisation implementing a new operating model across business functions."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A growing organisation implementing a new operating model across business functions",
+    "sector": "Professional services",
+    "problem": [
+      "Month-end close takes eight days because shared-services teams re-key and chase data by email"
+    ],
+    "outcomes": [
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ],
+    "process": "month-end close"
+  },
+  "company": "A growing organisation implementing a new operating model across business functions",
+  "kase": {
+    "fit": {},
+    "process": "month-end close",
+    "headline": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+    "situation": "Finance runs from a shared-services centre serving several business units, each with its own systems. Journals, accruals and reconciliations are prepared in spreadsheets and chased by email.",
+    "current": [
+      [
+        "Period ends",
+        "Data requested from each unit by email"
+      ],
+      [
+        "Data collected",
+        "Arrives late and in different formats"
+      ],
+      [
+        "Journals and accruals",
+        "Prepared in spreadsheets"
+      ],
+      [
+        "Reconciliations",
+        "Breaks investigated by hand"
+      ],
+      [
+        "Reporting pack",
+        "Ready on day eight"
+      ]
+    ],
+    "role": [
+      [
+        "Data collection",
+        "Pulls period data from each unit's system"
+      ],
+      [
+        "Draft journals",
+        "Prepares recurring journals and accruals for review"
+      ],
+      [
+        "Reconciliation",
+        "Matches balances and explains differences"
+      ],
+      [
+        "Close tracker",
+        "Shows what is done, late or blocked"
+      ]
+    ],
+    "people": "Accountants approve every journal; the financial controller signs off the close.",
+    "outcomes": [
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Lead business transformation and operational improvement from discovery to implementation."
+      },
+      "id": "C1",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Map current and future-state processes."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Drive process redesign and operating model change."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Gather requirements and run workshops."
+      },
+      "id": "C4",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Identify automation and system improvements with technology teams."
+      },
+      "id": "C5",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Lead business transformation and operational improvement from discovery to implementation.",
+      "where": "05 C1 Discovery and opportunity assessment"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Map current and future-state processes.",
+      "where": "05 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Drive process redesign and operating model change.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Gather requirements and run workshops.",
+      "where": "05 C4 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Identify automation and system improvements with technology teams.",
+      "where": "05 C5 Workflow automation"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Transformation delivery, consulting or senior business analysis.",
+      "where": "05 C2 Requirements and process redesign · 06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Operations Copilot in month-end close\nGoal: Solve this problem for a growing organisation implementing a new operating model across business functions: Month-end close takes eight days because shared-services teams re-key and chase data by email. The Operations Copilot supports: Data collection; Draft journals; Reconciliation; Close tracker. Success: Month-end close 8 days → 4 days; Re-keyed entries 1,200 a month → 150 a month; Reconciliation breaks open at day 5 90 → 15; Staff time on recurring admin 30% → 15%.\nDeliverable 1: Discovery and opportunity assessment for the Operations Copilot. Shadow real core operations work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 2: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 5: Workflow automation for the Operations Copilot. Repetitive core operations steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 6: Go-live of the Operations Copilot in month-end close (depends on D1–D5). Data collection: Pulls period data from each unit's system; Draft journals: Prepares recurring journals and accruals for review; Reconciliation: Matches balances and explains differences; Close tracker: Shows what is done, late or blocked. Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

@@ -1,0 +1,313 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Agentic Retrieval Engine",
+    "what": "One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited",
+    "journey": [
+      "Content from document stores, wikis and email is indexed",
+      "Each item is classified, given an owner and a retention rule",
+      "Staff ask questions in plain English",
+      "Answers cite sources the user is permitted to see",
+      "Gaps and stale content go back to content owners"
+    ],
+    "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
+  },
+  "generated": "2026-12-22T03:55:46.141Z",
+  "slug": "ai-technical-architect-agentic-retrieval-engine",
+  "title": "Users stop trusting the AI retrieval product because answer quality is never measured",
+  "role": {
+    "title": "AI Technical Architect",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Assess processes and systems to find where AI adds value or reduces risk."
+      },
+      {
+        "line": 5,
+        "text": "Act as technical authority on AI with engineering and IT."
+      },
+      {
+        "line": 6,
+        "text": "Own AI policy, governance, risk assessment and compliance."
+      },
+      {
+        "line": 7,
+        "text": "Advise leadership on AI strategy and risk."
+      },
+      {
+        "line": 8,
+        "text": "Design platforms for agentic AI workflows with secure boundaries and human oversight."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 10,
+        "text": "Python, TypeScript and modern LLM platforms."
+      },
+      {
+        "line": 11,
+        "text": "AI security and testing."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A UK business building agentic AI platforms with strong governance."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "documents",
+    "client": "A UK business building agentic AI platforms with strong governance",
+    "sector": "Banking",
+    "problem": [
+      "Users stop trusting the AI retrieval product because answer quality is never measured"
+    ],
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ],
+    "process": "research and answer retrieval"
+  },
+  "company": "A UK business building agentic AI platforms with strong governance",
+  "kase": {
+    "fit": {},
+    "product": "Agentic Retrieval Engine",
+    "process": "research and answer retrieval",
+    "headline": "Users stop trusting the AI retrieval product because answer quality is never measured",
+    "situation": "A global organisation runs an AI product that searches its own content and answers questions for professional users. New sources and tools are added often, but there is no shared way to measure answer quality, so regressions reach users first.",
+    "current": [
+      [
+        "User asks a question",
+        "Single retrieval pass over all sources"
+      ],
+      [
+        "Answer generated",
+        "Citations sometimes missing or wrong"
+      ],
+      [
+        "New source or tool added",
+        "Tested by spot checks"
+      ],
+      [
+        "Release",
+        "No quality gate"
+      ],
+      [
+        "Feedback",
+        "Complaints arrive after users lose trust"
+      ]
+    ],
+    "role": [
+      [
+        "Plan the search",
+        "An agent breaks the question down and chooses which sources and tools to use"
+      ],
+      [
+        "Retrieve and cite",
+        "Every claim in the answer links to its source passage"
+      ],
+      [
+        "Evaluate",
+        "A scored test set runs before every release, with quality thresholds"
+      ],
+      [
+        "Monitor",
+        "Live quality, cost and latency tracked per source and tool"
+      ]
+    ],
+    "people": "Product owns the quality thresholds; content owners approve new sources; users rate answers.",
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "GCP",
+    "Vertex AI",
+    "Document AI",
+    "BigQuery",
+    "Collibra",
+    "SharePoint APIs"
+  ],
+  "named": [
+    "Python",
+    "LLMs"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Assess processes and systems to find where AI adds value or reduces risk."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Act as technical authority on AI with engineering and IT."
+      },
+      "id": "C2",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Own AI policy, governance, risk assessment and compliance."
+      },
+      "id": "C3",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Advise leadership on AI strategy and risk."
+      },
+      "id": "C4",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Design platforms for agentic AI workflows with secure boundaries and human oversight."
+      },
+      "id": "C5",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Assess processes and systems to find where AI adds value or reduces risk.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Act as technical authority on AI with engineering and IT.",
+      "where": "05 C2 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Own AI policy, governance, risk assessment and compliance.",
+      "where": "05 C3 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Advise leadership on AI strategy and risk.",
+      "where": "05 C4 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Design platforms for agentic AI workflows with secure boundaries and human oversight.",
+      "where": "05 C5 AI agents and workflows"
+    },
+    {
+      "kind": "Requirement",
+      "line": 10,
+      "text": "Python, TypeScript and modern LLM platforms.",
+      "where": "05 Architecture · 09 Why me"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "AI security and testing.",
+      "where": "09 Why me"
+    }
+  ],
+  "experience": [
+    "Generative AI: 3 years, including production agentic systems",
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Agentic Retrieval Engine in research and answer retrieval\nGoal: Solve this problem for a UK business building agentic AI platforms with strong governance: Users stop trusting the AI retrieval product because answer quality is never measured. The Agentic Retrieval Engine supports: Plan the search; Retrieve and cite; Evaluate; Monitor. Success: Answers with correct citations 78% → 97%; Quality regressions reaching users 6 a quarter → 0–1 a quarter; Time to add a new source safely 6 weeks → 1 week; Weekly active users 100% → 145%.\nDeliverable 1: Requirements and process redesign for the Agentic Retrieval Engine. Current and future-state maps of the knowledge and content process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Hands-on build for the Agentic Retrieval Engine. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 3: Data and governance for the Agentic Retrieval Engine. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 4: Delivery leadership for the Agentic Retrieval Engine. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 5: AI agents and workflows for the Agentic Retrieval Engine. A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Go-live of the Agentic Retrieval Engine in research and answer retrieval (depends on D1–D5). Plan the search: An agent breaks the question down and chooses which sources and tools to use; Retrieve and cite: Every claim in the answer links to its source passage; Evaluate: A scored test set runs before every release, with quality thresholds; Monitor: Live quality, cost and latency tracked per source and tool. Acceptance: Answers with correct citations 97%; Quality regressions reaching users 0–1 a quarter; Time to add a new source safely 1 week; Weekly active users 145%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
