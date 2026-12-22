@@ -1,0 +1,293 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Agentic Retrieval Engine",
+    "what": "One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited",
+    "journey": [
+      "Content from document stores, wikis and email is indexed",
+      "Each item is classified, given an owner and a retention rule",
+      "Staff ask questions in plain English",
+      "Answers cite sources the user is permitted to see",
+      "Gaps and stale content go back to content owners"
+    ],
+    "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
+  },
+  "generated": "2026-12-22T11:25:08.521Z",
+  "slug": "senior-ai-architect-and-capability-agentic-retrieval-engine",
+  "title": "Users stop trusting the AI retrieval product because answer quality is never measured",
+  "role": {
+    "title": "Senior AI Architect and Capability Coach",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Design AI reference architectures, principles and technical standards."
+      },
+      {
+        "line": 5,
+        "text": "Build reusable RAG and agent services; make model selection and build-versus-buy decisions."
+      },
+      {
+        "line": 6,
+        "text": "Cover integration, identity, security, data governance and monitoring."
+      },
+      {
+        "line": 7,
+        "text": "Apply Responsible AI, privacy and risk controls."
+      },
+      {
+        "line": 8,
+        "text": "Coach teams through architecture reviews, design clinics and knowledge transfer."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An enterprise building reusable AI services on Azure and Databricks with RAG, agents and governance."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "documents",
+    "client": "A UK bank",
+    "sector": "Banking",
+    "problem": [
+      "Users stop trusting the AI retrieval product because answer quality is never measured"
+    ],
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ],
+    "process": "research and answer retrieval"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "product": "Agentic Retrieval Engine",
+    "process": "research and answer retrieval",
+    "headline": "Users stop trusting the AI retrieval product because answer quality is never measured",
+    "situation": "A global organisation runs an AI product that searches its own content and answers questions for professional users. New sources and tools are added often, but there is no shared way to measure answer quality, so regressions reach users first.",
+    "current": [
+      [
+        "User asks a question",
+        "Single retrieval pass over all sources"
+      ],
+      [
+        "Answer generated",
+        "Citations sometimes missing or wrong"
+      ],
+      [
+        "New source or tool added",
+        "Tested by spot checks"
+      ],
+      [
+        "Release",
+        "No quality gate"
+      ],
+      [
+        "Feedback",
+        "Complaints arrive after users lose trust"
+      ]
+    ],
+    "role": [
+      [
+        "Plan the search",
+        "An agent breaks the question down and chooses which sources and tools to use"
+      ],
+      [
+        "Retrieve and cite",
+        "Every claim in the answer links to its source passage"
+      ],
+      [
+        "Evaluate",
+        "A scored test set runs before every release, with quality thresholds"
+      ],
+      [
+        "Monitor",
+        "Live quality, cost and latency tracked per source and tool"
+      ]
+    ],
+    "people": "Product owns the quality thresholds; content owners approve new sources; users rate answers.",
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ]
+  },
+  "stack": [
+    "RAG",
+    "Azure",
+    "Databricks",
+    "GCP",
+    "Vertex AI",
+    "Document AI",
+    "BigQuery",
+    "Collibra",
+    "SharePoint APIs"
+  ],
+  "named": [
+    "RAG",
+    "Azure",
+    "Databricks"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Design AI reference architectures, principles and technical standards."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Build reusable RAG and agent services; make model selection and build-versus-buy decisions."
+      },
+      "id": "C2",
+      "key": 7,
+      "name": "Model gateway and routing",
+      "does": "A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets.",
+      "proof": "Routing tests per task type; failover drill; monthly cost against budget."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Cover integration, identity, security, data governance and monitoring."
+      },
+      "id": "C3",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Apply Responsible AI, privacy and risk controls."
+      },
+      "id": "C4",
+      "key": 10,
+      "name": "Security and responsible AI",
+      "does": "Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage.",
+      "proof": "Red-team test suite before each release; access reviews; explainability notes per decision."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Coach teams through architecture reviews, design clinics and knowledge transfer."
+      },
+      "id": "C5",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Design AI reference architectures, principles and technical standards.",
+      "where": "05 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Build reusable RAG and agent services; make model selection and build-versus-buy decisions.",
+      "where": "05 C2 Model gateway and routing"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Cover integration, identity, security, data governance and monitoring.",
+      "where": "05 C3 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Apply Responsible AI, privacy and risk controls.",
+      "where": "05 C4 Security and responsible AI"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Coach teams through architecture reviews, design clinics and knowledge transfer.",
+      "where": "05 C5 Conversational experience"
+    }
+  ],
+  "experience": [
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "RAG: 1 year of hands-on build",
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Agentic Retrieval Engine in research and answer retrieval\nGoal: Solve this problem for a UK bank: Users stop trusting the AI retrieval product because answer quality is never measured. The Agentic Retrieval Engine supports: Plan the search; Retrieve and cite; Evaluate; Monitor. Success: Answers with correct citations 78% → 97%; Quality regressions reaching users 6 a quarter → 0–1 a quarter; Time to add a new source safely 6 weeks → 1 week; Weekly active users 100% → 145%.\nDeliverable 1: Solution design for the Agentic Retrieval Engine. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Model gateway and routing for the Agentic Retrieval Engine. A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets. Acceptance: Routing tests per task type; failover drill; monthly cost against budget.\nDeliverable 3: Data and governance for the Agentic Retrieval Engine. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 4: Security and responsible AI for the Agentic Retrieval Engine. Managed identities and least-privilege access, secrets in Key Vault, private networking, plus guardrails against prompt injection, excessive agency and data leakage. Acceptance: Red-team test suite before each release; access reviews; explainability notes per decision.\nDeliverable 5: Conversational experience for the Agentic Retrieval Engine. One set of agents serves chat, voice and email for operations, risk and customer-facing staff, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 6: Go-live of the Agentic Retrieval Engine in research and answer retrieval (depends on D1–D5). Plan the search: An agent breaks the question down and chooses which sources and tools to use; Retrieve and cite: Every claim in the answer links to its source passage; Evaluate: A scored test set runs before every release, with quality thresholds; Monitor: Live quality, cost and latency tracked per source and tool. Acceptance: Answers with correct citations 97%; Quality regressions reaching users 0–1 a quarter; Time to add a new source safely 1 week; Weekly active users 145%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

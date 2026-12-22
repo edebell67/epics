@@ -10,7 +10,7 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Solve this problem for a global energy technology company with a portfolio of subsurface data products: Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time. The Enterprise Onboarding Platform supports: Requirements templates; Integration catalogue; Configuration checks; Go-live readiness. Success: Time to go live 6 months → 10 weeks; Integrations reused 10% → 70%; Defects after go-live 40 → 8; Services margin 15% → 32%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit.",
+  "contract": "Goal: Solve this problem for a digital energy supplier building B2B EV charging products for fleet managers and drivers across a large connected charger network: Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time. The Enterprise Onboarding Platform supports: Requirements templates; Integration catalogue; Configuration checks; Go-live readiness. Success: Time to go live 6 months → 10 weeks; Integrations reused 10% → 70%; Defects after go-live 40 → 8; Services margin 15% → 32%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
   "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
@@ -41,10 +41,10 @@
       "tag": "Boundary",
       "title": "Data contract and identifiers",
       "code": "app/contracts.py",
-      "summary": "Shared definitions for MetricEvent, ProcessRecord, BaselineMeasure, ContentItem and SyncRecord used by every component.",
+      "summary": "Shared definitions for MetricEvent, WorkflowRun, Approval, ContentItem and SyncRecord used by every component.",
       "purpose": "Make every component exchange the same typed records so they can be built and tested independently.",
       "steps": [
-        "Define each entity: MetricEvent, ProcessRecord, BaselineMeasure, ContentItem, SyncRecord.",
+        "Define each entity: MetricEvent, WorkflowRun, Approval, ContentItem, SyncRecord.",
         "Give every record a stable ID and link it to its parent record and deliverable ID.",
         "Define status values and allowed transitions.",
         "Write fixture files with realistic sample records.",
@@ -102,18 +102,18 @@
         {
           "id": "F_contract.2",
           "tag": "Entity",
-          "title": "ProcessRecord contract",
-          "summary": "Fields, ID, owner link and status values for ProcessRecord.",
-          "code": "app/contracts.py#ProcessRecord",
+          "title": "WorkflowRun contract",
+          "summary": "Fields, ID, owner link and status values for WorkflowRun.",
+          "code": "app/contracts.py#WorkflowRun",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for ProcessRecord.",
+          "purpose": "Fields, ID, owner link and status values for WorkflowRun.",
           "steps": [
-            "Fields, ID, owner link and status values for ProcessRecord.",
-            "Write the completion test: Valid and invalid ProcessRecord fixtures behave as expected.",
+            "Fields, ID, owner link and status values for WorkflowRun.",
+            "Write the completion test: Valid and invalid WorkflowRun fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid ProcessRecord fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#ProcessRecord plus the result of the completion test.",
+          "test": "Valid and invalid WorkflowRun fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#WorkflowRun plus the result of the completion test.",
           "deps": [
             "F_contract.1"
           ],
@@ -138,18 +138,18 @@
         {
           "id": "F_contract.3",
           "tag": "Entity",
-          "title": "BaselineMeasure contract",
-          "summary": "Fields, ID, owner link and status values for BaselineMeasure.",
-          "code": "app/contracts.py#BaselineMeasure",
+          "title": "Approval contract",
+          "summary": "Fields, ID, owner link and status values for Approval.",
+          "code": "app/contracts.py#Approval",
           "status": "Planned",
-          "purpose": "Fields, ID, owner link and status values for BaselineMeasure.",
+          "purpose": "Fields, ID, owner link and status values for Approval.",
           "steps": [
-            "Fields, ID, owner link and status values for BaselineMeasure.",
-            "Write the completion test: Valid and invalid BaselineMeasure fixtures behave as expected.",
+            "Fields, ID, owner link and status values for Approval.",
+            "Write the completion test: Valid and invalid Approval fixtures behave as expected.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Valid and invalid BaselineMeasure fixtures behave as expected.",
-          "evidence": "Code at app/contracts.py#BaselineMeasure plus the result of the completion test.",
+          "test": "Valid and invalid Approval fixtures behave as expected.",
+          "evidence": "Code at app/contracts.py#Approval plus the result of the completion test.",
           "deps": [
             "F_contract.2"
           ],
@@ -409,22 +409,22 @@
     {
       "id": "D1",
       "lane": "build",
-      "tag": "Component",
-      "title": "Requirements and process redesign for the Enterprise…",
-      "code": "app/requirements_and_process_redesig/",
-      "summary": "Implement: Requirements and process redesign for the Enterprise Onboarding Platform.",
-      "purpose": "Deliver “Requirements and process redesign for the Enterprise Onboarding Platform” as a component with a clear input, output and owner.",
+      "tag": "Reporting",
+      "title": "Engagement tracking and weekly report",
+      "code": "app/reporting/",
+      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
+      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
       "steps": [
-        "Confirm the expected outcome and acceptance with the owner.",
-        "Define inputs and outputs against the data contract.",
-        "Build the smallest working version.",
-        "Test against the agreed acceptance.",
-        "Document how to run it."
+        "Agree the metric list and exact definitions with the owner.",
+        "Capture the events each metric needs from intake, replies, follow-up and booking.",
+        "Compute weekly figures with the previous week for comparison.",
+        "Render the report (one page) and deliver it on a fixed day.",
+        "Keep each week's figures so trends can be shown."
       ],
-      "test": "Owner acceptance: Acceptance: Traceable requirements, each with an acceptance test and named reviewer. Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
-      "evidence": "Code, test result and owner sign-off.",
+      "test": "Owner acceptance: Each is gated on measured results before more volume or scope is added. For a test week, every figure in the report can be recomputed from the stored events.",
+      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
       "questions": [
-        "What does done look like for D1?"
+        "Which metrics matter most, and who receives the weekly report, in what format?"
       ],
       "status": "Planned",
       "serves": [
@@ -433,16 +433,115 @@
       "lines": [
         3
       ],
-      "label": "Requirements and process redesign for the Enterprise Onboarding Platform",
-      "deps": [
-        "F_contract"
+      "label": "Delivery leadership for the Enterprise Onboarding Platform",
+      "deps": [],
+      "children": [
+        {
+          "id": "D1.1",
+          "tag": "Contract",
+          "title": "Metric definitions",
+          "summary": "Name, formula, source events and owner per metric.",
+          "code": "config/metrics.yaml",
+          "status": "Planned",
+          "purpose": "Name, formula, source events and owner per metric.",
+          "steps": [
+            "Name, formula, source events and owner per metric.",
+            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Owner approves definitions before any report is sent.",
+          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "deps": [],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "human",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.2",
+          "tag": "Data",
+          "title": "Event capture",
+          "summary": "Emit an event at each step the metrics need.",
+          "code": "app/reporting/events.py",
+          "status": "Planned",
+          "purpose": "Emit an event at each step the metrics need.",
+          "steps": [
+            "Emit an event at each step the metrics need.",
+            "Write the completion test: No metric depends on data that is not captured.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "No metric depends on data that is not captured.",
+          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
+          "deps": [
+            "D1.1"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        },
+        {
+          "id": "D1.3",
+          "tag": "Output",
+          "title": "Weekly report job",
+          "summary": "Scheduled job builds and sends the one-page report.",
+          "code": "app/reporting/weekly.py",
+          "status": "Planned",
+          "purpose": "Scheduled job builds and sends the one-page report.",
+          "steps": [
+            "Scheduled job builds and sends the one-page report.",
+            "Write the completion test: Report figures reconcile to stored events.",
+            "Record the code location and test result as evidence."
+          ],
+          "test": "Report figures reconcile to stored events.",
+          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
+          "deps": [
+            "D1.2"
+          ],
+          "questions": [],
+          "serves": [
+            "D1"
+          ],
+          "lines": [
+            3
+          ],
+          "children": [],
+          "mode": "auto",
+          "mix": {
+            "auto": 0,
+            "assist": 0,
+            "human": 0,
+            "setup": 0
+          }
+        }
       ],
-      "children": [],
-      "mode": "human",
+      "mode": "auto",
       "mix": {
-        "auto": 0,
+        "auto": 2,
         "assist": 0,
-        "human": 0,
+        "human": 1,
         "setup": 0
       }
     },
@@ -588,21 +687,22 @@
     {
       "id": "D3",
       "lane": "build",
-      "tag": "Discovery",
-      "title": "Discovery and baseline",
-      "code": "docs/discovery/",
-      "summary": "Record how the work runs today and the baseline to measure against.",
-      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
+      "tag": "Component",
+      "title": "Requirements and process redesign for the Enterprise…",
+      "code": "app/requirements_and_process_redesig/",
+      "summary": "Implement: Requirements and process redesign for the Enterprise Onboarding Platform.",
+      "purpose": "Deliver “Requirements and process redesign for the Enterprise Onboarding Platform” as a component with a clear input, output and owner.",
       "steps": [
-        "List processes in scope with owner and frequency.",
-        "Interview the people who do the work; record exceptions.",
-        "Map the current flow and pain points.",
-        "Record the baseline (time, volume, errors)."
+        "Confirm the expected outcome and acceptance with the owner.",
+        "Define inputs and outputs against the data contract.",
+        "Build the smallest working version.",
+        "Test against the agreed acceptance.",
+        "Document how to run it."
       ],
-      "test": "Owner acceptance: Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against…. Owner confirms the current-state map and baseline figures are accurate.",
-      "evidence": "Current-state map, interview notes and baseline sheet.",
+      "test": "Owner acceptance: Acceptance: Traceable requirements, each with an acceptance test and named reviewer. Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+      "evidence": "Code, test result and owner sign-off.",
       "questions": [
-        "Who should be interviewed?"
+        "What does done look like for D3?"
       ],
       "status": "Planned",
       "serves": [
@@ -611,104 +711,37 @@
       "lines": [
         5
       ],
-      "label": "Discovery and opportunity assessment for the Enterprise Onboarding Platform",
-      "deps": [],
-      "children": [
-        {
-          "id": "D3.1",
-          "tag": "Map",
-          "title": "Current-state map",
-          "summary": "Steps, owners, systems and exceptions as they run today.",
-          "code": "docs/discovery/current_state.md",
-          "status": "Planned",
-          "purpose": "Steps, owners, systems and exceptions as they run today.",
-          "steps": [
-            "Steps, owners, systems and exceptions as they run today.",
-            "Write the completion test: Owner signs off the map.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Owner signs off the map.",
-          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
-          "deps": [],
-          "questions": [],
-          "serves": [
-            "D3"
-          ],
-          "lines": [
-            5
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D3.2",
-          "tag": "Measure",
-          "title": "Baseline sheet",
-          "summary": "Time, volume and error figures with sources.",
-          "code": "docs/discovery/baseline.csv",
-          "status": "Planned",
-          "purpose": "Time, volume and error figures with sources.",
-          "steps": [
-            "Time, volume and error figures with sources.",
-            "Write the completion test: Each figure has a source.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Each figure has a source.",
-          "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
-          "deps": [
-            "D3.1"
-          ],
-          "questions": [],
-          "serves": [
-            "D3"
-          ],
-          "lines": [
-            5
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        }
+      "label": "Requirements and process redesign for the Enterprise Onboarding Platform",
+      "deps": [
+        "F_contract"
       ],
+      "children": [],
       "mode": "human",
       "mix": {
         "auto": 0,
         "assist": 0,
-        "human": 2,
+        "human": 0,
         "setup": 0
       }
     },
     {
       "id": "D4",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Build",
+      "title": "Workflow build",
+      "code": "app/workflows/",
+      "summary": "Build each workflow in this deliverable against its approved playbook, with approval points kept human.",
+      "purpose": "Implement every workflow named in this deliverable, each one testable on its own with known-answer cases.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "Take the approved playbook for each workflow.",
+        "Build inputs, processing and outputs against the data contract.",
+        "Keep human approval at the points the playbook marks.",
+        "Run known-answer cases and record results.",
+        "Package configuration and prompts with version numbers."
       ],
-      "test": "Owner acceptance: Each is gated on measured results before more volume or scope is added. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
-      "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
-      ],
+      "test": "Owner acceptance: Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Every workflow in the deliverable passes its known-answer cases with approvals recorded.",
+      "evidence": "Code, configuration and the known-answer results per workflow.",
+      "questions": [],
       "status": "Planned",
       "serves": [
         "D4"
@@ -716,115 +749,18 @@
       "lines": [
         6
       ],
-      "label": "Delivery leadership for the Enterprise Onboarding Platform",
-      "deps": [],
-      "children": [
-        {
-          "id": "D4.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
-          "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
-          "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
-          "deps": [],
-          "questions": [],
-          "serves": [
-            "D4"
-          ],
-          "lines": [
-            6
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D4.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
-          "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
-          "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
-          "deps": [
-            "D4.1"
-          ],
-          "questions": [],
-          "serves": [
-            "D4"
-          ],
-          "lines": [
-            6
-          ],
-          "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D4.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
-          "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
-          "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
-          "deps": [
-            "D4.2"
-          ],
-          "questions": [],
-          "serves": [
-            "D4"
-          ],
-          "lines": [
-            6
-          ],
-          "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        }
+      "label": "Hands-on build for the Enterprise Onboarding Platform",
+      "deps": [
+        "F_contract",
+        "F_access",
+        "F_controls"
       ],
-      "mode": "auto",
+      "children": [],
+      "mode": "assist",
       "mix": {
-        "auto": 2,
+        "auto": 0,
         "assist": 0,
-        "human": 1,
+        "human": 0,
         "setup": 0
       }
     },
@@ -1072,8 +1008,8 @@
           "id": "V_e2e.1",
           "tag": "D1",
           "title": "D1 scenario",
-          "summary": "Requirements and process redesign for the Enterprise Onboarding Platform",
-          "purpose": "Acceptance scenario for D1: Requirements and process redesign for the Enterprise Onboarding Platform",
+          "summary": "Delivery leadership for the Enterprise Onboarding Platform",
+          "purpose": "Acceptance scenario for D1: Delivery leadership for the Enterprise Onboarding Platform",
           "code": "tests/e2e/test_d1.py",
           "status": "Planned",
           "steps": [
@@ -1081,7 +1017,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+          "test": "Each is gated on measured results before more volume or scope is added",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D1"
@@ -1140,8 +1076,8 @@
           "id": "V_e2e.3",
           "tag": "D3",
           "title": "D3 scenario",
-          "summary": "Discovery and opportunity assessment for the Enterprise Onboarding Platform",
-          "purpose": "Acceptance scenario for D3: Discovery and opportunity assessment for the Enterprise Onboarding Platform",
+          "summary": "Requirements and process redesign for the Enterprise Onboarding Platform",
+          "purpose": "Acceptance scenario for D3: Requirements and process redesign for the Enterprise Onboarding Platform",
           "code": "tests/e2e/test_d3.py",
           "status": "Planned",
           "steps": [
@@ -1149,7 +1085,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against…",
+          "test": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D3"
@@ -1174,8 +1110,8 @@
           "id": "V_e2e.4",
           "tag": "D4",
           "title": "D4 scenario",
-          "summary": "Delivery leadership for the Enterprise Onboarding Platform",
-          "purpose": "Acceptance scenario for D4: Delivery leadership for the Enterprise Onboarding Platform",
+          "summary": "Hands-on build for the Enterprise Onboarding Platform",
+          "purpose": "Acceptance scenario for D4: Hands-on build for the Enterprise Onboarding Platform",
           "code": "tests/e2e/test_d4.py",
           "status": "Planned",
           "steps": [
@@ -1183,7 +1119,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Each is gated on measured results before more volume or scope is added",
+          "test": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D4"
@@ -1367,8 +1303,8 @@
   "deliverables": [
     {
       "id": "D1",
-      "title": "Requirements and process redesign for the Enterprise Onboarding Platform",
-      "accept": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
+      "title": "Delivery leadership for the Enterprise Onboarding Platform",
+      "accept": "Each is gated on measured results before more volume or scope is added",
       "line": 3
     },
     {
@@ -1379,14 +1315,14 @@
     },
     {
       "id": "D3",
-      "title": "Discovery and opportunity assessment for the Enterprise Onboarding Platform",
-      "accept": "Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against…",
+      "title": "Requirements and process redesign for the Enterprise Onboarding Platform",
+      "accept": "Acceptance: Traceable requirements, each with an acceptance test and named reviewer",
       "line": 5
     },
     {
       "id": "D4",
-      "title": "Delivery leadership for the Enterprise Onboarding Platform",
-      "accept": "Each is gated on measured results before more volume or scope is added",
+      "title": "Hands-on build for the Enterprise Onboarding Platform",
+      "accept": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests",
       "line": 6
     },
     {
@@ -1396,5 +1332,5 @@
       "line": 7
     }
   ],
-  "aiRule": ""
+  "aiRule": " AI drafts never act without an approval record."
 }

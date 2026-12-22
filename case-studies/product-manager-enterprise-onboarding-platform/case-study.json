@@ -12,55 +12,42 @@
     ],
     "success": "Enterprise onboarding time down from 9 months to 4; 70% of integrations reused"
   },
-  "generated": "2026-12-22T03:55:44.454Z",
+  "generated": "2026-12-22T11:25:17.038Z",
   "slug": "product-manager-enterprise-onboarding-platform",
   "title": "Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time",
   "role": {
-    "title": "Product Manager",
+    "title": "Product Manager - Fleet",
     "employer": "",
     "location": "London",
     "duties": [
       {
         "line": 4,
-        "text": "Own product strategy, positioning, roadmap and lifecycle for the data portfolio."
+        "text": "Own an area of the B2B fleet product: the manager portal or the driver app."
       },
       {
         "line": 5,
-        "text": "Own business cases, portfolio economics and product KPIs."
+        "text": "Uncover customer challenges with sales, account management and marketing."
       },
       {
         "line": 6,
-        "text": "Lead product discovery with customers and delivery teams before committing engineering capacity."
+        "text": "Define and drive the technical roadmap with engineering."
       },
       {
         "line": 7,
-        "text": "Coach product team members in product-management discipline."
+        "text": "Build for scale and internationalisation as the product enters new markets."
       }
     ],
-    "reqs": [
-      {
-        "line": 9,
-        "text": "Ability to make portfolio trade-offs and turn customer pressure into scalable product strategy."
-      },
-      {
-        "line": 10,
-        "text": "Executive communication with energy customers and partners."
-      },
-      {
-        "line": 11,
-        "text": "Commercial mindset: pricing, packaging and business cases."
-      }
-    ],
+    "reqs": [],
     "intro": [
       {
         "line": 2,
-        "text": "A global energy technology company with a portfolio of subsurface data products."
+        "text": "A digital energy supplier building B2B EV charging products for fleet managers and drivers across a large connected charger network."
       }
     ]
   },
   "scenario": {
     "key": "energysaas",
-    "client": "A global energy technology company with a portfolio of subsurface data products",
+    "client": "A digital energy supplier building B2B EV charging products for fleet managers and drivers across a large connected charger network",
     "sector": "Energy software",
     "problem": [
       "Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time"
@@ -89,7 +76,7 @@
     ],
     "process": "enterprise customer onboarding"
   },
-  "company": "A global energy technology company with a portfolio of subsurface data products",
+  "company": "A digital energy supplier building B2B EV charging products for fleet managers and drivers across a large connected charger network",
   "kase": {
     "fit": {},
     "process": "enterprise customer onboarding",
@@ -172,18 +159,18 @@
     {
       "duty": {
         "line": 4,
-        "text": "Own product strategy, positioning, roadmap and lifecycle for the data portfolio."
+        "text": "Own an area of the B2B fleet product: the manager portal or the driver app."
       },
       "id": "C1",
-      "key": 5,
-      "name": "Requirements and process redesign",
-      "does": "Current and future-state maps of the enterprise customer onboarding process, built from real cases and agreed with the people who do the work.",
-      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
     },
     {
       "duty": {
         "line": 5,
-        "text": "Own business cases, portfolio economics and product KPIs."
+        "text": "Uncover customer challenges with sales, account management and marketing."
       },
       "id": "C2",
       "key": 0,
@@ -194,76 +181,56 @@
     {
       "duty": {
         "line": 6,
-        "text": "Lead product discovery with customers and delivery teams before committing engineering capacity."
+        "text": "Define and drive the technical roadmap with engineering."
       },
       "id": "C3",
-      "key": 13,
-      "name": "Discovery and opportunity assessment",
-      "does": "Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
-      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the enterprise customer onboarding process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
     },
     {
       "duty": {
         "line": 7,
-        "text": "Coach product team members in product-management discipline."
+        "text": "Build for scale and internationalisation as the product enters new markets."
       },
       "id": "C4",
-      "key": 4,
-      "name": "Delivery leadership",
-      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
-      "proof": "Gate reviews with evidence; weekly risk board."
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
     }
   ],
   "mapping": [
     {
       "kind": "Duty",
       "line": 4,
-      "text": "Own product strategy, positioning, roadmap and lifecycle for the data portfolio.",
-      "where": "05 C1 Requirements and process redesign"
+      "text": "Own an area of the B2B fleet product: the manager portal or the driver app.",
+      "where": "05 C1 Delivery leadership"
     },
     {
       "kind": "Duty",
       "line": 5,
-      "text": "Own business cases, portfolio economics and product KPIs.",
+      "text": "Uncover customer challenges with sales, account management and marketing.",
       "where": "05 C2 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 6,
-      "text": "Lead product discovery with customers and delivery teams before committing engineering capacity.",
-      "where": "05 C3 Discovery and opportunity assessment"
+      "text": "Define and drive the technical roadmap with engineering.",
+      "where": "05 C3 Requirements and process redesign"
     },
     {
       "kind": "Duty",
       "line": 7,
-      "text": "Coach product team members in product-management discipline.",
-      "where": "05 C4 Delivery leadership"
-    },
-    {
-      "kind": "Requirement",
-      "line": 9,
-      "text": "Ability to make portfolio trade-offs and turn customer pressure into scalable product strategy.",
-      "where": "09 Why me"
-    },
-    {
-      "kind": "Requirement",
-      "line": 10,
-      "text": "Executive communication with energy customers and partners.",
-      "where": "09 Why me"
-    },
-    {
-      "kind": "Requirement",
-      "line": 11,
-      "text": "Commercial mindset: pricing, packaging and business cases.",
-      "where": "04 Assistant's role"
+      "text": "Build for scale and internationalisation as the product enters new markets.",
+      "where": "05 C4 Hands-on build"
     }
   ],
   "experience": [
     "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
     "Built an AI phone-answering service (voice agent) at The Tech Principle",
-    "Product ownership: 5 years",
-    "Programme management: 3 years; enterprise system replacement delivered",
-    "ETRM / CTRM and energy trading: 5 years"
+    "Product ownership: 5 years"
   ],
   "phases": [
     [
@@ -292,5 +259,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Enterprise Onboarding Platform in enterprise customer onboarding\nGoal: Solve this problem for a global energy technology company with a portfolio of subsurface data products: Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time. The Enterprise Onboarding Platform supports: Requirements templates; Integration catalogue; Configuration checks; Go-live readiness. Success: Time to go live 6 months → 10 weeks; Integrations reused 10% → 70%; Defects after go-live 40 → 8; Services margin 15% → 32%.\nDeliverable 1: Requirements and process redesign for the Enterprise Onboarding Platform. Current and future-state maps of the enterprise customer onboarding process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Conversational experience for the Enterprise Onboarding Platform. One set of agents serves chat, voice and email for customers, product and engineering teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Discovery and opportunity assessment for the Enterprise Onboarding Platform. Shadow real enterprise customer onboarding work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 4: Delivery leadership for the Enterprise Onboarding Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 5: Go-live of the Enterprise Onboarding Platform in enterprise customer onboarding (depends on D1–D4). Requirements templates: Starts from standard customer requirements; Integration catalogue: Reuses tested connectors; Configuration checks: Validates each customer's set-up; Go-live readiness: Tracks every item to sign-off. Acceptance: Time to go live 10 weeks; Integrations reused 70%; Defects after go-live 8; Services margin 32%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Enterprise Onboarding Platform in enterprise customer onboarding\nGoal: Solve this problem for a digital energy supplier building B2B EV charging products for fleet managers and drivers across a large connected charger network: Each new enterprise energy customer takes six months to go live because integrations are rebuilt every time. The Enterprise Onboarding Platform supports: Requirements templates; Integration catalogue; Configuration checks; Go-live readiness. Success: Time to go live 6 months → 10 weeks; Integrations reused 10% → 70%; Defects after go-live 40 → 8; Services margin 15% → 32%.\nDeliverable 1: Delivery leadership for the Enterprise Onboarding Platform. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Conversational experience for the Enterprise Onboarding Platform. One set of agents serves chat, voice and email for customers, product and engineering teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Requirements and process redesign for the Enterprise Onboarding Platform. Current and future-state maps of the enterprise customer onboarding process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: Hands-on build for the Enterprise Onboarding Platform. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 5: Go-live of the Enterprise Onboarding Platform in enterprise customer onboarding (depends on D1–D4). Requirements templates: Starts from standard customer requirements; Integration catalogue: Reuses tested connectors; Configuration checks: Validates each customer's set-up; Go-live readiness: Tracks every item to sign-off. Acceptance: Time to go live 10 weeks; Integrations reused 70%; Defects after go-live 8; Services margin 32%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }
