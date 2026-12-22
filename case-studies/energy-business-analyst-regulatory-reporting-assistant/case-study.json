@@ -1,0 +1,286 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Regulatory Reporting Assistant",
+    "what": "One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets",
+    "journey": [
+      "Deal captured in the ETRM",
+      "Nomination generated and checked",
+      "Positions and invoices reconciled automatically",
+      "Exceptions explained to an analyst for decision",
+      "Invoice released with a full audit trail"
+    ],
+    "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
+  },
+  "generated": "2026-12-22T15:33:09.198Z",
+  "slug": "energy-business-analyst-regulatory-reporting-assistant",
+  "title": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
+  "role": {
+    "title": "Energy Business Analyst",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Analyse complex energy market processes and industry change."
+      },
+      {
+        "line": 5,
+        "text": "Assess the impact of regulatory and market developments."
+      },
+      {
+        "line": 6,
+        "text": "Gather, challenge and document business requirements; identify gaps and solutions."
+      },
+      {
+        "line": 7,
+        "text": "Develop process maps, operating models and business scenarios."
+      },
+      {
+        "line": 8,
+        "text": "Support options analysis from discovery through to implementation."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A UK energy industry organisation running a portfolio of market, regulatory and industry change initiatives."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "trading",
+    "client": "A UK energy industry organisation running a portfolio of market, regulatory and industry change initiatives",
+    "sector": "Energy trading",
+    "problem": [
+      "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them"
+    ],
+    "outcomes": [
+      [
+        "Report rejection rate",
+        "3.5%",
+        "0.4%"
+      ],
+      [
+        "Time to onboard a new product for reporting",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Rejections fixed same day",
+        "30%",
+        "95%"
+      ],
+      [
+        "Mappings traceable to the rule",
+        "40%",
+        "100%"
+      ]
+    ],
+    "process": "regulatory trade reporting"
+  },
+  "company": "A UK energy industry organisation running a portfolio of market, regulatory and industry change initiatives",
+  "kase": {
+    "fit": {},
+    "product": "Regulatory Reporting Assistant",
+    "process": "regulatory trade reporting",
+    "headline": "New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them",
+    "situation": "The firm trades power, gas, LNG and oil, physical and financial. Each new product or rule change means new fields mapped by hand from the ETRM to the reporting service, and rejected reports are fixed in spreadsheets.",
+    "current": [
+      [
+        "New product or rule change",
+        "Requirements read by compliance, passed on by email"
+      ],
+      [
+        "Field mapping",
+        "Mapped by hand from the ETRM to the report"
+      ],
+      [
+        "Reports submitted",
+        "Daily batch"
+      ],
+      [
+        "Rejections",
+        "Found the next day, fixed in spreadsheets"
+      ],
+      [
+        "Audit",
+        "Hard to show why a field was populated as it was"
+      ]
+    ],
+    "role": [
+      [
+        "Rule-to-field mapping",
+        "Drafts the field mapping for each new rule or product, citing the regulation text"
+      ],
+      [
+        "Pre-submission checks",
+        "Validates each report against the rules before it is sent"
+      ],
+      [
+        "Rejection triage",
+        "Explains each rejection and the data behind it"
+      ],
+      [
+        "Trail",
+        "Keeps one record from rule to field to report"
+      ]
+    ],
+    "people": "Compliance approves every mapping; operations corrects source data; IT owns the reporting service.",
+    "outcomes": [
+      [
+        "Report rejection rate",
+        "3.5%",
+        "0.4%"
+      ],
+      [
+        "Time to onboard a new product for reporting",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Rejections fixed same day",
+        "30%",
+        "95%"
+      ],
+      [
+        "Mappings traceable to the rule",
+        "40%",
+        "100%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "REST APIs",
+    "Azure Data Factory",
+    "Azure SQL",
+    "Power BI"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Analyse complex energy market processes and industry change."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Assess the impact of regulatory and market developments."
+      },
+      "id": "C2",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Gather, challenge and document business requirements; identify gaps and solutions."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Develop process maps, operating models and business scenarios."
+      },
+      "id": "C4",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Support options analysis from discovery through to implementation."
+      },
+      "id": "C5",
+      "key": 13,
+      "name": "Discovery and opportunity assessment",
+      "does": "Shadow real trade-to-settlement work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk.",
+      "proof": "Baseline measures and a ranked opportunity backlog signed off by each team lead."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Analyse complex energy market processes and industry change.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Assess the impact of regulatory and market developments.",
+      "where": "05 C2 Benefits measurement and scale-out"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Gather, challenge and document business requirements; identify gaps and solutions.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Develop process maps, operating models and business scenarios.",
+      "where": "05 C4 Hands-on build"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Support options analysis from discovery through to implementation.",
+      "where": "05 C5 Discovery and opportunity assessment"
+    }
+  ],
+  "experience": [
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "ETRM / CTRM and energy trading: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Regulatory Reporting Assistant in regulatory trade reporting\nGoal: Solve this problem for a UK energy industry organisation running a portfolio of market, regulatory and industry change initiatives: New products and rule changes keep breaking REMIT and EMIR reports, found only when the regulator rejects them. The Regulatory Reporting Assistant supports: Rule-to-field mapping; Pre-submission checks; Rejection triage; Trail. Success: Report rejection rate 3.5% → 0.4%; Time to onboard a new product for reporting 6 weeks → 1 week; Rejections fixed same day 30% → 95%; Mappings traceable to the rule 40% → 100%.\nDeliverable 1: Requirements and process redesign for the Regulatory Reporting Assistant. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Benefits measurement and scale-out for the Regulatory Reporting Assistant. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 3: Solution design for the Regulatory Reporting Assistant. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: Hands-on build for the Regulatory Reporting Assistant. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 5: Discovery and opportunity assessment for the Regulatory Reporting Assistant. Shadow real trade-to-settlement work with each team, record the baseline, and rank AI and automation opportunities by value against effort and risk. Acceptance: Baseline measures and a ranked opportunity backlog signed off by each team lead.\nDeliverable 6: Go-live of the Regulatory Reporting Assistant in regulatory trade reporting (depends on D1–D5). Rule-to-field mapping: Drafts the field mapping for each new rule or product, citing the regulation text; Pre-submission checks: Validates each report against the rules before it is sent; Rejection triage: Explains each rejection and the data behind it; Trail: Keeps one record from rule to field to report. Acceptance: Report rejection rate 0.4%; Time to onboard a new product for reporting 1 week; Rejections fixed same day 95%; Mappings traceable to the rule 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
