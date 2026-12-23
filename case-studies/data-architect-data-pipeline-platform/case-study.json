@@ -1,0 +1,288 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Data Pipeline Platform",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-23T14:18:43.024Z",
+  "slug": "data-architect-data-pipeline-platform",
+  "title": "Analysts wait days for data because pipelines break silently and fixes are not prioritised",
+  "role": {
+    "title": "Data Architect - Streaming",
+    "employer": "",
+    "location": "UK (Contract, Inside IR35)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Design the target streaming architecture: event backbone, topics, schemas and consumers."
+      },
+      {
+        "line": 5,
+        "text": "Define data contracts, schema governance and lineage for streaming data."
+      },
+      {
+        "line": 6,
+        "text": "Integrate source systems through change data capture and APIs."
+      },
+      {
+        "line": 7,
+        "text": "Set standards for latency, resilience, security and monitoring."
+      },
+      {
+        "line": 8,
+        "text": "Guide engineering teams from design through to production."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A large organisation moving from batch to real-time data, building an event streaming platform so operational and analytics teams get trusted data in seconds."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "A large organisation moving from batch to real-time data, building an event streaming platform so operational and analytics teams get trusted data in seconds",
+    "sector": "Insurance",
+    "problem": [
+      "Analysts wait days for data because pipelines break silently and fixes are not prioritised"
+    ],
+    "outcomes": [
+      [
+        "Pipeline failures found by users",
+        "15 a month",
+        "2 a month"
+      ],
+      [
+        "Time from request to data",
+        "3 weeks",
+        "5 days"
+      ],
+      [
+        "Pipelines with tests and monitoring",
+        "20%",
+        "100%"
+      ],
+      [
+        "Unused datasets retired",
+        "0",
+        "40"
+      ]
+    ],
+    "process": "data delivery"
+  },
+  "company": "A large organisation moving from batch to real-time data, building an event streaming platform so operational and analytics teams get trusted data in seconds",
+  "kase": {
+    "fit": {},
+    "product": "Data Pipeline Platform",
+    "process": "data delivery",
+    "headline": "Analysts wait days for data because pipelines break silently and fixes are not prioritised",
+    "situation": "The organisation's data engineering backlog mixes new requests, fixes and platform work with no clear priorities. Pipelines fail without alerts, so analysts find gaps in their reports.",
+    "current": [
+      [
+        "Request raised",
+        "Email or chat to an engineer"
+      ],
+      [
+        "Prioritised",
+        "By whoever asks loudest"
+      ],
+      [
+        "Pipeline built",
+        "No shared standards"
+      ],
+      [
+        "Pipeline fails",
+        "Found by users"
+      ],
+      [
+        "Fix",
+        "Interrupts planned work"
+      ]
+    ],
+    "role": [
+      [
+        "One backlog",
+        "Every request scored on value and effort"
+      ],
+      [
+        "Standards",
+        "Shared patterns, tests and monitoring for every pipeline"
+      ],
+      [
+        "Alerts",
+        "Failures flagged to the owner before users notice"
+      ],
+      [
+        "Usage",
+        "Shows which datasets are used and which can be retired"
+      ]
+    ],
+    "people": "The product owner sets priorities with stakeholders; engineers own standards.",
+    "outcomes": [
+      [
+        "Pipeline failures found by users",
+        "15 a month",
+        "2 a month"
+      ],
+      [
+        "Time from request to data",
+        "3 weeks",
+        "5 days"
+      ],
+      [
+        "Pipelines with tests and monitoring",
+        "20%",
+        "100%"
+      ],
+      [
+        "Unused datasets retired",
+        "0",
+        "40"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [
+    "APIs"
+  ],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Design the target streaming architecture: event backbone, topics, schemas and consumers."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Define data contracts, schema governance and lineage for streaming data."
+      },
+      "id": "C2",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Integrate source systems through change data capture and APIs."
+      },
+      "id": "C3",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Set standards for latency, resilience, security and monitoring."
+      },
+      "id": "C4",
+      "key": 7,
+      "name": "Model gateway and routing",
+      "does": "A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets.",
+      "proof": "Routing tests per task type; failover drill; monthly cost against budget."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Guide engineering teams from design through to production."
+      },
+      "id": "C5",
+      "key": 17,
+      "name": "Hands-on build",
+      "does": "Typed Python services expose each tool as a validated function, deployed through CI with automated tests.",
+      "proof": "Code, test results and deployment pipeline."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Design the target streaming architecture: event backbone, topics, schemas and consumers.",
+      "where": "05 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Define data contracts, schema governance and lineage for streaming data.",
+      "where": "05 C2 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Integrate source systems through change data capture and APIs.",
+      "where": "05 C3 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Set standards for latency, resilience, security and monitoring.",
+      "where": "05 C4 Model gateway and routing"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Guide engineering teams from design through to production.",
+      "where": "05 C5 Hands-on build"
+    }
+  ],
+  "experience": [
+    "Enterprise and solution architecture: 5+ years; technology solutions design: 5 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Data Pipeline Platform in data delivery\nGoal: Solve this problem for a large organisation moving from batch to real-time data, building an event streaming platform so operational and analytics teams get trusted data in seconds: Analysts wait days for data because pipelines break silently and fixes are not prioritised. The Data Pipeline Platform supports: One backlog; Standards; Alerts; Usage. Success: Pipeline failures found by users 15 a month → 2 a month; Time from request to data 3 weeks → 5 days; Pipelines with tests and monitoring 20% → 100%; Unused datasets retired 0 → 40.\nDeliverable 1: Solution design for the Data Pipeline Platform. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Data and governance for the Data Pipeline Platform. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 3: Enterprise integration for the Data Pipeline Platform. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Model gateway and routing for the Data Pipeline Platform. A provider-agnostic gateway picks the model per task by quality, latency and cost, with fallback to a second provider, prompt caching and per-team cost budgets. Acceptance: Routing tests per task type; failover drill; monthly cost against budget.\nDeliverable 5: Hands-on build for the Data Pipeline Platform. Typed Python services expose each tool as a validated function, deployed through CI with automated tests. Acceptance: Code, test results and deployment pipeline.\nDeliverable 6: Go-live of the Data Pipeline Platform in data delivery (depends on D1–D5). One backlog: Every request scored on value and effort; Standards: Shared patterns, tests and monitoring for every pipeline; Alerts: Failures flagged to the owner before users notice; Usage: Shows which datasets are used and which can be retired. Acceptance: Pipeline failures found by users 2 a month; Time from request to data 5 days; Pipelines with tests and monitoring 100%; Unused datasets retired 40.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
