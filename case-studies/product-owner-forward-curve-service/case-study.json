@@ -12,7 +12,7 @@
     ],
     "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
   },
-  "generated": "2026-12-23T14:18:41.842Z",
+  "generated": "2026-12-24T01:46:15.381Z",
   "slug": "product-owner-forward-curve-service",
   "title": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
   "role": {

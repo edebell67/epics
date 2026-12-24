@@ -1,0 +1,262 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Store Replenishment Assistant",
+    "what": "An AI assistant that forecasts store-level demand, proposes replenishment orders and explains each one to the people who approve it",
+    "journey": [
+      "Sales, stock and promotion data arrive overnight",
+      "Demand is forecast per store and product",
+      "Orders are proposed with the reason behind each",
+      "Planners approve or adjust exceptions",
+      "Results feed back into the next forecast"
+    ],
+    "success": "On-shelf availability up and waste down, with planners approving every exception"
+  },
+  "generated": "2026-12-24T01:46:19.041Z",
+  "slug": "technical-business-analyst-store-replenishment-assistant",
+  "title": "Stores run out of promoted lines while slow sellers pile up in the back room",
+  "role": {
+    "title": "Technical Business Analyst",
+    "employer": "",
+    "location": "London (Contract)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Document system integrations and data flows across layers."
+      },
+      {
+        "line": 5,
+        "text": "Define as-is and to-be processes."
+      },
+      {
+        "line": 6,
+        "text": "Write epics and break them into stories with acceptance criteria."
+      },
+      {
+        "line": 7,
+        "text": "Work with scrum teams and stakeholders."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A leading e-commerce business building transactional web and mobile products on microservices."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "retail",
+    "client": "A leading e-commerce business building transactional web and mobile products on microservices",
+    "sector": "Retail and consumer goods",
+    "problem": [
+      "Stores run out of promoted lines while slow sellers pile up in the back room"
+    ],
+    "outcomes": [
+      [
+        "On-shelf availability",
+        "92%",
+        "97%"
+      ],
+      [
+        "Fresh waste",
+        "4.8% of sales",
+        "3.1% of sales"
+      ],
+      [
+        "Planner time per store per week",
+        "40 min",
+        "10 min"
+      ],
+      [
+        "Lost sales on promoted lines",
+        "£9m a year",
+        "£3m a year"
+      ]
+    ],
+    "process": "store replenishment"
+  },
+  "company": "A leading e-commerce business building transactional web and mobile products on microservices",
+  "kase": {
+    "fit": {},
+    "process": "store replenishment",
+    "headline": "Stores run out of promoted lines while slow sellers pile up in the back room",
+    "situation": "Replenishment is planned centrally from spreadsheets. Forecasts ignore local events and promotions, so stores either run out or overstock, and fresh waste keeps rising.",
+    "current": [
+      [
+        "Overnight sales and stock",
+        "Loaded into spreadsheets by hand"
+      ],
+      [
+        "Forecast",
+        "Last year plus a manual uplift"
+      ],
+      [
+        "Orders raised",
+        "Same rules for every store"
+      ],
+      [
+        "Store receives stock",
+        "Too much of some lines, too little of others"
+      ],
+      [
+        "Waste and lost sales",
+        "Found in weekly reports, too late to act"
+      ]
+    ],
+    "role": [
+      [
+        "Store-level forecast",
+        "Forecasts demand per store and product, including promotions, weather and local events"
+      ],
+      [
+        "Order proposal",
+        "Proposes each order with the reason behind it"
+      ],
+      [
+        "Exception queue",
+        "Sends only unusual orders to planners for review"
+      ],
+      [
+        "Learn",
+        "Compares results with the forecast and adjusts"
+      ]
+    ],
+    "people": "Planners approve every exception; buyers own promotions; store managers can override.",
+    "outcomes": [
+      [
+        "On-shelf availability",
+        "92%",
+        "97%"
+      ],
+      [
+        "Fresh waste",
+        "4.8% of sales",
+        "3.1% of sales"
+      ],
+      [
+        "Planner time per store per week",
+        "40 min",
+        "10 min"
+      ],
+      [
+        "Lost sales on promoted lines",
+        "£9m a year",
+        "£3m a year"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure OpenAI",
+    "Anthropic Claude",
+    "Databricks",
+    "SAP",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Document system integrations and data flows across layers."
+      },
+      "id": "C1",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Define as-is and to-be processes."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the store replenishment process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Write epics and break them into stories with acceptance criteria."
+      },
+      "id": "C3",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for replenishment planners, store managers and buyers, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Work with scrum teams and stakeholders."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main store replenishment tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Document system integrations and data flows across layers.",
+      "where": "05 C1 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Define as-is and to-be processes.",
+      "where": "05 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Write epics and break them into stories with acceptance criteria.",
+      "where": "05 C3 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Work with scrum teams and stakeholders.",
+      "where": "05 C4 AI agents and workflows"
+    }
+  ],
+  "experience": [
+    "Business analysis and stakeholder management: 10 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Store Replenishment Assistant in store replenishment\nGoal: Solve this problem for a leading e-commerce business building transactional web and mobile products on microservices: Stores run out of promoted lines while slow sellers pile up in the back room. The Store Replenishment Assistant supports: Store-level forecast; Order proposal; Exception queue; Learn. Success: On-shelf availability 92% → 97%; Fresh waste 4.8% of sales → 3.1% of sales; Planner time per store per week 40 min → 10 min; Lost sales on promoted lines £9m a year → £3m a year.\nDeliverable 1: Enterprise integration for the Store Replenishment Assistant. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 2: Requirements and process redesign for the Store Replenishment Assistant. Current and future-state maps of the store replenishment process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Conversational experience for the Store Replenishment Assistant. One set of agents serves chat, voice and email for replenishment planners, store managers and buyers, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: AI agents and workflows for the Store Replenishment Assistant. A supervisor agent routes each request to specialist agents for the main store replenishment tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Go-live of the Store Replenishment Assistant in store replenishment (depends on D1–D4). Store-level forecast: Forecasts demand per store and product, including promotions, weather and local events; Order proposal: Proposes each order with the reason behind it; Exception queue: Sends only unusual orders to planners for review; Learn: Compares results with the forecast and adjusts. Acceptance: On-shelf availability 97%; Fresh waste 3.1% of sales; Planner time per store per week 10 min; Lost sales on promoted lines £3m a year.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

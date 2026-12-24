@@ -1,0 +1,265 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Forward Curve Service",
+    "what": "One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets",
+    "journey": [
+      "Deal captured in the ETRM",
+      "Nomination generated and checked",
+      "Positions and invoices reconciled automatically",
+      "Exceptions explained to an analyst for decision",
+      "Invoice released with a full audit trail"
+    ],
+    "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
+  },
+  "generated": "2026-12-24T01:46:15.278Z",
+  "slug": "pricing-product-owner-forward-curve-service",
+  "title": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
+  "role": {
+    "title": "Pricing Product Owner (VP)",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the roadmap and backlog for the pricing product."
+      },
+      {
+        "line": 5,
+        "text": "Define how forward curves are built, validated and published."
+      },
+      {
+        "line": 6,
+        "text": "Work with trading, risk and technology teams."
+      },
+      {
+        "line": 7,
+        "text": "Prioritise and sign off delivery."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A global exchange group owning a pricing product built on forward curves."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "trading",
+    "client": "A global exchange group owning a pricing product built on forward curves",
+    "sector": "Energy trading",
+    "problem": [
+      "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning"
+    ],
+    "outcomes": [
+      [
+        "Morning P&L breaks",
+        "25 a day",
+        "3 a day"
+      ],
+      [
+        "Curves built in spreadsheets",
+        "40",
+        "0"
+      ],
+      [
+        "Time to publish end-of-day curves",
+        "2 hours",
+        "15 minutes"
+      ],
+      [
+        "Curve errors reaching valuations",
+        "8 a month",
+        "<1 a month"
+      ]
+    ],
+    "process": "forward curve pricing"
+  },
+  "company": "A global exchange group owning a pricing product built on forward curves",
+  "kase": {
+    "fit": {},
+    "product": "Forward Curve Service",
+    "process": "forward curve pricing",
+    "headline": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
+    "situation": "Forward and futures curves are built in spreadsheets by each desk. Risk, finance and trading use different versions, and curve errors flow into valuations.",
+    "current": [
+      [
+        "Market data arrives",
+        "Loaded into desk spreadsheets"
+      ],
+      [
+        "Curves built",
+        "Different methods per desk"
+      ],
+      [
+        "Curves shared",
+        "Emailed as files"
+      ],
+      [
+        "Valuations",
+        "Run on whichever curve was loaded"
+      ],
+      [
+        "Morning",
+        "P&L and risk reconciled by hand"
+      ]
+    ],
+    "role": [
+      [
+        "One curve service",
+        "Builds every curve once from agreed sources and methods"
+      ],
+      [
+        "Checks",
+        "Flags jumps, stale prices and missing points"
+      ],
+      [
+        "Explain",
+        "Shows what moved each curve overnight"
+      ],
+      [
+        "Publish",
+        "Serves the same curve to trading, risk and finance"
+      ]
+    ],
+    "people": "The curve owner approves methods and overrides; risk signs off end-of-day curves.",
+    "outcomes": [
+      [
+        "Morning P&L breaks",
+        "25 a day",
+        "3 a day"
+      ],
+      [
+        "Curves built in spreadsheets",
+        "40",
+        "0"
+      ],
+      [
+        "Time to publish end-of-day curves",
+        "2 hours",
+        "15 minutes"
+      ],
+      [
+        "Curve errors reaching valuations",
+        "8 a month",
+        "<1 a month"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "REST APIs",
+    "Azure Data Factory",
+    "Azure SQL",
+    "Power BI"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the roadmap and backlog for the pricing product."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Define how forward curves are built, validated and published."
+      },
+      "id": "C2",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with trading, risk and technology teams."
+      },
+      "id": "C3",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Prioritise and sign off delivery."
+      },
+      "id": "C4",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the roadmap and backlog for the pricing product.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Define how forward curves are built, validated and published.",
+      "where": "05 C2 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with trading, risk and technology teams.",
+      "where": "05 C3 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Prioritise and sign off delivery.",
+      "where": "05 C4 Delivery leadership"
+    }
+  ],
+  "experience": [
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered",
+    "ETRM / CTRM and energy trading: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Forward Curve Service in forward curve pricing\nGoal: Solve this problem for a global exchange group owning a pricing product built on forward curves: Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning. The Forward Curve Service supports: One curve service; Checks; Explain; Publish. Success: Morning P&L breaks 25 a day → 3 a day; Curves built in spreadsheets 40 → 0; Time to publish end-of-day curves 2 hours → 15 minutes; Curve errors reaching valuations 8 a month → <1 a month.\nDeliverable 1: Requirements and process redesign for the Forward Curve Service. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Conversational experience for the Forward Curve Service. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the Forward Curve Service. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Delivery leadership for the Forward Curve Service. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 5: Go-live of the Forward Curve Service in forward curve pricing (depends on D1–D4). One curve service: Builds every curve once from agreed sources and methods; Checks: Flags jumps, stale prices and missing points; Explain: Shows what moved each curve overnight; Publish: Serves the same curve to trading, risk and finance. Acceptance: Morning P&L breaks 3 a day; Curves built in spreadsheets 0; Time to publish end-of-day curves 15 minutes; Curve errors reaching valuations <1 a month.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

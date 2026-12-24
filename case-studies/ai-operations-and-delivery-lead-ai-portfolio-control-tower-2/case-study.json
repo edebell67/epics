@@ -1,0 +1,327 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Portfolio Control Tower",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-24T01:46:12.884Z",
+  "slug": "ai-operations-and-delivery-lead-ai-portfolio-control-tower-2",
+  "title": "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped",
+  "role": {
+    "title": "AI Operations & Delivery Lead",
+    "employer": "",
+    "location": "London (Hybrid)",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the operating rhythm of the AI Centre of Excellence, with processes and governance that support it as it scales."
+      },
+      {
+        "line": 5,
+        "text": "Maintain visibility across the AI portfolio: priorities, milestones, risks, dependencies and expected business value."
+      },
+      {
+        "line": 6,
+        "text": "Support portfolio planning, prioritisation and investment decisions for senior leadership."
+      },
+      {
+        "line": 7,
+        "text": "Own budget management, forecasting and investment tracking."
+      },
+      {
+        "line": 8,
+        "text": "Turn ambiguous challenges into structured recommendations and plans."
+      },
+      {
+        "line": 9,
+        "text": "Lead selected cross-functional AI initiatives."
+      }
+    ],
+    "reqs": [
+      {
+        "line": 11,
+        "text": "Background in business operations, strategy and operations or transformation."
+      },
+      {
+        "line": 12,
+        "text": "Strong stakeholder management with senior leaders."
+      }
+    ],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A large UK business scaling its AI Centre of Excellence."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A large UK business scaling its AI Centre of Excellence",
+    "sector": "Professional services",
+    "problem": [
+      "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped"
+    ],
+    "outcomes": [
+      [
+        "Pilots with a baseline and target",
+        "15%",
+        "100%"
+      ],
+      [
+        "Time to prepare the portfolio review",
+        "5 days",
+        "half a day"
+      ],
+      [
+        "Pilots stopped or scaled within 3 months",
+        "20%",
+        "80%"
+      ],
+      [
+        "AI spend tracked against value",
+        "30%",
+        "100%"
+      ]
+    ],
+    "process": "AI portfolio management"
+  },
+  "company": "A large UK business scaling its AI Centre of Excellence",
+  "kase": {
+    "fit": {},
+    "product": "AI Portfolio Control Tower",
+    "process": "AI portfolio management",
+    "headline": "Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped",
+    "situation": "The AI Centre of Excellence grew quickly. Pilots are tracked in slides and spreadsheets, budgets sit in different cost centres, and leadership decides on funding without comparable evidence.",
+    "current": [
+      [
+        "Idea raised",
+        "Logged differently by each team"
+      ],
+      [
+        "Pilot started",
+        "No common baseline or success measure"
+      ],
+      [
+        "Progress reported",
+        "Monthly slides, inconsistent"
+      ],
+      [
+        "Funding decision",
+        "Based on who presents best"
+      ],
+      [
+        "Scale or stop",
+        "Rarely decided; pilots linger"
+      ]
+    ],
+    "role": [
+      [
+        "Intake",
+        "One intake with a value, risk and effort estimate for every idea"
+      ],
+      [
+        "Baseline",
+        "Each pilot records its baseline and target before it starts"
+      ],
+      [
+        "Portfolio view",
+        "Live view of milestones, spend, risks and value across all pilots"
+      ],
+      [
+        "Decision pack",
+        "Drafts the monthly scale, continue or stop recommendations"
+      ]
+    ],
+    "people": "The AI steering group makes every funding decision; pilot owners confirm their figures.",
+    "outcomes": [
+      [
+        "Pilots with a baseline and target",
+        "15%",
+        "100%"
+      ],
+      [
+        "Time to prepare the portfolio review",
+        "5 days",
+        "half a day"
+      ],
+      [
+        "Pilots stopped or scaled within 3 months",
+        "20%",
+        "80%"
+      ],
+      [
+        "AI spend tracked against value",
+        "30%",
+        "100%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the operating rhythm of the AI Centre of Excellence, with processes and governance that support it as it scales."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Maintain visibility across the AI portfolio: priorities, milestones, risks, dependencies and expected business value."
+      },
+      "id": "C2",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Support portfolio planning, prioritisation and investment decisions for senior leadership."
+      },
+      "id": "C3",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Own budget management, forecasting and investment tracking."
+      },
+      "id": "C4",
+      "key": 12,
+      "name": "Forecasting and anomaly detection",
+      "does": "Forecasting and anomaly models flag unusual patterns; an LLM explains each alert in plain English with the evidence behind it, for a person to confirm.",
+      "proof": "Back-tested accuracy against history; reviewer agreement rate on explanations."
+    },
+    {
+      "duty": {
+        "line": 8,
+        "text": "Turn ambiguous challenges into structured recommendations and plans."
+      },
+      "id": "C5",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 9,
+        "text": "Lead selected cross-functional AI initiatives."
+      },
+      "id": "C6",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the operating rhythm of the AI Centre of Excellence, with processes and governance that support it as it scales.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Maintain visibility across the AI portfolio: priorities, milestones, risks, dependencies and expected business value.",
+      "where": "05 C2 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Support portfolio planning, prioritisation and investment decisions for senior leadership.",
+      "where": "05 C3 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Own budget management, forecasting and investment tracking.",
+      "where": "05 C4 Forecasting and anomaly detection"
+    },
+    {
+      "kind": "Duty",
+      "line": 8,
+      "text": "Turn ambiguous challenges into structured recommendations and plans.",
+      "where": "05 C5 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 9,
+      "text": "Lead selected cross-functional AI initiatives.",
+      "where": "05 C6 Enterprise integration"
+    },
+    {
+      "kind": "Requirement",
+      "line": 11,
+      "text": "Background in business operations, strategy and operations or transformation.",
+      "where": "04 Assistant's role"
+    },
+    {
+      "kind": "Requirement",
+      "line": 12,
+      "text": "Strong stakeholder management with senior leaders.",
+      "where": "05 C3 Delivery leadership · 06 Delivery · 09 Why me"
+    }
+  ],
+  "experience": [
+    "Machine learning and AI: 4 years",
+    "Business analysis and stakeholder management: 10 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Portfolio Control Tower in AI portfolio management\nGoal: Solve this problem for a large UK business scaling its AI Centre of Excellence: Dozens of AI pilots run across the business, but nobody can say which deliver value or should be stopped. The AI Portfolio Control Tower supports: Intake; Baseline; Portfolio view; Decision pack. Success: Pilots with a baseline and target 15% → 100%; Time to prepare the portfolio review 5 days → half a day; Pilots stopped or scaled within 3 months 20% → 80%; AI spend tracked against value 30% → 100%.\nDeliverable 1: Requirements and process redesign for the AI Portfolio Control Tower. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Conversational experience for the AI Portfolio Control Tower. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Delivery leadership for the AI Portfolio Control Tower. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 4: Forecasting and anomaly detection for the AI Portfolio Control Tower. Forecasting and anomaly models flag unusual patterns; an LLM explains each alert in plain English with the evidence behind it, for a person to confirm. Acceptance: Back-tested accuracy against history; reviewer agreement rate on explanations.\nDeliverable 5: AI agents and workflows for the AI Portfolio Control Tower. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 6: Enterprise integration for the AI Portfolio Control Tower. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 7: Go-live of the AI Portfolio Control Tower in AI portfolio management (depends on D1–D6). Intake: One intake with a value, risk and effort estimate for every idea; Baseline: Each pilot records its baseline and target before it starts; Portfolio view: Live view of milestones, spend, risks and value across all pilots; Decision pack: Drafts the monthly scale, continue or stop recommendations. Acceptance: Pilots with a baseline and target 100%; Time to prepare the portfolio review half a day; Pilots stopped or scaled within 3 months 80%; AI spend tracked against value 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

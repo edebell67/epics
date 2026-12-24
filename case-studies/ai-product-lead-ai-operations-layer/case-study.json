@@ -12,7 +12,7 @@
     ],
     "success": "Onboarding time down 60%; 70% of data questions answered without the data team"
   },
-  "generated": "2026-12-23T14:18:44.856Z",
+  "generated": "2026-12-24T01:46:17.319Z",
   "slug": "ai-product-lead-ai-operations-layer",
   "title": "Business customers wait nine days to be onboarded because every check is manual",
   "role": {
@@ -22,37 +22,32 @@
     "duties": [
       {
         "line": 4,
-        "text": "Lead an AI product in production: evaluation, orchestration and tool use."
+        "text": "Own the AI agent product, roadmap, team and results."
       },
       {
         "line": 5,
-        "text": "Own quality and risk in a regulated environment."
+        "text": "Work with compliance, legal and payments from day one."
       },
       {
         "line": 6,
-        "text": "Ship, learn and adjust from launches."
-      }
-    ],
-    "reqs": [
-      {
-        "line": 8,
-        "text": "Experience running AI in production."
+        "text": "Define safe task automation and controls."
       },
       {
-        "line": 9,
-        "text": "Experience in regulated financial services."
+        "line": 7,
+        "text": "Report to the CEO on outcomes."
       }
     ],
+    "reqs": [],
     "intro": [
       {
         "line": 2,
-        "text": "A regulated financial technology business where errors move customers' money."
+        "text": "A licensed cross-border consumer finance company building an AI agent that carries out complete financial tasks for customers."
       }
     ]
   },
   "scenario": {
     "key": "fintech",
-    "client": "A regulated financial technology business where errors move customers' money",
+    "client": "A licensed cross-border consumer finance company building an AI agent that carries out complete financial tasks for customers",
     "sector": "Financial services",
     "problem": [
       "Business customers wait nine days to be onboarded because every check is manual"
@@ -81,7 +76,7 @@
     ],
     "process": "business customer onboarding"
   },
-  "company": "A regulated financial technology business where errors move customers' money",
+  "company": "A licensed cross-border consumer finance company building an AI agent that carries out complete financial tasks for customers",
   "kase": {
     "fit": {},
     "process": "business customer onboarding",
@@ -165,7 +160,7 @@
     {
       "duty": {
         "line": 4,
-        "text": "Lead an AI product in production: evaluation, orchestration and tool use."
+        "text": "Own the AI agent product, roadmap, team and results."
       },
       "id": "C1",
       "key": 1,
@@ -176,59 +171,65 @@
     {
       "duty": {
         "line": 5,
-        "text": "Own quality and risk in a regulated environment."
+        "text": "Work with compliance, legal and payments from day one."
       },
       "id": "C2",
-      "key": 6,
-      "name": "Data and governance",
-      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
-      "proof": "Data inventory, quality rules and live dashboards."
-    },
-    {
-      "duty": {
-        "line": 6,
-        "text": "Ship, learn and adjust from launches."
-      },
-      "id": "C3",
       "key": 0,
       "name": "Conversational experience",
       "does": "One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low.",
       "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Define safe task automation and controls."
+      },
+      "id": "C3",
+      "key": 14,
+      "name": "Workflow automation",
+      "does": "Repetitive onboarding, support and compliance steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business.",
+      "proof": "Hours of manual work removed per month, measured against the baseline."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Report to the CEO on outcomes."
+      },
+      "id": "C4",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
     }
   ],
   "mapping": [
     {
       "kind": "Duty",
       "line": 4,
-      "text": "Lead an AI product in production: evaluation, orchestration and tool use.",
+      "text": "Own the AI agent product, roadmap, team and results.",
       "where": "05 C1 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 5,
-      "text": "Own quality and risk in a regulated environment.",
-      "where": "05 C2 Data and governance"
+      "text": "Work with compliance, legal and payments from day one.",
+      "where": "05 C2 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 6,
-      "text": "Ship, learn and adjust from launches.",
-      "where": "05 C3 Conversational experience"
+      "text": "Define safe task automation and controls.",
+      "where": "05 C3 Workflow automation"
     },
     {
-      "kind": "Requirement",
-      "line": 8,
-      "text": "Experience running AI in production.",
-      "where": "09 Why me"
-    },
-    {
-      "kind": "Requirement",
-      "line": 9,
-      "text": "Experience in regulated financial services.",
-      "where": "04 Assistant's role"
+      "kind": "Duty",
+      "line": 7,
+      "text": "Report to the CEO on outcomes.",
+      "where": "05 C4 Data and governance"
     }
   ],
   "experience": [
+    "Has deployed agentic AI to production",
     "Machine learning and AI: 4 years",
     "Product ownership: 5 years",
     "Programme management: 3 years; enterprise system replacement delivered"
@@ -260,5 +261,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: AI Operations Layer in business customer onboarding\nGoal: Solve this problem for a regulated financial technology business where errors move customers' money: Business customers wait nine days to be onboarded because every check is manual. The AI Operations Layer supports: Document reading; Registry checks; Risk summary; Customer follow-up. Success: Time to onboard 9 days → 2 days; Applications needing follow-up 60% → 25%; Analyst hours per case 3 → 0.8; Abandoned applications 22% → 9%.\nDeliverable 1: AI agents and workflows for the AI Operations Layer. A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 2: Data and governance for the AI Operations Layer. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 3: Conversational experience for the AI Operations Layer. One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: Go-live of the AI Operations Layer in business customer onboarding (depends on D1–D3). Document reading: Extracts company, owner and address details; Registry checks: Runs the checks for that jurisdiction automatically; Risk summary: Summarises the risk with each source cited; Customer follow-up: Drafts precise requests for missing items. Acceptance: Time to onboard 2 days; Applications needing follow-up 25%; Analyst hours per case 0.8; Abandoned applications 9%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: AI Operations Layer in business customer onboarding\nGoal: Solve this problem for a licensed cross-border consumer finance company building an AI agent that carries out complete financial tasks for customers: Business customers wait nine days to be onboarded because every check is manual. The AI Operations Layer supports: Document reading; Registry checks; Risk summary; Customer follow-up. Success: Time to onboard 9 days → 2 days; Applications needing follow-up 60% → 25%; Analyst hours per case 3 → 0.8; Abandoned applications 22% → 9%.\nDeliverable 1: AI agents and workflows for the AI Operations Layer. A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 2: Conversational experience for the AI Operations Layer. One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: Workflow automation for the AI Operations Layer. Repetitive onboarding, support and compliance steps automated with low-code flows and connected systems, with a person approving anything that changes a record or leaves the business. Acceptance: Hours of manual work removed per month, measured against the baseline.\nDeliverable 4: Data and governance for the AI Operations Layer. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 5: Go-live of the AI Operations Layer in business customer onboarding (depends on D1–D4). Document reading: Extracts company, owner and address details; Registry checks: Runs the checks for that jurisdiction automatically; Risk summary: Summarises the risk with each source cited; Customer follow-up: Drafts precise requests for missing items. Acceptance: Time to onboard 2 days; Applications needing follow-up 25%; Analyst hours per case 0.8; Abandoned applications 9%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

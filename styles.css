@@ -1328,3 +1328,6 @@ body:has(main > section:first-of-type.rec-hero) .nav{
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-bottom-color: var(--line-dark);
 }
+
+/* Contact buttons (email + mobile): spaced side by side, stacked on phones */
+.cta__actions{ display: flex; flex-wrap: wrap; gap: 0.75rem; }

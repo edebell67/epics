@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning — The Tech Principle</title>
+<meta name="description" content="Case study: Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning. A mid-size UK energy trading business.">
+<link rel="canonical" href="https://thetechprinciple.com/case-studies/managing-consultant-forward-curve-service/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Tech Principle">
+<meta property="og:url" content="https://thetechprinciple.com/case-studies/managing-consultant-forward-curve-service/">
+<meta property="og:title" content="Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning — The Tech Principle">
+<meta property="og:description" content="Case study: Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning. A mid-size UK energy trading business.">
+<meta property="og:image" content="https://thetechprinciple.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning — The Tech Principle">
+<meta name="twitter:description" content="Case study: Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning. A mid-size UK energy trading business.">
+<meta name="twitter:image" content="https://thetechprinciple.com/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thetechprinciple.com/case-studies/managing-consultant-forward-curve-service/","url":"https://thetechprinciple.com/case-studies/managing-consultant-forward-curve-service/","name":"Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning — The Tech Principle","description":"Case study: Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning. A mid-size UK energy trading business.","isPartOf":{"@id":"https://thetechprinciple.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thetechprinciple.com/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://thetechprinciple.com/case-studies/"},{"@type":"ListItem","position":3,"name":"Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning","item":"https://thetechprinciple.com/case-studies/managing-consultant-forward-curve-service/"}]}]}</script>
+<meta name="theme-color" content="#0A0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C8F250'/%3E%3Crect x='11' y='11' width='10' height='10' rx='1' fill='%230A0C0E'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<script>
+  document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="shell nav__inner">
+    <a class="brand" href="../../index.html#top" aria-label="The Tech Principle — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__word">The Tech Principle</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../../index.html#trading">Trading</a>
+      <a href="../../index.html#business">Business apps</a>
+      <a href="../../index.html#websites">Websites</a>
+      <a href="../../index.html#consulting">Consulting</a>
+      <a href="../../index.html#studio-projects">Studio projects</a>
+      <a href="../../index.html#automation">Automation</a>
+    </nav>
+    <a class="btn btn--pill" href="../../index.html#contact">Get in touch<span class="btn__arrow" aria-hidden="true">→</span></a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__drawer" id="navDrawer" hidden>
+    <a href="../../index.html#trading">Trading</a>
+    <a href="../../index.html#business">Business apps</a>
+    <a href="../../index.html#websites">Websites</a>
+    <a href="../../index.html#consulting">Consulting</a>
+    <a href="../../index.html#studio-projects">Studio projects</a>
+    <a href="../../index.html#automation">Automation</a>
+    <a href="../../index.html#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.cs-label{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .6rem;border-radius:6px;background:#fff2d5;color:#7b4800;border:1px solid #f0c779;margin-bottom:1rem}
+.cs-step{border-top:1px solid var(--line-light);padding:2.5rem 0}.cs-step h2{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.4rem 0 .8rem}.cs-num{font-family:var(--mono);font-size:.78rem;color:var(--accent-on-paper);letter-spacing:.08em}
+.cs-frame{width:100%;border:0;border-radius:14px;display:block}.cs-frame--deck{height:min(80vh,760px);background:#0b100e}.cs-frame--impl{height:min(88vh,980px);background:#f7faf7;border:1px solid var(--line-light)}
+.cs-map{width:100%;border-collapse:collapse;font-size:.95rem}.cs-map th,.cs-map td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line-light);vertical-align:top}.cs-map td:nth-child(2){font-family:var(--mono);font-size:.75rem;color:var(--on-paper-mute);white-space:nowrap}
+.cs-links{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.cs-links a{font-family:var(--mono);font-size:.85rem;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line-light);text-decoration:none;color:var(--on-paper);background:#fff}.cs-links a:hover{background:var(--accent)}
+.cs-note{border-left:4px solid #c27803;background:#fff8ec;padding:1rem 1.2rem;border-radius:0 10px 10px 0;font-size:.95rem;max-width:70ch}
+</style>
+  <section class="section section--paper rec-hero"><div class="shell">
+    <a class="article__back" href="../../index.html" style="margin-bottom:1.5rem;display:inline-flex;">&larr; Case studies</a>
+    <p class="eyebrow eyebrow--dark">Managing Consultant - Data Science &amp; AI &middot; Energy trading</p>
+    <span class="cs-label">Illustrative case study · solution design, not client work</span>
+    <h1 class="sec-title">Traders and risk price off different forward curves, so P&amp;L and risk numbers disagree every morning</h1>
+    <p class="sec-lede">A mid-size UK energy trading business. My case study for this Managing Consultant role, from requirements to the desired result: the Forward Curve Service introduced into forward curve pricing.</p>
+    <dl class="rec-stats"><div><dt class="mono">Morning P&amp;L breaks</dt><dd>25 a day &rarr; 3 a day</dd></div><div><dt class="mono">Curves built in spreadsheets</dt><dd>40 &rarr; 0</dd></div><div><dt class="mono">Time to publish end-of-day curves</dt><dd>2 hours &rarr; 15 minutes</dd></div></dl>
+  </div></section>
+  <section class="section section--paper" style="padding-top:0"><div class="shell">
+    <div class="cs-step"><p class="cs-num">01 &middot; THE CASE STUDY</p><h2>The role, the problem, the solution and the result</h2>
+      <div class="cs-links"><a href="deck.html" target="_blank" rel="noopener">Open the deck &rarr;</a></div>
+      <iframe class="cs-frame cs-frame--deck" src="deck.html" title="Case study deck" loading="lazy"></iframe></div>
+    <div class="cs-step"><p class="cs-num">02 &middot; IMPLEMENTATION WORKFLOW</p><h2>Every step from requirements to go-live</h2>
+      <p>28 processes, 17 of them automated or AI-assisted; each carries its steps, completion test and evidence.</p>
+      <div class="cs-links"><a href="implementation-workflow.html" target="_blank" rel="noopener">Open the interactive implementation workflow &rarr;</a></div>
+      <iframe class="cs-frame cs-frame--impl" src="implementation-workflow.html" title="Implementation workflow" loading="lazy"></iframe></div>
+    <div class="cs-step"><p class="cs-note"><strong>Status:</strong> an illustrative case study written for this type of role. The client is a sector example, not a named organisation, and the figures are realistic but illustrative. Generated with The Tech Principle's role-to-case-study pipeline (EP056).</p></div>
+  </div></section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__brand">
+      <a class="brand" href="../../index.html#top" aria-label="The Tech Principle — home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__word">The Tech Principle</span>
+      </a>
+      <p class="footer__line">AI applications, automation and websites. London.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div class="footer__col">
+        <h3 class="mono">Applications</h3>
+        <a href="https://thetechprinciple.com/epic/ep062/">Strategy Explorer</a>
+        <a href="../../epic/ep066/index.html">Scenario Explorer</a>
+        <a href="../../case-studies/ep051-strategy-directory.html">Strategy Directory</a>
+        <a href="../../case-studies/ep053-strategy-finder-ai.html">Strategy Finder AI</a>
+        <a href="../../case-studies/ep052-agentic-arena.html">Agentic Arena</a>
+        <a href="../../case-studies/ep054-strategy-fantasy-challenge.html">Fantasy Challenge</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="mono">Studio</h3>
+        <a href="../../trading/index.html#directory">The directory</a>
+        <a href="../../trading/index.html#who">Who it's for</a>
+        <a href="../../index.html#platforms">Other platforms</a>
+        <a href="../../api/index.html">Directory API</a>
+        <a href="../../automation/index.html">Automation</a>
+        <a href="../../index.html#how-we-build">How we build</a>
+        <a href="../../workflows/index.html">Build record</a>
+        <a href="../../case-studies/index.html">Case studies</a>
+        <a href="../../trading/index.html#proof">Case studies</a>
+        <a href="../../index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="shell footer__base">
+    <span class="mono">&copy; 2026 The Tech Principle</span>
+    <span class="mono">London &middot; United Kingdom</span>
+  </div>
+</footer>
+
+<!-- Local EP043 tracking: anonymous, first-party event capture. Render wiring replaces
+     this local API address only after local verification is complete. -->
+<script src="https://shared-website-assistant-api.onrender.com/analytics-embed.js" data-client="thetechprinciple_local" data-api-base="https://shared-website-assistant-api.onrender.com" async></script>
+<script src="https://shared-website-assistant-api.onrender.com/widget.js" data-client="thetechprinciple_local" data-api-base="https://shared-website-assistant-api.onrender.com" async></script>
+<script src="../../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Agentic Retrieval Engine",
+    "what": "One AI assistant that searches and answers from the bank's documents with every source governed, classified and cited",
+    "journey": [
+      "Content from document stores, wikis and email is indexed",
+      "Each item is classified, given an owner and a retention rule",
+      "Staff ask questions in plain English",
+      "Answers cite sources the user is permitted to see",
+      "Gaps and stale content go back to content owners"
+    ],
+    "success": "Time to find policy answers down 80%; 100% of indexed content classified and owned"
+  },
+  "generated": "2026-12-24T01:46:10.793Z",
+  "slug": "ai-transformation-developer-agentic-retrieval-engine",
+  "title": "Users stop trusting the AI retrieval product because answer quality is never measured",
+  "role": {
+    "title": "AI Transformation Developer",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Design and build AI tools and agents for analysts and consultants."
+      },
+      {
+        "line": 5,
+        "text": "Automate research, data processing and report drafting."
+      },
+      {
+        "line": 6,
+        "text": "Integrate AI services with internal data and workflows."
+      },
+      {
+        "line": 7,
+        "text": "Drive adoption and measure productivity gains."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A data analytics and advisory firm turning research and market data into insight, now using AI to speed up analysis and reporting for clients."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "documents",
+    "client": "A data analytics and advisory firm turning research and market data into insight, now using AI to speed up analysis and reporting for clients",
+    "sector": "Banking",
+    "problem": [
+      "Users stop trusting the AI retrieval product because answer quality is never measured"
+    ],
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ],
+    "process": "research and answer retrieval"
+  },
+  "company": "A data analytics and advisory firm turning research and market data into insight, now using AI to speed up analysis and reporting for clients",
+  "kase": {
+    "fit": {},
+    "product": "Agentic Retrieval Engine",
+    "process": "research and answer retrieval",
+    "headline": "Users stop trusting the AI retrieval product because answer quality is never measured",
+    "situation": "A global organisation runs an AI product that searches its own content and answers questions for professional users. New sources and tools are added often, but there is no shared way to measure answer quality, so regressions reach users first.",
+    "current": [
+      [
+        "User asks a question",
+        "Single retrieval pass over all sources"
+      ],
+      [
+        "Answer generated",
+        "Citations sometimes missing or wrong"
+      ],
+      [
+        "New source or tool added",
+        "Tested by spot checks"
+      ],
+      [
+        "Release",
+        "No quality gate"
+      ],
+      [
+        "Feedback",
+        "Complaints arrive after users lose trust"
+      ]
+    ],
+    "role": [
+      [
+        "Plan the search",
+        "An agent breaks the question down and chooses which sources and tools to use"
+      ],
+      [
+        "Retrieve and cite",
+        "Every claim in the answer links to its source passage"
+      ],
+      [
+        "Evaluate",
+        "A scored test set runs before every release, with quality thresholds"
+      ],
+      [
+        "Monitor",
+        "Live quality, cost and latency tracked per source and tool"
+      ]
+    ],
+    "people": "Product owns the quality thresholds; content owners approve new sources; users rate answers.",
+    "outcomes": [
+      [
+        "Answers with correct citations",
+        "78%",
+        "97%"
+      ],
+      [
+        "Quality regressions reaching users",
+        "6 a quarter",
+        "0–1 a quarter"
+      ],
+      [
+        "Time to add a new source safely",
+        "6 weeks",
+        "1 week"
+      ],
+      [
+        "Weekly active users",
+        "100%",
+        "145%"
+      ]
+    ]
+  },
+  "stack": [
+    "GCP",
+    "Vertex AI",
+    "Document AI",
+    "BigQuery",
+    "Collibra",
+    "SharePoint APIs",
+    "Python"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Design and build AI tools and agents for analysts and consultants."
+      },
+      "id": "C1",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Automate research, data processing and report drafting."
+      },
+      "id": "C2",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Integrate AI services with internal data and workflows."
+      },
+      "id": "C3",
+      "key": 2,
+      "name": "Enterprise integration",
+      "does": "Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging.",
+      "proof": "Integration tests against each system API; audit trail for every write."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Drive adoption and measure productivity gains."
+      },
+      "id": "C4",
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the knowledge and content tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Design and build AI tools and agents for analysts and consultants.",
+      "where": "05 C1 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Automate research, data processing and report drafting.",
+      "where": "05 C2 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Integrate AI services with internal data and workflows.",
+      "where": "05 C3 Enterprise integration"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Drive adoption and measure productivity gains.",
+      "where": "05 C4 Adoption and training"
+    }
+  ],
+  "experience": [
+    "Has deployed agentic AI to production",
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Agentic Retrieval Engine in research and answer retrieval\nGoal: Solve this problem for a data analytics and advisory firm turning research and market data into insight, now using AI to speed up analysis and reporting for clients: Users stop trusting the AI retrieval product because answer quality is never measured. The Agentic Retrieval Engine supports: Plan the search; Retrieve and cite; Evaluate; Monitor. Success: Answers with correct citations 78% → 97%; Quality regressions reaching users 6 a quarter → 0–1 a quarter; Time to add a new source safely 6 weeks → 1 week; Weekly active users 100% → 145%.\nDeliverable 1: AI agents and workflows for the Agentic Retrieval Engine. A supervisor agent routes each request to specialist agents for the main knowledge and content tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 2: Data and governance for the Agentic Retrieval Engine. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 3: Enterprise integration for the Agentic Retrieval Engine. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 4: Adoption and training for the Agentic Retrieval Engine. Role-based training, champions in each team and simple guides, so people who are new to AI use the knowledge and content tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 5: Go-live of the Agentic Retrieval Engine in research and answer retrieval (depends on D1–D4). Plan the search: An agent breaks the question down and chooses which sources and tools to use; Retrieve and cite: Every claim in the answer links to its source passage; Evaluate: A scored test set runs before every release, with quality thresholds; Monitor: Live quality, cost and latency tracked per source and tool. Acceptance: Answers with correct citations 97%; Quality regressions reaching users 0–1 a quarter; Time to add a new source safely 1 week; Weekly active users 145%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

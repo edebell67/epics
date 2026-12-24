@@ -1,0 +1,267 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Data and AI Foundation",
+    "what": "One governed reporting platform that replaces 40 spreadsheets and produces regulatory returns",
+    "journey": [
+      "Source systems load automatically",
+      "Data validated against quality rules",
+      "Metrics calculated from agreed definitions",
+      "Dashboards and regulatory returns produced",
+      "Metric owners sign off"
+    ],
+    "success": "Regulatory returns in 4 days instead of 3 weeks; 95% of metrics with an owner and definition"
+  },
+  "generated": "2026-12-24T01:46:13.074Z",
+  "slug": "data-and-ai-product-owner-data-and-ai-foundation",
+  "title": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+  "role": {
+    "title": "Data & AI Product Owner",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Shape AI products and own the backlog."
+      },
+      {
+        "line": 5,
+        "text": "Work with data and engineering teams to deliver measurable value."
+      },
+      {
+        "line": 6,
+        "text": "Prioritise use cases with senior stakeholders."
+      },
+      {
+        "line": 7,
+        "text": "Track adoption and outcomes."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An international organisation investing in AI-driven solutions to improve operational efficiency and decision-making."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "data",
+    "client": "An international organisation investing in AI-driven solutions to improve operational efficiency and decision-making",
+    "sector": "Insurance",
+    "problem": [
+      "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven"
+    ],
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ],
+    "process": "AI proof-of-value"
+  },
+  "company": "An international organisation investing in AI-driven solutions to improve operational efficiency and decision-making",
+  "kase": {
+    "fit": {},
+    "product": "Data and AI Foundation",
+    "process": "AI proof-of-value",
+    "headline": "Customers' AI proofs of concept stall because their data is not ready and the value case is never proven",
+    "situation": "Enterprise customers start AI pilots on top of scattered data. Without a clear success measure or a production path, most pilots end at the demo.",
+    "current": [
+      [
+        "Interest in AI",
+        "No agreed use case"
+      ],
+      [
+        "Proof of concept",
+        "Built on a data extract"
+      ],
+      [
+        "Demo",
+        "Impressive but not measured"
+      ],
+      [
+        "Business case",
+        "Written afterwards, weak"
+      ],
+      [
+        "Production",
+        "Rarely reached"
+      ]
+    ],
+    "role": [
+      [
+        "Discovery",
+        "Workshops pick one use case with a measurable outcome"
+      ],
+      [
+        "Data readiness",
+        "Checks the data and builds a governed pipeline"
+      ],
+      [
+        "Proof of value",
+        "RAG or ML solution measured against the baseline"
+      ],
+      [
+        "Path to production",
+        "Architecture, costs and TCO agreed before scaling"
+      ]
+    ],
+    "people": "The customer's sponsor approves the success measure and the decision to scale.",
+    "outcomes": [
+      [
+        "Pilots reaching production",
+        "15%",
+        "60%"
+      ],
+      [
+        "Time to proof of value",
+        "4 months",
+        "6 weeks"
+      ],
+      [
+        "Pilots with a measured baseline",
+        "20%",
+        "100%"
+      ],
+      [
+        "Deals converted after proof of value",
+        "25%",
+        "55%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Azure Data Factory",
+    "Azure SQL",
+    "PostgreSQL",
+    "dbt",
+    "Power BI",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Shape AI products and own the backlog."
+      },
+      "id": "C1",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Work with data and engineering teams to deliver measurable value."
+      },
+      "id": "C2",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Prioritise use cases with senior stakeholders."
+      },
+      "id": "C3",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Track adoption and outcomes."
+      },
+      "id": "C4",
+      "key": 15,
+      "name": "Adoption and training",
+      "does": "Role-based training, champions in each team and simple guides, so people who are new to AI use the reporting and data tools with confidence.",
+      "proof": "Weekly active users per team and observed hand-over exercises."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Shape AI products and own the backlog.",
+      "where": "05 C1 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Work with data and engineering teams to deliver measurable value.",
+      "where": "05 C2 Benefits measurement and scale-out"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Prioritise use cases with senior stakeholders.",
+      "where": "05 C3 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Track adoption and outcomes.",
+      "where": "05 C4 Adoption and training"
+    }
+  ],
+  "experience": [
+    "Machine learning and AI: 4 years",
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years",
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Data and AI Foundation in AI proof-of-value\nGoal: Solve this problem for an international organisation investing in AI-driven solutions to improve operational efficiency and decision-making: Customers' AI proofs of concept stall because their data is not ready and the value case is never proven. The Data and AI Foundation supports: Discovery; Data readiness; Proof of value; Path to production. Success: Pilots reaching production 15% → 60%; Time to proof of value 4 months → 6 weeks; Pilots with a measured baseline 20% → 100%; Deals converted after proof of value 25% → 55%.\nDeliverable 1: Solution design for the Data and AI Foundation. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 2: Benefits measurement and scale-out for the Data and AI Foundation. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 3: Requirements and process redesign for the Data and AI Foundation. Current and future-state maps of the reporting and data process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 4: Adoption and training for the Data and AI Foundation. Role-based training, champions in each team and simple guides, so people who are new to AI use the reporting and data tools with confidence. Acceptance: Weekly active users per team and observed hand-over exercises.\nDeliverable 5: Go-live of the Data and AI Foundation in AI proof-of-value (depends on D1–D4). Discovery: Workshops pick one use case with a measurable outcome; Data readiness: Checks the data and builds a governed pipeline; Proof of value: RAG or ML solution measured against the baseline; Path to production: Architecture, costs and TCO agreed before scaling. Acceptance: Pilots reaching production 60%; Time to proof of value 6 weeks; Pilots with a measured baseline 100%; Deals converted after proof of value 55%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
