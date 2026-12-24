@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  epics/ep_074_strategy_war/distributed_github_sync/app/index.html — Installable PWA Disconnected Mobile/Web App for GitHub-Backed Distributed Strategy Wars (Admin hard-locked OFF, zero direct DB connection).
+
+  VERSION HISTORY
+  v1.1.0 · 2026-12-24 15:38 · Switched Sync Setup sheet to GitHub Gist transport (State Gist Raw URL, Inbox Gist ID, Gist-only Token, Signed Player Token — zero Cloudflare, zero repo PAT).
+  v1.0.0 · 2026-12-24 13:48 · Initial PWA release: ingests data/state_latest.json on periodic cadence, queues Action JSON envelopes into Outbox, reconciles receipts[], and supports Home Screen install (manifest.webmanifest + sw.js).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Strategy Wars — Distributed Live</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ceff49'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='14' fill='%23070b16'%3ESW%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    #syncDialog .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #syncDialog .rules-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+    #syncDialog .rules-grid input { background: #0a0f1f; color: #e8efff; border: 1px solid #253358; border-radius: 8px; padding: 7px 9px; font-size: 12px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body class="role-player">
+  <div class="desktop-bar">
+    <div class="desktop-brand">STRATEGY WARS <span>DISTRIBUTED GITHUB MODE (PWA)</span></div>
+    <div class="desktop-actions">
+      <button id="frameToggle" class="ghost-btn" type="button">Expanded View</button>
+    </div>
+  </div>
+
+  <div class="device-stage" id="deviceStage">
+    <main class="app-shell" id="appShell">
+      <!-- Top App Header (Public Player Only — Zero Admin Controls) -->
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="logo-mark" aria-hidden="true">SW</div>
+          <div>
+            <h1>STRATEGY <em>WARS</em></h1>
+            <div class="badge-row">
+              <span class="mini-badge" id="syncBadge">SYNCING…</span>
+              <span class="mini-badge" id="gameWindowBadge">00:00–21:00 UK</span>
+              <span class="mini-badge ok" id="walletBadge" title="Activity Fee Wallet (bullets)">⚡ 50.0</span>
+              <button id="topUpWalletBtn" class="mini-btn" style="padding:1px 5px;font-size:9.5px;color:var(--lime);border-color:rgba(206,255,73,0.45)" type="button" hidden>+TopUp</button>
+            </div>
+          </div>
+        </div>
+        <div class="top-controls">
+          <strong class="clock" id="clock">--:--</strong>
+          <button id="syncNowBtn" class="icon-btn" type="button" title="Pull latest state_latest.json now">↻</button>
+          <button id="syncSetupBtn" class="icon-btn" type="button" title="Distributed Sync &amp; Outbox">📤</button>
+        </div>
+      </header>
+
+      <div class="time-track"><div class="time-fill" id="timeFill"></div></div>
+
+      <!-- Sticky Pot & Activity Pulse -->
+      <section class="pulse-bar" aria-label="Pot and live activity">
+        <div class="pot-row" id="potPill">
+          <span class="pot-label">
+            <svg class="trophy-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v3H5a2 2 0 0 1-1-3Zm16 0a2 2 0 0 1-1 3h-2V5h3ZM11 12h2v4h3v2H8v-2h3v-4Z"/></svg>
+            POT
+          </span>
+          <strong class="pot-value" id="potValue">1,000.00</strong>
+          <span class="pot-leader" id="potLeader">Leader: —</span>
+        </div>
+        <div class="activity-strip">
+          <div><span>PLAYERS</span><strong id="actPlayers">—</strong></div>
+          <div><span>OUTBOX</span><strong id="actOutbox">0</strong></div>
+          <div><span>CLIMBERS</span><strong id="actUp" class="up">0</strong></div>
+          <div><span>FALLERS</span><strong id="actDown" class="down">0</strong></div>
+          <div><span>NEXT SYNC</span><strong id="actNextSync">—</strong></div>
+        </div>
+      </section>
+
+      <!-- TAB 0: BATTLE ARENA -->
+      <section class="tab-view active" id="view-arena" data-tab="0">
+        <div class="arena-card">
+          <div class="arena-head">
+            <span id="arenaTitle">3D SOLAR ARENA</span>
+            <span class="def-legend">
+              <i class="dot pink"></i>0/3
+              <i class="dot amber"></i>Partial
+              <i class="dot green"></i>3/3
+            </span>
+          </div>
+          <div class="arena-canvas-wrap arena-solar-stage" id="arenaWrap">
+            <canvas id="arenaGl" class="arena-gl"></canvas>
+            <canvas id="arenaHud" class="arena-hud"></canvas>
+            <svg id="arenaSvg" viewBox="0 0 360 290" role="img" aria-label="Flat radar strategy war arena" hidden></svg>
+            <div class="arena-3d-controls">
+              <div class="segmented" role="group" aria-label="Arena view">
+                <button id="arena3dBtn" class="seg-btn active" type="button">3D</button>
+                <button id="arenaFlatBtn" class="seg-btn" type="button">Flat</button>
+              </div>
+              <button id="arenaZoomIn" class="mini-btn" type="button" title="Zoom in">+</button>
+              <button id="arenaZoomOut" class="mini-btn" type="button" title="Zoom out">−</button>
+            </div>
+            <div class="fx-layer" id="fxLayer"></div>
+          </div>
+          <div class="radar-filters" id="radarFilters">
+            <button class="rf-pill active" data-rf="hits" type="button"><i style="background:#ff5c5c"></i>Hits</button>
+            <button class="rf-pill active" data-rf="shields" type="button"><i style="background:#4ee0ff"></i>Shield sales</button>
+            <button class="rf-pill active" data-rf="swaps" type="button"><i style="background:#f5c542"></i>Swaps</button>
+            <button class="rf-pill active" data-rf="armed" type="button"><i style="background:#ff5c5c;border-radius:50%"></i>Armed</button>
+          </div>
+          <div class="news-ticker" id="newsTicker">Waiting for state_latest.json…</div>
+        </div>
+
+        <!-- 2x2 Tactical Action Console (Queues Action JSONs to Inbox) -->
+        <div class="panel-card">
+          <div class="tac-status" id="tacStatus">Loading distributed state…</div>
+          <div class="tac-cards" id="tacCards"></div>
+        </div>
+
+        <!-- Scoring / Loaded Swap Market Scatter -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Swap market</h2>
+            <span class="pill-info" id="swapMarketSub">Distributed snapshot</span>
+          </div>
+          <svg id="swapMarketSvg" viewBox="0 0 350 245" role="img" aria-label="Swap market scatter" style="width:100%;height:245px;display:block"></svg>
+        </div>
+
+        <!-- Day So Far Activity Histogram -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>The day so far</h2>
+            <span class="pill-info">Hits vs swaps &amp; shields</span>
+          </div>
+          <svg id="dayHistSvg" viewBox="0 0 900 74" role="img" aria-label="Day so far activity histogram" style="width:100%;height:68px;display:block"></svg>
+        </div>
+
+        <!-- Quick Top Standings -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Top Standings</h2>
+            <span class="pill-info">Tap player for curves</span>
+          </div>
+          <div class="mini-board" id="miniBoard"></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: REAL STRATEGY CURVES -->
+      <section class="tab-view" id="view-curves" data-tab="1">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Real Strategy Curve</h2>
+            <span class="pill-info">Synced Snapshot</span>
+          </div>
+          <div class="dna-pills" id="dnaPills"></div>
+          <div class="chart-metrics" id="chartMetrics"></div>
+          <div class="svg-chart-wrap">
+            <svg id="curveSvg" viewBox="0 0 340 165" role="img" aria-label="Intrinsic and Exchange value curves"></svg>
+          </div>
+          <p class="panel-hint" id="curveNote"></p>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Your Holdings</h2>
+            <span class="pill-info" id="yourDefCount">0 / 3 def</span>
+          </div>
+          <div class="holding-list" id="holdingsList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STRATEGY SWAP & SHIELD MARKET -->
+      <section class="tab-view" id="view-swap" data-tab="2">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Strategy Swap (&gt;±100)</h2>
+            <span class="pill-info">Queued to Inbox</span>
+          </div>
+          <div class="offer-list" id="offerList"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Defensive Resale Desk</h2>
+            <span class="pill-info">Sell shields for Swap Net</span>
+          </div>
+          <div class="resale-list" id="resaleList"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Swap Transactions</h2>
+            <span class="pill-info" id="swapTxCount">0 swaps</span>
+          </div>
+          <div class="log-list" id="swapTxList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STANDINGS & LEDGER -->
+      <section class="tab-view" id="view-board" data-tab="3">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 id="standingsTitle">Ledger</h2>
+            <select id="ledgerSortSelect" aria-label="Sort ledger descending" style="background:#0a0f1f;color:var(--cyan);border:1px solid #253358;border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">
+              <option value="score" selected>Total ↓</option>
+              <option value="wars_net">Wars Net ↓</option>
+              <option value="swap_net">Swap Net ↓</option>
+              <option value="moves">Moves ↓</option>
+            </select>
+          </div>
+          <input id="playerSearch" class="search-input" type="search" placeholder="Search player name or #rank…" aria-label="Search players">
+          <div class="ledger-list" id="ledgerList"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>War Events</h2>
+            <span class="pill-info" id="logCount">0 events</span>
+          </div>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </section>
+
+      <!-- Sticky Mobile Fire Bar -->
+      <div class="mobile-fire-bar" id="mobileFireBar" hidden>
+        <div class="mfb-text" id="mobileFireText">Tap a rival to target</div>
+        <button class="tac-btn coral mfb-btn" id="mobileFireBtn" type="button">Fire</button>
+      </div>
+
+      <!-- Bottom Mobile Navigation -->
+      <nav class="bottom-nav" aria-label="Primary views">
+        <button class="nav-btn active" data-tab="0" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.25 3.4 10.15 8 11 4.6-.85 8-5.75 8-11V5l-8-3Zm0 4.2 4.5 1.7v3.1c0 3.3-2 6.45-4.5 7.3-2.5-.85-4.5-4-4.5-7.3V7.9L12 6.2Z"/></svg>
+          <span>Arena</span>
+        </button>
+        <button class="nav-btn" data-tab="1" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8 1.4 1.4-8.4 9.6-4-4-4.6 4.6L3 17Zm0 3h18v2H3v-2Z"/></svg>
+          <span>Curves</span>
+        </button>
+        <button class="nav-btn" data-tab="2" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3 1.4-1.4L21.8 8l-5.4 5.4L15 12l3-3H7V7Zm10 10H6l3 3-1.4 1.4L2.2 16l5.4-5.4L9 12l-3 3h11v2Z"/></svg>
+          <span>Swap</span>
+        </button>
+        <button class="nav-btn" data-tab="3" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4v-2Zm2-3h3V9H6v7Zm5 0h3V4h-3v12Zm5 0h3v-5h-3v5Z"/></svg>
+          <span>Ledger</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Distributed Sync & Action Outbox Sheet (Non-Admin Player Transport Setup) -->
+  <dialog id="syncDialog" class="sheet">
+    <div class="sheet-head">
+      <h2>📤 Distributed Sync &amp; Outbox</h2>
+      <button id="closeSyncBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="syncForm" class="rules-form">
+      <div class="rules-grid">
+        <label style="grid-column:1/-1">State Gist Raw URL (leave default for static snapshot)<input name="stateUrl" type="text" placeholder="../data/state_latest.json" required></label>
+        <label>Inbox Gist ID<input name="inboxGistId" type="text" placeholder="32-char Gist ID"></label>
+        <label>Poll Interval (sec)<input name="pollIntervalSec" type="number" min="15" max="600" value="120"></label>
+        <label style="grid-column:1/-1">Gist-only Token (stored on phone only — zero repo access)<input name="gistToken" type="password" placeholder="ghp_... / github_pat_... (gist scope only)"></label>
+        <label style="grid-column:1/-1">Signed Player Token (issued by Central Worker)<input name="playerToken" type="password" placeholder="swp1.0.1798..."></label>
+      </div>
+      <div class="sheet-actions rules-actions" style="margin-top:8px">
+        <button id="exportOutboxBtn" class="cta-btn secondary" type="button">Export Outbox JSON</button>
+        <button class="cta-btn" type="submit">Save &amp; Sync Now</button>
+      </div>
+    </form>
+    <div class="panel-head" style="margin-top:12px">
+      <strong style="font-size:12px">Action Outbox &amp; Receipts</strong>
+      <span class="pill-info" id="outboxStatusBadge">0 pending</span>
+    </div>
+    <div class="log-list" id="outboxList" style="max-height:190px;overflow:auto"></div>
+  </dialog>
+
+  <!-- Player Complete Log Sheet -->
+  <dialog id="playerLogDialog" class="sheet player-log-sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="plTitle">Player Log</h2>
+        <div class="pl-sub" id="plSubtitle">—</div>
+      </div>
+      <button id="closePlayerLogBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="pl-kpis" id="plKpis"></div>
+    <div id="plDetailsWrap">
+      <div class="panel-head" style="margin-top:8px">
+        <strong style="font-size:12px">Holdings</strong>
+        <span class="pill-info">DISTRIBUTED SNAPSHOT</span>
+      </div>
+      <div class="pl-holdings" id="plHoldings"></div>
+    </div>
+  </dialog>
+
+  <!-- Floating "Ask Me" Rules & Live Coach Bubble -->
+  <div class="coach-bubble" id="askMeBubble" hidden role="dialog" aria-label="Strategy Wars Rules and Live Coach">
+    <div class="coach-head">
+      <strong>💬 Strategy Wars Coach</strong>
+      <button id="closeAskMeBtn" class="icon-btn" style="width:24px;height:24px;font-size:12px" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="coach-tabs" id="askMeTabs"></div>
+    <div class="coach-body" id="askMeBody"></div>
+  </div>
+  <button id="askMeBtn" class="ask-me-fab" type="button" aria-expanded="false" title="Ask Me: live narrative &amp; rules guide">💬 Ask Me</button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 100% Disconnected Client Bundle (Zero Direct DB/API Connection) -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./replay_engine.js"></script>
+  <script src="./radar_views.js"></script>
+  <script src="./solar_arena_3d.js"></script>
+  <script src="./coach_narrative.js"></script>
+  <script src="./distributed_sync_client.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
