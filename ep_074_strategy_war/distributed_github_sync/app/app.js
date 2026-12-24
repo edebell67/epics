@@ -2,6 +2,7 @@
  * epics/ep_074_strategy_war/distributed_github_sync/app/app.js — Disconnected Distributed Strategy Wars PWA controller (Admin hard-locked OFF, zero direct DB/API connection).
  *
  * VERSION HISTORY
+ * v1.2.0 · 2026-12-24 19:33 · Added Switchable Player Perspective (engine.setActivePlayer + Sync Setup dropdown + one-tap "Play as player" button in Player Log + header perspective badge); retains zero URL overrides and full escHtml() XSS protection.
  * v1.1.1 · 2026-12-24 19:08 · Security hardening per Claude deploy check: removed URL query overrides (?state=/?inboxGist=/?localInbox=/?playerToken=) and escaped all dynamic state text via escHtml() before innerHTML rendering.
  * v1.1.0 · 2026-12-24 15:38 · Honest VIEW-ONLY / LIVE GIST badge displaying snapshot published_at date/time (#8); supports GitHub Gist transport (zero Cloudflare).
  * v1.0.0 · 2026-12-24 13:48 · Initial version: periodically ingests data/state_latest.json via DistributedSyncClient, renders 3D Solar + 60fps Flat Radar Arena, queues Action JSON envelopes into Outbox, reconciles central receipts[], and registers sw.js PWA Service Worker.
@@ -28,6 +29,7 @@
   let activeTab = 0;
   let aimedTargetId = null;
   let selectedHoldingId = null;
+  let inspectedPlayerId = null;
   let ledgerSortBy = 'score';
   let lastPot = 1000;
   let toastTimer = null;
@@ -61,7 +63,8 @@
     btnZoomIn: $('arenaZoomIn'),
     btnZoomOut: $('arenaZoomOut'),
     onSelectPlayer: (pid) => {
-      if (pid === 0) return;
+      const me = engine.getActivePlayerId();
+      if (pid === me) return;
       if (engine.openSlots(pid) === 0) { showToast(`${engine.players[pid]?.name || 'Rival'} is 3/3 shielded`); return; }
       aimedTargetId = aimedTargetId === pid ? null : pid;
       renderAll(true);
@@ -111,12 +114,16 @@
       $('gameWindowBadge').className = gw.open ? 'mini-badge ok' : 'mini-badge offline';
     }
 
-    if ($('walletBadge') && engine.players && engine.players[0]) {
-      const you = engine.players[0];
+    const me = engine.getActivePlayerId();
+    if ($('walletBadge') && engine.players && engine.players[me]) {
+      const you = engine.players[me];
       const bal = Number(you.activityBalance ?? engine.config.startingActivityBudget ?? 50);
-      const avail = engine.availableProfitTopUp ? engine.availableProfitTopUp(0) : 0;
+      const avail = engine.availableProfitTopUp ? engine.availableProfitTopUp(me) : 0;
       $('walletBadge').textContent = `⚡ ${bal.toFixed(1)}`;
       $('walletBadge').className = bal <= 0 ? 'mini-badge offline' : 'mini-badge ok';
+      if ($('perspectiveBadge')) {
+        $('perspectiveBadge').textContent = me === 0 ? '👁 You' : `👁 #${you.rank} ${you.name}`;
+      }
       if ($('topUpWalletBtn')) {
         $('topUpWalletBtn').hidden = !(avail > 0);
         $('topUpWalletBtn').textContent = `+${Math.round(avail)}`;
@@ -152,7 +159,8 @@
           return queueAction('sell_defence', { holdingId: hid }, price);
         },
         onSwap: (offerId) => {
-          const off = engine.offers.find((o) => o.id === offerId);
+          const activeOffers = engine.getOffersForPlayer ? engine.getOffersForPlayer() : engine.offers;
+          const off = activeOffers.find((o) => o.id === offerId);
           return queueAction('swap', { offerId }, off ? off.cashDelta : null);
         }
       });
@@ -176,14 +184,15 @@
 
     $('newsTicker').textContent = engine.logs[0] ? `[${engine.logs[0].clock}] ${engine.logs[0].text}` : 'Synced distributed snapshot.';
 
+    const me = engine.getActivePlayerId();
     const board = engine.getLeaderboard().slice(0, 6);
-    if (engine.players[0] && !board.some((p) => p.id === 0)) board.push(engine.players[0]);
+    if (engine.players[me] && !board.some((p) => p.id === me)) board.push(engine.players[me]);
     $('miniBoard').innerHTML = board.map((p) => {
       const occ = engine.occupiedSlots(p.id);
       const col = defColor(occ, engine.config.slots);
       return `
-        <div class="board-row ${p.id === 0 ? 'mine' : ''}" data-inspect-player="${Number(p.id)}">
-          <strong>#${Number(p.rank)} ${escHtml(p.name)}</strong>
+        <div class="board-row ${p.id === me ? 'mine' : ''}" data-inspect-player="${Number(p.id)}">
+          <strong>#${Number(p.rank)} ${escHtml(p.name)}${p.id === me && me !== 0 ? ' (YOU)' : ''}</strong>
           <span class="tag" style="color:${col};background:rgba(255,255,255,0.06)">${occ}/${engine.config.slots}</span>
           <strong class="${p.score < 0 ? 'down' : 'up'}">${fmt(p.score)}</strong>
         </div>
@@ -240,8 +249,9 @@
 
     const ownerName = (engine.players[h.owner] && engine.players[h.owner].name) || `Player ${h.owner}`;
     $('curveNote').textContent = `${h.dna} (${h.product}, owned by ${ownerName}) · Move: ${fmtSigned(engine.deltaFromOpen(h))}`;
-    $('yourDefCount').textContent = `${engine.occupiedSlots(0)} / ${engine.config.slots} def`;
-    const yours = engine.playerHoldings(0);
+    const me = engine.getActivePlayerId();
+    $('yourDefCount').textContent = `${engine.occupiedSlots(me)} / ${engine.config.slots} def`;
+    const yours = engine.playerHoldings(me);
     $('holdingsList').innerHTML = yours.map((item) => `
       <div class="holding-row">
         <div><strong>${escHtml(item.name)}</strong> <small style="color:var(--muted)">${escHtml(item.product)} · Intr ${fmt(engine.currentIntrinsic(item))}</small></div>
@@ -254,7 +264,9 @@
   }
 
   function renderSwapTab() {
-    $('offerList').innerHTML = engine.offers.length ? engine.offers.map((o) => {
+    const me = engine.getActivePlayerId();
+    const activeOffers = engine.getOffersForPlayer ? engine.getOffersForPlayer(me) : engine.offers;
+    $('offerList').innerHTML = activeOffers.length ? activeOffers.map((o) => {
       const cashLine = o.cashDelta === 0 ? 'Even swap' : (o.cashDelta > 0 ? `Pay ${fmt(o.cashDelta)}` : `Receive +${fmt(Math.abs(o.cashDelta))}`);
       return `
         <div class="offer-row">
@@ -268,7 +280,7 @@
     }).join('') : `<div class="panel-hint">No active swap offers in this snapshot.</div>`;
     $('offerList').querySelectorAll('button[data-offer]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const off = engine.offers.find((o) => o.id === btn.dataset.offer);
+        const off = activeOffers.find((o) => o.id === btn.dataset.offer);
         queueAction('swap', { offerId: btn.dataset.offer }, off ? off.cashDelta : null);
       });
     });
@@ -278,7 +290,7 @@
       <div class="log-entry swap"><span>${escHtml(tx.text || tx.summary)}</span><span class="log-time">${escHtml(tx.clock)}</span></div>
     `).join('') || `<div class="panel-hint">No swap transactions yet.</div>`;
 
-    const defs = engine.playerHoldings(0).filter((h) => h.spent);
+    const defs = engine.playerHoldings(me).filter((h) => h.spent);
     $('resaleList').innerHTML = defs.length ? defs.map((h) => {
       const bid = engine.shieldPrice(h);
       return `
@@ -314,13 +326,14 @@
       ? board.filter((p) => p.name.toLowerCase().includes(q) || String(p.rank) === q.replace(/^#/, '')).slice(0, 35)
       : board.slice(0, 25);
 
+    const me = engine.getActivePlayerId();
     $('ledgerList').innerHTML = visible.map((p) => {
       const occ = engine.occupiedSlots(p.id);
       const col = defColor(occ, engine.config.slots);
       return `
-        <div class="ledger-card ${p.id === 0 ? 'mine' : ''}" data-inspect-player="${Number(p.id)}" style="border-left:3px solid ${col}">
+        <div class="ledger-card ${p.id === me ? 'mine' : ''}" data-inspect-player="${Number(p.id)}" style="border-left:3px solid ${col}">
           <div class="ledger-top">
-            <div><strong>#${Number(p.rank)} ${escHtml(p.name)}</strong> <span class="tag" style="color:${col};background:rgba(255,255,255,0.06)">${occ}/${engine.config.slots} DEF</span></div>
+            <div><strong>#${Number(p.rank)} ${escHtml(p.name)}${p.id === me && me !== 0 ? ' (YOU)' : ''}</strong> <span class="tag" style="color:${col};background:rgba(255,255,255,0.06)">${occ}/${engine.config.slots} DEF</span></div>
             <strong class="${p.score < 0 ? 'down' : 'up'}" style="font-size:14px">${fmt(p.score)}</strong>
           </div>
           <div class="ledger-grid">
@@ -346,9 +359,16 @@
   function openPlayerLog(pid) {
     const p = engine.players[pid];
     if (!p) return;
+    inspectedPlayerId = pid;
+    const me = engine.getActivePlayerId();
     const occ = engine.occupiedSlots(pid);
     $('plTitle').textContent = `#${p.rank} ${p.name}`;
     $('plSubtitle').textContent = `DEF ${occ}/${engine.config.slots} · Score ${fmt(p.score)}`;
+    if ($('switchPerspectiveBtn')) {
+      const isMe = pid === me;
+      $('switchPerspectiveBtn').textContent = isMe ? 'Active ("You")' : `Play as #${p.rank}`;
+      $('switchPerspectiveBtn').disabled = isMe;
+    }
     $('plKpis').innerHTML = `
       <div class="pl-kpi"><span>TOTAL</span><strong class="${p.score < 0 ? 'down' : 'up'}">${fmt(p.score)}</strong></div>
       <div class="pl-kpi"><span>WARS NET</span><strong>${fmt(p.warsNet)}</strong></div>
@@ -404,11 +424,37 @@
     return `${d.getUTCFullYear()}-${mm}-${dd} ${hh}:${mi} UTC`;
   }
 
+  function populatePerspectiveSelect() {
+    const sel = $('perspectiveSelect');
+    if (!sel || !engine.players) return;
+    const me = engine.getActivePlayerId();
+    const candidates = engine.getLeaderboard().filter((p) => p && (p.id === 0 || engine.playerHoldings(p.id).length > 0));
+    if (engine.players[0] && !candidates.some((p) => p.id === 0)) candidates.unshift(engine.players[0]);
+    sel.innerHTML = candidates.slice(0, 40).map((p) => {
+      const hCount = engine.playerHoldings(p.id).length;
+      const lbl = `#${p.rank} ${p.name} (${fmt(p.score)} · ${hCount} holdings)`;
+      return `<option value="${Number(p.id)}" ${p.id === me ? 'selected' : ''}>${escHtml(lbl)}</option>`;
+    }).join('');
+    sel.value = String(me);
+  }
+
+  function switchPerspective(pid) {
+    const chosen = engine.setActivePlayer(pid);
+    syncClient.saveConfig({ playerId: chosen });
+    if (aimedTargetId === chosen) aimedTargetId = null;
+    populatePerspectiveSelect();
+    renderAll(true);
+    const p = engine.players[chosen];
+    if (p) showToast(`Perspective switched to #${p.rank} ${p.name} (ID ${chosen})`);
+  }
+
   async function pullStateNow(silent = false) {
     const res = await syncClient.fetchLatestState();
     nextSyncAtMs = Date.now() + Math.max(15, Number(syncClient.cfg.pollIntervalSec || 120)) * 1000;
     if (res.ok && res.state) {
       engine.applyServerLiveState(res.state);
+      engine.setActivePlayer(Number(syncClient.cfg.playerId || 0));
+      populatePerspectiveSelect();
       const mode = syncClient.getSyncMode(res.state);
       const pubLabel = formatPublishedAt(res.state.published_at || res.state.latest_ts);
       if (res.fromCache) {
@@ -464,17 +510,32 @@
   }));
   $('syncNowBtn').addEventListener('click', () => pullStateNow(false));
   $('syncSetupBtn').addEventListener('click', () => {
+    populatePerspectiveSelect();
     const f = $('syncForm');
     Object.keys(syncClient.cfg).forEach((k) => { if (f.elements[k]) f.elements[k].value = syncClient.cfg[k] ?? ''; });
     renderOutbox();
     $('syncDialog').showModal();
   });
+  if ($('perspectiveBadge')) {
+    $('perspectiveBadge').addEventListener('click', () => $('syncSetupBtn').click());
+  }
+  if ($('switchPerspectiveBtn')) {
+    $('switchPerspectiveBtn').addEventListener('click', () => {
+      if (inspectedPlayerId !== null) {
+        switchPerspective(inspectedPlayerId);
+        $('playerLogDialog').close();
+      }
+    });
+  }
   $('closeSyncBtn').addEventListener('click', () => $('syncDialog').close());
   $('syncForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target));
     fd.pollIntervalSec = Math.max(15, Number(fd.pollIntervalSec || 120));
+    fd.playerId = Number(fd.playerId || 0);
     syncClient.saveConfig(fd);
+    engine.setActivePlayer(fd.playerId);
+    if (aimedTargetId === fd.playerId) aimedTargetId = null;
     schedulePoller();
     $('syncDialog').close();
     await pullStateNow(false);
@@ -488,8 +549,9 @@
     URL.revokeObjectURL(a.href);
   });
   $('topUpWalletBtn').addEventListener('click', () => {
-    const avail = engine.availableProfitTopUp ? engine.availableProfitTopUp(0) : 0;
-    if (avail > 0) queueAction('topup_activity', { playerId: 0, amount: avail });
+    const me = engine.getActivePlayerId();
+    const avail = engine.availableProfitTopUp ? engine.availableProfitTopUp(me) : 0;
+    if (avail > 0) queueAction('topup_activity', { playerId: me, amount: avail });
   });
   $('playerSearch').addEventListener('input', renderBoardTab);
   $('ledgerSortSelect').addEventListener('change', () => { ledgerSortBy = $('ledgerSortSelect').value || 'score'; renderBoardTab(); });
@@ -510,11 +572,16 @@
   }
 
   // Expose lightweight hooks for automated E2E verification
-  window.__SW_DIST__ = { syncClient, engine, pullStateNow, queueAction };
+  window.__SW_DIST__ = { syncClient, engine, pullStateNow, queueAction, switchPerspective };
 
   // Boot: hydrate cached state immediately if offline, then pull latest JSON
   const cached = syncClient.getCachedState();
-  if (cached) { engine.applyServerLiveState(cached); renderAll(true); }
+  if (cached) {
+    engine.applyServerLiveState(cached);
+    engine.setActivePlayer(Number(syncClient.cfg.playerId || 0));
+    populatePerspectiveSelect();
+    renderAll(true);
+  }
   schedulePoller();
   pullStateNow(true);
 })();

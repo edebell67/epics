@@ -96,12 +96,13 @@
     }
 
     // Default: 'live' — dynamic play-by-play narration of current state
-    if (!engine || !engine.players || !engine.players[0]) {
+    const me = Number(engine && engine.activePlayerId !== undefined ? engine.activePlayerId : 0);
+    if (!engine || !engine.players || !engine.players[me]) {
       return `<div class="coach-block"><div class="coach-kicker">LIVE NARRATIVE</div><p>Loading live trading data… Once strategies are allocated, I'll explain every move and highlight your best profit action right here.</p></div>`;
     }
 
     const opts = engine.getTacticalOptions ? engine.getTacticalOptions(aimedTargetId) : null;
-    const you = engine.players[0];
+    const you = engine.players[me];
     const latest = engine.logs && engine.logs[0] ? engine.logs[0] : null;
     const modeLbl = engine.liveMode ? '● LIVE SYNC' : 'DAY REPLAY';
 

@@ -300,7 +300,7 @@
         let best = null;
         let bestDist = 34;
         for (const p of this.roster) {
-          if (p.id === 0) continue;
+          if (p.id === (this.activePlayerId ?? 0)) continue;
           const d = Math.hypot((p.x || -999) - x, (p.y || -999) - y) - (p.rank <= 10 ? 12 : 0);
           if (d < bestDist) { bestDist = d; best = p; }
         }
@@ -331,6 +331,8 @@
 
     updateState(engine, aimedTargetId = null, filters = null) {
       if (!engine) return;
+      this.activePlayerId = Number(engine.activePlayerId ?? 0);
+      const me = this.activePlayerId;
       this.pot = Number(engine.pot || 1000);
       this.minAttack = Number((engine.config && engine.config.minAttack) || 50);
       this.aimedTargetId = aimedTargetId;
@@ -346,7 +348,7 @@
             id, rank, score, sh, arm, name,
             a: seededHash(id + 11) * TAU,
             rd: null, th: null, wx: 0, wy: 0, wz: 0, x: 0, y: 0,
-            sz: 0, spin: 0, hitT: null, ec: 0, path: [], planet: rank <= 10 || id === 0
+            sz: 0, spin: 0, hitT: null, ec: 0, path: [], planet: rank <= 10 || id === me
           };
           this.playersMap.set(id, node);
         } else {
@@ -397,7 +399,8 @@
       const type = evt.type === 'sale' ? 'shield' : evt.type;
       const v = type === 'attack' ? -Math.abs(Number(evt.damage || 50)) : Math.abs(Number(evt.price || 0));
       const now = performance.now();
-      const big = (type === 'attack' && (b.rank <= 10 || -v >= 300)) || a.id === 0 || b.id === 0;
+      const me = this.activePlayerId ?? 0;
+      const big = (type === 'attack' && (b.rank <= 10 || -v >= 300)) || a.id === me || b.id === me;
       this.fx.push({
         type, from: a, to: b, v, t: now, big,
         dur: this.still ? 1 : (type === 'attack' ? 1000 : 1300),
@@ -411,7 +414,7 @@
       p.ec = Math.min(2.6, left * 0.5 + 0.7 + dmg / 190);
       p.hitT = now;
       p.path = [];
-      p.planet = p.rank <= 10 || p.id === 0 || (p.planet && left > 0);
+      p.planet = p.rank <= 10 || p.id === (this.activePlayerId ?? 0) || (p.planet && left > 0);
     }
 
     _frame(now) {
@@ -531,7 +534,7 @@
       const planets = [];
       for (let i = 0; i < this.roster.length; i++) {
         const p = this.roster[i];
-        const isTop = p.rank <= 10 || p.id === 0;
+        const isTop = p.rank <= 10 || p.id === (this.activePlayerId ?? 0);
         let frac;
         if (p.rank <= 10) {
           frac = 0.24 + ((p.rank - 1) / 9) * 0.16;
@@ -651,7 +654,7 @@
       // 6. Top 10 Planets + You (shield arcs, armed pulse, aim crosshair, labels)
       const PLANET_COLORS = ['#ceff49', '#4ee0ff', '#a58bff', '#35e296', '#ffb84d', '#ff7eb6', '#5cb8ff', '#ffd65c', '#7df9c2', '#f472b6'];
       for (const p of planets) {
-        const isYou = p.id === 0;
+        const isYou = p.id === (this.activePlayerId ?? 0);
         const isAimed = this.aimedTargetId !== null && p.id === this.aimedTargetId;
         const armed = p.arm <= -this.minAttack && this.filters.armed;
         const r = isYou ? 9.5 : (p.rank === 1 ? 10 : 7.5);
@@ -828,7 +831,8 @@
         if (pk) orbits[k].scale.setScalar(pk.rd || 3);
       }
 
-      const size = (p) => (p.rank <= 10 ? 0.5 - 0.017 * p.rank : 0.36) * (wide ? 1 : 1.3) * (p.id === 0 ? 1.1 : 1);
+      const me = this.activePlayerId ?? 0;
+      const size = (p) => (p.rank <= 10 ? 0.5 - 0.017 * p.rank : 0.36) * (wide ? 1 : 1.3) * (p.id === me ? 1.1 : 1);
       planets.forEach((o, i) => {
         const p = lab[i];
         o.m.visible = o.s.visible = o.hot.visible = Boolean(p);
@@ -839,7 +843,7 @@
         const tum = ha < BUMP && !this.still ? Math.pow(1 - ha / BUMP, 2) * p.ec : 0;
         p.spin = (p.spin || 0) + dt * tum * 3.2;
         const armed = this.filters.armed && p.arm <= -this.minAttack;
-        const tx = p.id === 0 ? youT : skins[p.id % skins.length];
+        const tx = p.id === me ? youT : skins[p.id % skins.length];
         if (o.m.material.map !== tx) { o.m.material.map = tx; o.m.material.needsUpdate = true; }
         o.m.material.color.set('#fff');
         o.m.position.set(p.wx, p.wy, p.wz);
@@ -982,9 +986,9 @@
       boxes.push([c0.x, c0.y, pr * 2 + 12, pr * 2 + 6], [c0.x, onSun ? ly - 4 : py - 2, 84, onSun ? 16 : 36]);
 
       for (const p of lab) boxes.push([p.x, p.y, 14, 14]);
-      const sortedLab = [...lab].sort((a, b) => (a.id !== 0 && a !== targetNode ? 1 : 0) - (b.id !== 0 && b !== targetNode ? 1 : 0) || a.rank - b.rank);
+      const sortedLab = [...lab].sort((a, b) => (a.id !== me && a !== targetNode ? 1 : 0) - (b.id !== me && b !== targetNode ? 1 : 0) || a.rank - b.rank);
       for (const p of sortedLab) {
-        if (p.rank > topNames && p.id !== 0 && p !== targetNode && !(p.planet && hitAge(p) < BUMP)) continue;
+        if (p.rank > topNames && p.id !== me && p !== targetNode && !(p.planet && hitAge(p) < BUMP)) continue;
         const z = scr(p.wx + Math.cos(this.yaw) * size(p) * 1.7, p.wy, p.wz - Math.sin(this.yaw) * size(p) * 1.7);
         const pz = Math.abs(z.x - p.x);
         setFont(11, 700);
@@ -999,15 +1003,15 @@
           if (cost < best && Y > 22 && Y < h - 22 && free(X, Y, ww, 30)) { best = cost; lx = X; ly2 = Y; }
         }
         if (best === 1e9) {
-          if (p.id !== 0 && p !== targetNode) continue;
+          if (p.id !== me && p !== targetNode) continue;
           lx = clampX(p.x);
           ly2 = Math.max(22, Math.min(h - 22, p.y + pz + 18));
         }
         boxes.push([lx, ly2, ww, 30]);
         setFont(14, 800);
-        drawTxt(String(p.rank), lx, ly2, p.id === 0 ? C.ink : C.shield);
+        drawTxt(String(p.rank), lx, ly2, p.id === me ? C.ink : C.shield);
         setFont(11, 700);
-        drawTxt(labelStr, lx, ly2 + 12, p.id === 0 ? '#ceff49' : C.ink);
+        drawTxt(labelStr, lx, ly2 + 12, p.id === me ? '#ceff49' : C.ink);
       }
 
       setFont(11, 600);

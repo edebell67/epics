@@ -33,7 +33,8 @@
 
     const board = engine.getLeaderboard();
     const totalN = engine.serverLiveSync ? engine.serverPlayersTotal : engine.players.length;
-    const you = engine.players[0];
+    const me = Number(engine.activePlayerId ?? 0);
+    const you = engine.players[me];
 
     const rPot = compact ? 30 : 38;
     const rTop10 = maxR * 0.44;
@@ -78,10 +79,10 @@
     // Place Top 8 players on inner ring + You on rank-proportional ring
     const topNodes = board.slice(0, Math.min(8, board.length));
     const showList = [...topNodes];
-    if (you && !showList.some((p) => p.id === 0)) showList.push(you);
+    if (you && !showList.some((p) => p.id === me)) showList.push(you);
 
     showList.forEach((p, idx) => {
-      const isYou = p.id === 0;
+      const isYou = p.id === me;
       let rad = rTop10 * 0.94;
       let ang = -Math.PI / 2 + (idx / Math.max(1, topNodes.length)) * Math.PI * 2;
       if (isYou && p.rank > 8) {
@@ -114,7 +115,7 @@
     showList.forEach((p) => {
       const pos = coords.get(p.id);
       if (!pos) return;
-      const isYou = p.id === 0;
+      const isYou = p.id === me;
       const isAimed = aimedTargetId === p.id;
       const occ = engine.occupiedSlots(p.id);
       const slots = engine.config.slots || 3;
@@ -160,7 +161,8 @@
     const minAtk = Number(engine.config.minAttack || 50);
 
     const dnaList = engine.dnaStates || [];
-    const yourHoldings = engine.playerHoldings(0);
+    const me = Number(engine.activePlayerId ?? 0);
+    const yourHoldings = engine.playerHoldings(me);
     const yourByDna = new Map();
     yourHoldings.forEach((h) => yourByDna.set(h.dna, h));
 

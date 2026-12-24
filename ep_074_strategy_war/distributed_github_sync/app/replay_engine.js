@@ -98,6 +98,7 @@
       this.listeners = new Set();
       this.dayData = null;
       this.players = [];
+      this.activePlayerId = 0;
       this.holdings = [];
       this.dnaStates = [];
       this.ownerIndex = [];
@@ -679,14 +680,67 @@
       return { ok: true, price, holding: h, tx, text: msg };
     }
 
+    getActivePlayerId() {
+      const pid = Number(this.activePlayerId ?? 0);
+      return (this.players && this.players[pid]) ? pid : 0;
+    }
+
+    setActivePlayer(playerId) {
+      const pid = Number(playerId);
+      if (Number.isFinite(pid) && this.players && this.players[pid]) {
+        this.activePlayerId = pid;
+      } else {
+        this.activePlayerId = 0;
+      }
+      return this.activePlayerId;
+    }
+
+    getOffersForPlayer(playerId = null) {
+      const me = playerId !== null && playerId !== undefined ? Number(playerId) : this.getActivePlayerId();
+      if (me === 0) return this.offers || [];
+      const yours = this.playerHoldings(me).filter((h) => h && !h.spent);
+      if (!yours.length) return [];
+      const allH = this.holdings.filter((h) => h && !h.spent && h.owner !== me);
+      const thresh = Number(this.config.swapTriggerThreshold || 100);
+      const out = [];
+      for (let i = 0; i < yours.length && out.length < 6; i++) {
+        const give = yours[i];
+        const gDelta = this.deltaFromOpen(give);
+        for (let j = 0; j < allH.length && out.length < 6; j++) {
+          const get = allH[j];
+          if (get.dna === give.dna || this.ownsDna(me, get.dna)) continue;
+          const tDelta = this.deltaFromOpen(get);
+          if (Math.abs(tDelta) < thresh) continue;
+          const cashDelta = round2(Math.max(0, Math.abs(tDelta) - Math.abs(gDelta)));
+          const cp = this.players[get.owner];
+          out.push({
+            id: `persp_${me}_${give.id}_${get.id}`,
+            counterpartyId: get.owner,
+            counterpartyName: cp ? cp.name : `Player ${get.owner}`,
+            giveId: give.id,
+            giveName: give.name,
+            getId: get.id,
+            getName: get.name,
+            getProduct: get.product,
+            triggerDelta: tDelta,
+            cashDelta,
+            fee: round2(this.config.swapFee + this.config.acquireFee),
+            feeYou: round2(this.config.swapFee + this.config.acquireFee)
+          });
+        }
+      }
+      return out;
+    }
+
     getTacticalOptions(aimedTargetId = null) {
-      const you = this.players[0];
+      const me = this.getActivePlayerId();
+      const you = this.players[me];
       if (!you) return null;
       const board = this.getLeaderboard();
       const leader = board[0] || you;
-      const yours = this.playerHoldings(0);
-      const occ = this.occupiedSlots(0);
-      const open = this.openSlots(0);
+      const yours = this.playerHoldings(me);
+      const occ = this.occupiedSlots(me);
+      const open = this.openSlots(me);
       const remAtk = Math.max(0, this.config.attacks - you.attacksUsed);
 
       let maxMarketShot = 0;
@@ -703,15 +757,15 @@
 
       const myLoaded = yours.filter((h) => this.isLoaded(h)).sort((a, b) => this.deltaFromOpen(a) - this.deltaFromOpen(b));
       const bestShot = myLoaded[0] || null;
-      let target = (aimedTargetId !== null && aimedTargetId !== undefined && aimedTargetId !== 0) ? this.players[aimedTargetId] : null;
+      let target = (aimedTargetId !== null && aimedTargetId !== undefined && aimedTargetId !== me) ? this.players[aimedTargetId] : null;
       if (!target || this.occupiedSlots(target.id) >= this.config.slots) {
-        target = board.find((p) => p.id !== 0 && this.occupiedSlots(p.id) < this.config.slots) || null;
+        target = board.find((p) => p.id !== me && this.occupiedSlots(p.id) < this.config.slots) || null;
       }
       let attackOpt = { available: false, title: 'Attack a rival', desc: bestShot ? 'All visible rivals are currently 3/3 shielded.' : `No Loaded strategy yet (needs ≤ −${this.config.minAttack} from open).`, cta: 'Not armed' };
       if (bestShot && target && remAtk > 0 && this.attackBlockReason(bestShot, target.id) === '') {
         const dmg = round2(Math.abs(this.deltaFromOpen(bestShot)));
         const projRank = this.estimateRankForScore(round2(target.score - dmg));
-        const atkFee = this.getAttackFee(0, target.id);
+        const atkFee = this.getAttackFee(me, target.id);
         const walletBal = Number(you.activityBalance ?? this.config.startingActivityBudget ?? 50);
         const canAfford = walletBal >= atkFee;
         const tierTag = atkFee > this.config.deployFee ? ' (Top-tier fee)' : '';
@@ -725,7 +779,7 @@
         };
       }
 
-      const buyable = allH.filter((h) => h.spent && h.owner !== 0 && !this.ownsDna(0, h.dna))
+      const buyable = allH.filter((h) => h.spent && h.owner !== me && !this.ownsDna(me, h.dna))
         .sort((a, b) => this.shieldPrice(a) - this.shieldPrice(b));
       const cheapestShield = buyable[0] || null;
       let buyOpt = { available: false, title: 'Buy a shield', desc: open <= 0 ? 'You are already fully shielded (3/3).' : 'No deployed shields available on the market yet.', cta: open <= 0 ? 'Full 3/3' : 'None live' };
@@ -754,7 +808,8 @@
         };
       }
 
-      const bestOffer = this.offers[0] || null;
+      const activeOffers = this.getOffersForPlayer(me);
+      const bestOffer = activeOffers[0] || null;
       let swapOpt = { available: false, title: 'Swap for ammunition', desc: `Swap unlocks once a strategy exceeds ±${this.config.swapTriggerThreshold} from open.`, cta: 'Swap locked' };
       if (bestOffer) {
         const giveH = this.holdings[bestOffer.giveId];
