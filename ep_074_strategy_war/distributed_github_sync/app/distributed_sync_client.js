@@ -2,6 +2,7 @@
  * epics/ep_074_strategy_war/distributed_github_sync/app/distributed_sync_client.js — Disconnected JSON State Ingestor & GitHub Gist Action Outbox client (zero direct DB connection, zero Cloudflare).
  *
  * VERSION HISTORY
+ * v1.2.0 · 2026-12-27 04:50 · Default stateUrl now points to the live read-only State Gist feed (auto-migrating saved '../data/state_latest.json' configs) with automatic offline fallback to '../data/state_latest.json'.
  * v1.1.0 · 2026-12-24 15:37 · Switched to GitHub Gist transport (State Gist raw URL + atomic Inbox Gist comments with Gist-only token + HMAC Player Token in localStorage), added getSyncMode() for honest VIEW-ONLY vs LIVE GIST status badges, and removed Cloudflare/repo-contents PAT paths.
  * v1.0.0 · 2026-12-24 13:47 · Initial version: polls data/state_latest.json on configurable cadence, caches last snapshot in localStorage, queues Action JSON envelopes, and reconciles receipts[].
  */
@@ -14,8 +15,11 @@
   const OUTBOX_KEY = 'sw_dist_outbox_v1';
   const SEEN_RECEIPTS_KEY = 'sw_dist_seen_receipts_v1';
 
+  const LIVE_STATE_GIST_URL = 'https://gist.githubusercontent.com/edebell67/1bbee22eb30ceb36d6943d7cba29109c/raw/state_latest.json';
+  const STATIC_FALLBACK_URL = '../data/state_latest.json';
+
   const DEFAULT_SYNC_CFG = {
-    stateUrl: '../data/state_latest.json',
+    stateUrl: LIVE_STATE_GIST_URL,
     inboxGistId: '',
     gistToken: '',
     playerToken: '',
@@ -32,7 +36,13 @@
 
   class DistributedSyncClient {
     constructor(overrides = {}) {
-      this.cfg = { ...DEFAULT_SYNC_CFG, ...this._loadCfg(), ...overrides };
+      const saved = this._loadCfg();
+      // Auto-migrate legacy frozen default '../data/state_latest.json' to live State Gist feed
+      if (saved && saved.stateUrl === STATIC_FALLBACK_URL) {
+        saved.stateUrl = LIVE_STATE_GIST_URL;
+        this._saveJson(CFG_KEY, saved);
+      }
+      this.cfg = { ...DEFAULT_SYNC_CFG, ...saved, ...overrides };
       this.outbox = this._loadJson(OUTBOX_KEY, []);
       this.seenReceipts = new Set(this._loadJson(SEEN_RECEIPTS_KEY, []));
       this.lastSyncAt = null;
@@ -96,7 +106,7 @@
     }
 
     async fetchLatestState() {
-      const base = (this.cfg.stateUrl || '../data/state_latest.json').trim();
+      const base = (this.cfg.stateUrl || LIVE_STATE_GIST_URL).trim();
       const sep = base.includes('?') ? '&' : '?';
       const url = `${base}${sep}_t=${Date.now()}`;
       try {
@@ -112,7 +122,18 @@
         return { ok: true, state, newReceipts, fromCache: false };
       } catch (err) {
         const cached = this.getCachedState();
-        return { ok: Boolean(cached), state: cached, newReceipts: [], fromCache: true, error: err.message };
+        if (cached) return { ok: true, state: cached, newReceipts: [], fromCache: true, error: err.message };
+        // Final fallback to bundled static snapshot if offline on first visit
+        if (base !== STATIC_FALLBACK_URL) {
+          try {
+            const fbResp = await fetch(STATIC_FALLBACK_URL, { cache: 'no-store' });
+            if (fbResp.ok) {
+              const fbState = await fbResp.json();
+              return { ok: true, state: fbState, newReceipts: [], fromCache: true, error: err.message };
+            }
+          } catch {}
+        }
+        return { ok: false, state: null, newReceipts: [], fromCache: true, error: err.message };
       }
     }
 
