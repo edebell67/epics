@@ -2,6 +2,7 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/distributed_sync_client.js — Browser WebCrypto AES-256-GCM Sync & Action Outbox client for EP075 Distributed Demand Workbench.
  *
  * VERSION HISTORY
+ * v1.2.0 · 2026-12-27 · Added Encrypted GitHub Gist default transport (State Gist + Inbox Gist comments) with fail-closed public===false verification and mandatory ep75_enc_v1 AES-256-GCM ciphertext.
  * v1.1.0 · 2026-12-27 · Hardened per Dot's review: added fail-closed verifyPrivateRepo() (rejects public, Pages-enabled, mismatched, or inaccessible repos before any read/write).
  * v1.0.0 · 2026-12-27 · Initial version: mirrors EP074 distributed_sync_client.js with native WebCrypto PBKDF2-SHA256 + AES-256-GCM decrypt/encrypt, in-memory credentials only (zero localStorage secrets), and Private GitHub Repo Contents API + local synthetic preview transport.
  */
@@ -97,9 +98,12 @@
   class EP075DistributedClient {
     constructor() {
       this.session = {
-        mode: 'local',
+        mode: 'encrypted_gist',
         stateUrl: '../data/state_latest.enc.json',
         apiRoot: 'https://api.github.com',
+        stateGistId: '',
+        inboxGistId: '',
+        gistToken: '',
         repo: '',
         branch: 'main',
         ghPat: '',
@@ -108,6 +112,7 @@
       };
       this.unlocked = false;
       this.repoVerified = false;
+      this.gistsVerified = false;
       this.bundle = null;
       this.pendingOutbox = [];
     }
@@ -115,14 +120,37 @@
     configure(opts) {
       Object.assign(this.session, opts || {});
       this.repoVerified = false;
+      this.gistsVerified = false;
     }
 
     getModeBadge() {
       if (!this.unlocked) return 'LOCKED';
+      if (this.session.mode === 'encrypted_gist') {
+        return this.session.actorToken && this.session.inboxGistId && this.session.gistToken
+          ? 'ENCRYPTED GIST SYNC (LIVE)'
+          : 'ENCRYPTED GIST (READ-ONLY)';
+      }
       if (this.session.mode === 'github_private' && this.session.ghPat && this.session.actorToken) {
         return 'PRIVATE REPO SYNC (VERIFIED)';
       }
       return 'LOCAL ENCRYPTED PREVIEW (READ-ONLY)';
+    }
+
+    async verifySecretGist(gistId, requireToken) {
+      if (!gistId) throw new Error('Fail-closed: Secret Gist ID is required');
+      if (requireToken && !this.session.gistToken) {
+        throw new Error('Fail-closed: GitHub gist token required to submit encrypted updates');
+      }
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (this.session.gistToken) headers.Authorization = `Bearer ${this.session.gistToken}`;
+      const res = await fetch(`${this.session.apiRoot}/gists/${encodeURIComponent(gistId)}`, {
+        headers,
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error(`Fail-closed: Secret Gist verification failed (${res.status})`);
+      const info = await res.json();
+      if (info.public !== false) throw new Error('Fail-closed: Gist is PUBLIC — refusing to use non-secret Gist');
+      return info;
     }
 
     async verifyPrivateRepo() {
@@ -151,7 +179,22 @@
 
     async fetchAndUnlock() {
       let rawEnv;
-      if (this.session.mode === 'github_private') {
+      if (this.session.mode === 'encrypted_gist') {
+        const gist = await this.verifySecretGist(this.session.stateGistId, false);
+        const f = (gist.files || {})['state_latest.enc.json'];
+        if (!f) throw new Error('Encrypted Gist is missing state_latest.enc.json');
+        let contentText = f.content;
+        if (f.truncated && f.raw_url) {
+          const r2 = await fetch(f.raw_url, { cache: 'no-store' });
+          if (!r2.ok) throw new Error(`Encrypted Gist raw fetch failed (${r2.status})`);
+          contentText = await r2.text();
+        }
+        rawEnv = JSON.parse(contentText);
+        if (this.session.inboxGistId) {
+          await this.verifySecretGist(this.session.inboxGistId, false);
+        }
+        this.gistsVerified = true;
+      } else if (this.session.mode === 'github_private') {
         await this.verifyPrivateRepo();
         const url = `${this.session.apiRoot}/repos/${this.session.repo}/contents/data/state_latest.enc.json?ref=${encodeURIComponent(this.session.branch)}`;
         const res = await fetch(url, {
@@ -184,7 +227,21 @@
         submitted_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z')
       };
       const enc = await encryptEnvelope(action, this.session.passphrase);
-      if (this.session.mode === 'github_private') {
+      if (this.session.mode === 'encrypted_gist') {
+        if (!this.gistsVerified) await this.verifySecretGist(this.session.inboxGistId, true);
+        if (!this.session.gistToken) throw new Error('Fail-closed: GitHub gist token required to post encrypted updates');
+        const url = `${this.session.apiRoot}/gists/${encodeURIComponent(this.session.inboxGistId)}/comments`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${this.session.gistToken}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ body: JSON.stringify(enc) })
+        });
+        if (!res.ok) throw new Error(`Encrypted Gist inbox submit failed (${res.status})`);
+      } else if (this.session.mode === 'github_private') {
         if (!this.repoVerified) await this.verifyPrivateRepo();
         const path = `inbox/${action.action_id}.enc.json`;
         const url = `${this.session.apiRoot}/repos/${this.session.repo}/contents/${path}`;

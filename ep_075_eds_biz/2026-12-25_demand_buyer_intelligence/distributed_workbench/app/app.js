@@ -2,6 +2,7 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/app.js — Safe DOM-only UI controller matching local Tech Principle EP075 Demand Intelligence workbench 1-to-1.
  *
  * VERSION HISTORY
+ * v1.4.0 · 2026-12-27 · Wired Encrypted GitHub Gist default transport UI fields (stateGistId, inboxGistId, gistToken) cleared on Lock session.
  * v1.3.0 · 2026-12-27 · Upgraded to full Tech Principle workbench parity (5-column KPI strip, 3-tab navigation: Demand queue / Outcome packages / Sync & receipts, 2-column .work split pane, Lock session button) while preserving strict CSP, DOM-only textContent rendering, opaque-origin Blob sandbox with child connect-src 'none', and field-level patch submission.
  * v1.2.0 · 2026-12-27 · Fixed Dot's sandbox CSP blocker: opaque-origin Blob URL in sandbox="allow-scripts allow-downloads" + isolated child CSP (connect-src 'none'; form-action 'none'); field-level patch only on save_edit.
  * v1.1.0 · 2026-12-27 · Added Outcome-First EP056 package viewer and Ed's offer-gate readiness indicator.
@@ -62,9 +63,13 @@
     btn.addEventListener('click', () => setTab(btn.dataset.tab));
   });
 
-  document.getElementById('tMode').addEventListener('change', e => {
-    document.getElementById('ghFields').classList.toggle('hidden', e.target.value !== 'github_private');
-  });
+  function syncTransportFields() {
+    const mode = document.getElementById('tMode').value;
+    document.getElementById('gistFields').classList.toggle('hidden', mode !== 'encrypted_gist');
+    document.getElementById('ghFields').classList.toggle('hidden', mode !== 'github_private');
+  }
+  document.getElementById('tMode').addEventListener('change', syncTransportFields);
+  syncTransportFields();
 
   function openAssetInPreview(pkg, a) {
     const previewWrap = document.getElementById('assetPreviewWrap');
@@ -96,6 +101,9 @@
     client.configure({
       mode: document.getElementById('tMode').value,
       passphrase: document.getElementById('passphrase').value,
+      stateGistId: document.getElementById('stateGistId').value.trim(),
+      inboxGistId: document.getElementById('inboxGistId').value.trim(),
+      gistToken: document.getElementById('gistToken').value.trim(),
       repo: document.getElementById('ghRepo').value.trim(),
       ghPat: document.getElementById('ghPat').value.trim(),
       actorToken: document.getElementById('actorToken').value.trim()
@@ -120,8 +128,9 @@
     revokeActiveBlob();
     client.unlocked = false;
     client.bundle = null;
-    client.configure({ passphrase: '', ghPat: '', actorToken: '' });
+    client.configure({ passphrase: '', gistToken: '', ghPat: '', actorToken: '' });
     document.getElementById('passphrase').value = '';
+    document.getElementById('gistToken').value = '';
     document.getElementById('ghPat').value = '';
     document.getElementById('actorToken').value = '';
     document.getElementById('appView').classList.add('hidden');
