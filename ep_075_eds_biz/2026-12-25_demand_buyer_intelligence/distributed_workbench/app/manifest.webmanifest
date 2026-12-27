@@ -1,0 +1,8 @@
+{
+  "name": "EP075 Distributed Demand Workbench",
+  "short_name": "EP075 Sync",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#1c5446"
+}

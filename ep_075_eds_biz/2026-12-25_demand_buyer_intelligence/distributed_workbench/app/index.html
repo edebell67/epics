@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/index.html — Standalone Private PWA for EP075 Distributed Demand Workbench (Ed + Muse).
+
+VERSION HISTORY
+v1.1.0 · 2026-12-27 · Hardened per Dot's security review: added strict Content-Security-Policy (script-src 'self'), moved JS to app.js with zero innerHTML interpolation of untrusted data, and added pagination + full qualification fields (demand/buyer/access/outcome/deadline/source).
+v1.0.1 · 2026-12-27 · Fixed edit payload field name from 'notes' to 'note' to match authoritative workbench/app.py allowlist.
+v1.0.0 · 2026-12-27 · Initial version: AES-256-GCM in-memory unlock, zero localStorage secrets, record search/filter, qualification & follow-up editor with revision checks, and receipts viewer.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>EP075 Distributed Demand Workbench (Private)</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root{--bg:#f4f2ec;--card:#fff;--ink:#1b242b;--mut:#5a6770;--line:#d8d3c8;--pine:#1c5446;--pine-soft:#e7f2ef;--warn:#a84420;--slate:#23303a}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{background:var(--slate);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+  header h1{margin:0;font-size:1.25rem}
+  .badge{padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:#3a4b58;color:#fff}
+  .badge.live{background:var(--pine)}
+  main{max-width:1180px;margin:0 auto;padding:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:720px){.grid3{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.88rem;margin-bottom:8px}
+  input,select,textarea{display:block;width:100%;padding:9px 11px;margin-top:4px;border:1px solid #aeb7be;border-radius:7px;font:inherit;background:#fff}
+  button{background:var(--pine);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:650;cursor:pointer}
+  button.sec{background:#4b5b67}button:disabled{opacity:.45;cursor:not-allowed}
+  .err{color:var(--warn);font-weight:600;margin:8px 0}
+  .rec-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+  .rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+  .rec:hover{border-color:var(--pine)}
+  .mut{color:var(--mut);font-size:.86rem}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  a{color:var(--pine)}.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>EP075 Distributed Demand Workbench (Ed + Muse)</h1>
+    <div class="mut" style="color:#cfd8df">AES-256-GCM encrypted sync · strict CSP &amp; DOM-only rendering · credentials in RAM only</div>
+  </div>
+  <span class="badge" id="modeBadge">LOCKED</span>
+</header>
+
+<main>
+  <section class="card" id="unlockCard">
+    <h2 style="margin:0 0 8px">Unlock Private Encrypted Snapshot</h2>
+    <p class="mut">Passphrase and tokens stay in browser RAM only (cleared on reload; never saved to localStorage).</p>
+    <div class="grid2">
+      <label>Transport Mode
+        <select id="tMode">
+          <option value="local">Local Encrypted Preview (../data/state_latest.enc.json)</option>
+          <option value="github_private">Private GitHub Repo (Fail-Closed Verified)</option>
+        </select>
+      </label>
+      <label>Shared AES-256-GCM Passphrase
+        <input type="password" id="passphrase" autocomplete="off" placeholder="Enter session passphrase">
+      </label>
+    </div>
+    <div id="ghFields" class="grid2 hidden">
+      <label>Private Repo (owner/repo)<input id="ghRepo" placeholder="edebell67/ep075-private-state"></label>
+      <label>Repo-Scoped Fine-Grained PAT<input type="password" id="ghPat" autocomplete="off"></label>
+    </div>
+    <div class="grid2">
+      <label>HMAC Actor Token (optional for read-only; required to submit edits)
+        <input type="password" id="actorToken" autocomplete="off" placeholder="ep75u1.muse....">
+      </label>
+      <div style="display:flex;align-items:flex-end;padding-bottom:8px">
+        <button id="unlockBtn">Unlock &amp; Sync</button>
+      </div>
+    </div>
+    <p class="err" id="unlockErr"></p>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div><strong id="metaSummary">Loaded</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="search" id="searchBox" placeholder="Filter by ID, company, signal..." style="width:240px;margin:0">
+        <button id="prevPageBtn" class="sec">Prev</button>
+        <button id="nextPageBtn" class="sec">Next</button>
+        <button id="refreshBtn" class="sec">Refresh</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="editCard">
+      <h3 style="margin:0 0 8px" id="editTitle">Edit Qualification / Follow-Up</h3>
+      <div class="grid3">
+        <label>Outcome
+          <select id="eOutcome">
+            <option>Not started</option>
+            <option>In qualification</option>
+            <option>Awaiting buyer reply</option>
+            <option>Pilot proposed</option>
+            <option>Hold</option>
+          </select>
+        </label>
+        <label>Demand Stage
+          <select id="eDemand">
+            <option value="">Unset</option>
+            <option value="signal">signal</option>
+            <option value="hypothesis">hypothesis</option>
+            <option value="buyerConfirmed">buyerConfirmed</option>
+          </select>
+        </label>
+        <label>Buyer Stage
+          <select id="eBuyer">
+            <option value="">Unset</option>
+            <option value="candidate">candidate</option>
+            <option value="authorityConfirmed">authorityConfirmed</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label>Access Stage
+          <select id="eAccess">
+            <option value="">Unset</option>
+            <option value="unscreened">unscreened</option>
+            <option value="cleared">cleared</option>
+            <option value="reached">reached</option>
+          </select>
+        </label>
+        <label>Next Action
+          <input id="eNextAction" placeholder="e.g. Confirm director &amp; unmet outcome">
+        </label>
+      </div>
+      <label>Follow-Up Note
+        <textarea id="eNotes" rows="3"></textarea>
+      </label>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="saveEditBtn">Queue Encrypted Update</button>
+        <button id="cancelEditBtn" class="sec">Cancel</button>
+        <span class="mut" id="editStatus"></span>
+      </div>
+    </div>
+
+    <div class="rec-list" id="recList"></div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin:0 0 8px">Sync Receipts (Idempotency &amp; Conflict Audit)</h3>
+      <table><thead><tr><th>Action ID</th><th>Actor</th><th>Type</th><th>Record</th><th>Status</th><th>At</th></tr></thead><tbody id="receiptRows"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script src="./distributed_sync_client.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
