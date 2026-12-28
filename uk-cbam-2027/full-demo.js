@@ -45,7 +45,7 @@
       if (q.kind === 'origin' && q.owner === 'Import manager') { const id = s.evidence.find(e => e.kind === 'origin' && e.supplier === p.lines.find(l => l.key === q.line).supplier).id; b.append(btn('Accept proof', () => act({ type: 'evidence', id, accept: true }), 'pri'), btn('Reject', () => act({ type: 'evidence', id, accept: false }))); }
       if (q.kind === 'law') b.append(btn('Charge until the law changes', () => act({ type: 'eu' }), 'pri'));
       if (q.kind === 'match') b.append(btn('Confirm match', () => act({ type: 'match', line: q.line, order: q.order }), 'pri'));
-      if (q.kind === 'request') b.append(btn('Read and send', () => requestDialog(q.supplier), 'pri'));
+      if (q.kind === 'request') b.append(btn('Read request', () => requestDialog(q.supplier), 'pri'));
       if (q.line) b.append(btn('Details', () => lineDialog(q.line))); if (q.kind === 'coverage') b.append(btn('Details', () => open('reports')));
       li.append(a, b); return li;
     }));
@@ -124,7 +124,7 @@
     ['reports', 'Missing is not the same as no imports', () => 'Four February reports are missing. Without this check, February would just look like a quiet month.', () => {}],
     ['reports', 'The missing reports arrive', () => 'Nobody presses anything. February is checked and priced straight away.', () => { act(A('feb_tax')); act(A('feb_nil')); }],
     ['imports', 'A corrected declaration arrives', () => 'The weight and a commodity code were wrong. The new values replace the old ones, the old ones are kept, and the tax changes by itself.', () => act(A('mar_fix'))],
-    ['suppliers', 'Suppliers are asked for what is missing', () => 'Each request is written from the imports it covers. Here it is marked as sent, but nothing leaves this page.', () => p.requests.filter(r => r.status === 'draft').forEach(r => act({ type: 'request', supplier: r.supplier }))],
+    ['suppliers', 'Supplier requests are written for you', () => 'Each request lists the imports it covers, ready for you to send to your supplier. Here it is marked as sent, but nothing leaves this page.', () => p.requests.filter(r => r.status === 'draft').forEach(r => act({ type: 'request', supplier: r.supplier }))],
     ['todo', 'A reply is not proof', () => 'The supplier answered, but its import stays on hold until a person has checked the document.', () => act(A('origin_reply'))],
     ['todo', 'Three decisions only a person can make', () => 'The proof is accepted, a mistyped order number is matched, and European goods are charged until the law changes.', () => { act({ type: 'evidence', id: 'E3', accept: true }); act({ type: 'match', line: 'DEMO-EORI-A|DEMO-27-0007/1', order: 'PO-107|SCR-4' }); act({ type: 'eu' }); }],
     ['register', 'Two registration tests, kept apart', () => 'With the proof accepted, 18 February is no longer just possible: settled goods reach \u00a350,000 on their own. The 30-day test got there on 5 April. The earlier date counts.', () => {}],
