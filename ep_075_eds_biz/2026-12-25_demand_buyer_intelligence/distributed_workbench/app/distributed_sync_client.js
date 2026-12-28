@@ -2,6 +2,7 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/distributed_sync_client.js — Browser WebCrypto AES-256-GCM Sync & Action Outbox client for EP075 Distributed Demand Workbench.
  *
  * VERSION HISTORY
+ * v1.2.1 · 2026-12-27 · Enforced distinct State vs Inbox Gist IDs and allowlisted raw_url host (https://gist.githubusercontent.com/) with zero Authorization header on >1MB truncated Gist fetches.
  * v1.2.0 · 2026-12-27 · Added Encrypted GitHub Gist default transport (State Gist + Inbox Gist comments) with fail-closed public===false verification and mandatory ep75_enc_v1 AES-256-GCM ciphertext.
  * v1.1.0 · 2026-12-27 · Hardened per Dot's review: added fail-closed verifyPrivateRepo() (rejects public, Pages-enabled, mismatched, or inaccessible repos before any read/write).
  * v1.0.0 · 2026-12-27 · Initial version: mirrors EP074 distributed_sync_client.js with native WebCrypto PBKDF2-SHA256 + AES-256-GCM decrypt/encrypt, in-memory credentials only (zero localStorage secrets), and Private GitHub Repo Contents API + local synthetic preview transport.
@@ -180,12 +181,20 @@
     async fetchAndUnlock() {
       let rawEnv;
       if (this.session.mode === 'encrypted_gist') {
+        if (this.session.inboxGistId && this.session.inboxGistId === this.session.stateGistId) {
+          throw new Error('Fail-closed: State Gist ID and Inbox Gist ID must be distinct');
+        }
         const gist = await this.verifySecretGist(this.session.stateGistId, false);
         const f = (gist.files || {})['state_latest.enc.json'];
         if (!f) throw new Error('Encrypted Gist is missing state_latest.enc.json');
         let contentText = f.content;
         if (f.truncated && f.raw_url) {
-          const r2 = await fetch(f.raw_url, { cache: 'no-store' });
+          const rawUrl = String(f.raw_url);
+          if (!rawUrl.startsWith('https://gist.githubusercontent.com/') && !rawUrl.startsWith(this.session.apiRoot + '/')) {
+            throw new Error('Fail-closed: unexpected raw_url host for truncated Gist');
+          }
+          // Never send Authorization/PAT header to raw_url host
+          const r2 = await fetch(rawUrl, { cache: 'no-store' });
           if (!r2.ok) throw new Error(`Encrypted Gist raw fetch failed (${r2.status})`);
           contentText = await r2.text();
         }

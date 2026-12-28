@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/sandbox_runner.html — Isolated opaque-origin static runner for decrypted EP056 HTML assets.
+
+VERSION HISTORY
+v1.0.2 · 2026-12-28 · Fixed head regex to match exact <head\b[^>]*> (not <header>), eliminating residual Edge 'meta outside head ignored' console warning per Dot's v1.4.2 Edge QA (20261228T010146519_dot_35321980).
+v1.0.1 · 2026-12-28 · Normalized incoming HTML so child CSP meta is always placed cleanly inside a valid <head> (fixes Edge 'meta outside head ignored' on malformed assets) while keeping connect-src 'none' and form-action 'none'.
+v1.0.0 · 2026-12-27 · Initial version per Dot's real-Edge QA (20261227T230607835_dot_6b5e51bd): separate static document with its own strict CSP (connect-src 'none'; form-action 'none'; allows inline script/style ONLY inside this sandboxed frame without allow-same-origin), receiving decrypted HTML via postMessage so parent index.html keeps strict script-src 'self' and style-src 'self'.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'">
+<title>EP075 Isolated Sandbox Runner</title>
+</head>
+<body>
+<script>
+(function () {
+  'use strict';
+  const CHILD_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; connect-src \'none\'; form-action \'none\'">';
+  let rendered = false;
+  window.addEventListener('message', function (ev) {
+    if (rendered) return;
+    const msg = ev && ev.data;
+    if (!msg || msg.type !== 'ep75_render' || typeof msg.html !== 'string') return;
+    rendered = true;
+    let html = msg.html.replace(/<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>/gi, '');
+    const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+    const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+    if (headMatch && bodyMatch) {
+      html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' + CHILD_CSP + headMatch[1] + '</head><body>' + bodyMatch[1] + '</body></html>';
+    } else if (/<head\b[^>]*>/i.test(html)) {
+      html = html.replace(/<head\b[^>]*>/i, function (m) { return m + '<meta charset="utf-8">' + CHILD_CSP; });
+    } else {
+      const stripped = html.replace(/<!doctype[^>]*>/gi, '').replace(/<\/?html\b[^>]*>/gi, '').replace(/<\/?body\b[^>]*>/gi, '');
+      html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' + CHILD_CSP + '</head><body>' + stripped + '</body></html>';
+    }
+    document.open();
+    document.write(html);
+    document.close();
+  });
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'ep75_runner_ready' }, '*');
+  }
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,11 @@
 epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/index.html — Distributed Private PWA matching local EP075 Demand Intelligence workbench UI 1-to-1.
 
 VERSION HISTORY
+v1.9.0 · 2026-12-28 · Hardened per Claude & Dot (20261228T053616354_dot_23122638): added explicit 3-state contactPermission (unknown/yes/no), read-only append-only reply history log (#eReplyLog + #eReplyAppend), and durable suppression visibility.
+v1.8.0 · 2026-12-28 · Added Muse contact-management & durable opt-out fields (optOut, optOutDate, optOutSource, nextContactDate, objectionCode, objectionNote, offerFit, replyHistory) + Next contact date sort option per Claude (20261228T045313178_claude_c7587766) & Dot (20261228T050629913_dot_a4fdb683).
+v1.7.0 · 2026-12-28 · Closed all concrete local :8176 parity gaps per Dot's Edge QA (20261228T043333204_dot_33101734): exact local enums (Advance to qualification, Research, etc.), full qualification fields (delivery, competition, commitment, deadline, metric, incumbent, evidence fields, outcomeDate), urgent inbound amber bar, Export register, queue family/disposition/sort filters, local 5 KPIs, outcome search, and full local intake fields.
+v1.6.0 · 2026-12-28 · Full local :8176 feature parity per Ed directive & Dot handoff (20261228T040333727_dot_b7302650): added Mandate radar, Source explorer, Inbound & delivery, Learning & board tabs plus '+ Capture a signal' encrypted intake modal (strict CSP script-src 'self', DOM-only textContent).
+v1.4.1 · 2026-12-27 · Hardened per Dot's real-Edge QA: switched frame-src to 'self' for dedicated static sandbox_runner.html (no blob: CSP inheritance) and added https://gist.githubusercontent.com to connect-src for >1MB truncated Gist raw_url fetches (zero PAT sent).
 v1.4.0 · 2026-12-27 · Set Encrypted GitHub Gist (EP074 pattern + AES-256-GCM) as default transport mode per Ed's approval ('use encrypted gist').
 v1.3.0 · 2026-12-27 · Ported exact local Tech Principle Demand Intelligence UI layout & style.css (dark teal header, TP monogram, hero heading, 5-column KPI strip, 4-tab navigation, 2-column .work split pane) while preserving strict CSP (script-src 'self'; frame-src blob:), RAM-only AES-256-GCM unlock, and opaque-origin Blob EP056 package sandbox.
 v1.2.1 · 2026-12-27 · Updated CSP to include frame-src blob: while keeping strict script-src 'self' so decrypted EP056 sandboxes execute in an opaque-origin Blob iframe with zero access to parent RAM credentials.
@@ -14,7 +19,7 @@ v1.0.0 · 2026-12-27 · Initial version.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; frame-src blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; frame-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
 <title>The Tech Principle · Demand Intelligence (Distributed)</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./style.css">
@@ -26,6 +31,8 @@ v1.0.0 · 2026-12-27 · Initial version.
     <div><strong>THE TECH PRINCIPLE</strong><small>EP075 / DEMAND INTELLIGENCE</small></div>
   </div>
   <div id="modeBadge">LOCKED</div>
+  <button id="captureBtn" class="primary hidden" type="button">+ Capture a signal</button>
+  <button id="exportBtn" class="ghost hidden" type="button">Export register</button>
   <button id="refreshBtn" class="ghost hidden" type="button">Refresh evidence</button>
   <button id="lockBtn" class="ghost hidden" type="button">Lock session</button>
 </header>
@@ -90,17 +97,22 @@ v1.0.0 · 2026-12-27 · Initial version.
   </section>
 
   <section id="appView" class="hidden">
+    <section id="inboundUrgent" class="callout warning hidden" role="status" aria-live="polite"></section>
     <section id="metrics" class="metrics">
-      <div class="metric"><strong id="mTotal">0</strong><small>Demand records</small></div>
-      <div class="metric"><strong id="mPkgs">0</strong><small>EP056 outcome packages</small></div>
-      <div class="metric"><strong id="mQual">0</strong><small>In qualification / pilot</small></div>
-      <div class="metric"><strong id="mSeq">0</strong><small>Encrypted sync seq</small></div>
-      <div class="metric"><strong id="mReceipts">0</strong><small>Sync receipts</small></div>
+      <div class="metric"><strong id="mTotal">0</strong><small>Evidence records</small></div>
+      <div class="metric"><strong id="mQual">0</strong><small>Qualification queue</small></div>
+      <div class="metric"><strong id="mMandates">0</strong><small>Mandates tracked</small></div>
+      <div class="metric"><strong id="mConfirmed">0</strong><small>Buyer-confirmed needs</small></div>
+      <div class="metric"><strong id="mPaid">0</strong><small>Signed / paid</small></div>
     </section>
 
     <nav id="nav" aria-label="Workbench views">
       <button type="button" data-tab="queue" class="active">Demand queue</button>
       <button type="button" data-tab="outcomes">Outcome packages</button>
+      <button type="button" data-tab="mandates">Mandate radar</button>
+      <button type="button" data-tab="sources">Source explorer</button>
+      <button type="button" data-tab="inbound">Inbound &amp; delivery</button>
+      <button type="button" data-tab="learning">Learning &amp; board</button>
       <button type="button" data-tab="receipts">Sync &amp; receipts</button>
     </nav>
 
@@ -111,6 +123,21 @@ v1.0.0 · 2026-12-27 · Initial version.
           <strong id="metaSummary">Loaded</strong>
           <div class="searchrow">
             <input type="search" id="searchBox" placeholder="Search by ID, company, signal, outcome...">
+            <select id="qFamily"><option value="all">All signals</option></select>
+            <select id="qFilter">
+              <option value="all">All dispositions</option>
+              <option value="active">Active / research</option>
+              <option value="qualify">Advance to qualification</option>
+              <option value="hold">Hold</option>
+              <option value="reject">Rejected / lost</option>
+              <option value="confirmed">Buyer confirmed</option>
+            </select>
+            <select id="qSort">
+              <option value="priority">Priority / triage</option>
+              <option value="nextContact">Next contact date</option>
+              <option value="name">Company A-Z</option>
+              <option value="date">Newest signal</option>
+            </select>
             <button id="prevPageBtn" type="button">Prev</button>
             <button id="nextPageBtn" type="button">Next</button>
           </div>
@@ -138,47 +165,159 @@ v1.0.0 · 2026-12-27 · Initial version.
           <div class="section">
             <h3>Qualification &amp; follow-up update</h3>
             <div class="grid3">
-              <label>Outcome
+              <label>Disposition
                 <select id="eOutcome">
-                  <option>Not started</option>
-                  <option>In qualification</option>
-                  <option>Awaiting buyer reply</option>
-                  <option>Pilot proposed</option>
-                  <option>Hold</option>
+                  <option value="Research">Research</option>
+                  <option value="Advance to qualification">Advance to qualification</option>
+                  <option value="Hold">Hold</option>
+                  <option value="Reject">Reject</option>
+                  <option value="Discovery / buyer conversation">Discovery / buyer conversation</option>
+                  <option value="Proposal prepared">Proposal prepared</option>
+                  <option value="Proposal accepted">Proposal accepted</option>
+                  <option value="Signed / paid">Signed / paid</option>
+                  <option value="Lost">Lost</option>
                 </select>
               </label>
               <label>Demand stage
                 <select id="eDemand">
-                  <option value="">Unset</option>
-                  <option value="signal">signal</option>
-                  <option value="hypothesis">hypothesis</option>
-                  <option value="buyerConfirmed">buyerConfirmed</option>
+                  <option value="hypothesis">Hypothesis / observed need</option>
+                  <option value="commitment">Operational commitment / budget proxy</option>
+                  <option value="requested">Explicit buyer-originated request</option>
+                  <option value="buyerConfirmed">Buyer confirmed need for OUR service</option>
                 </select>
               </label>
               <label>Buyer stage
                 <select id="eBuyer">
-                  <option value="">Unset</option>
-                  <option value="candidate">candidate</option>
-                  <option value="authorityConfirmed">authorityConfirmed</option>
+                  <option value="unresolved">Unresolved entity</option>
+                  <option value="candidate">Named candidate / public evidence</option>
+                  <option value="authorityConfirmed">Purchasing authority confirmed</option>
+                </select>
+              </label>
+              <label>Access stage
+                <select id="eAccess">
+                  <option value="none">No appropriate route</option>
+                  <option value="published">Published business route / not cleared</option>
+                  <option value="cleared">Appropriate, screened, permission cleared</option>
+                  <option value="reached">Accountable buyer reached</option>
+                </select>
+              </label>
+              <label>Delivery stage
+                <select id="eDelivery">
+                  <option value="unknown">Unknown</option>
+                  <option value="fit">Plausible service fit</option>
+                  <option value="costed">Costed feasible offer</option>
+                  <option value="proved">Verified workflow demonstration</option>
+                  <option value="approved">Buyer-approved delivery scope</option>
+                </select>
+              </label>
+              <label>Competition / incumbent
+                <select id="eCompetition">
+                  <option value="Not assessed">Not assessed</option>
+                  <option value="Crowded">Crowded — service advantage required</option>
+                  <option value="Incumbent">Already covered by incumbent</option>
+                  <option value="Differentiated">Buyer-validated differentiation</option>
                 </select>
               </label>
             </div>
             <div class="formgrid">
-              <label>Access stage
-                <select id="eAccess">
-                  <option value="">Unset</option>
-                  <option value="unscreened">unscreened</option>
-                  <option value="cleared">cleared</option>
-                  <option value="reached">reached</option>
-                </select>
+              <label>Commitment or obligation
+                <input id="eCommitment" placeholder="Dated commitment or statutory obligation">
               </label>
-              <label>Next action
-                <input id="eNextAction" placeholder="e.g. Confirm director &amp; unmet outcome">
+              <label>Deadline / operational date
+                <input id="eDeadline" type="date">
+              </label>
+              <label>Buyer-owned metric
+                <input id="eMetric" placeholder="e.g. quote turnaround, paid hours">
+              </label>
+              <label>Existing system / incumbent
+                <input id="eIncumbent" placeholder="Current software, broker, or process">
+              </label>
+              <label>Outcome date
+                <input id="eOutcomeDate" type="date">
+              </label>
+              <label>Updated business route
+                <input id="eContactRouteNew" placeholder="Verified business route">
+              </label>
+              <label>Demand confirmation evidence
+                <textarea id="eEvidence" rows="2" placeholder="What did the buyer say / provide?"></textarea>
+              </label>
+              <label>Authority confirmation evidence
+                <textarea id="eAuthorityEvidence" rows="2" placeholder="Who can approve spend?"></textarea>
+              </label>
+              <label>Access / contact clearance evidence
+                <textarea id="eAccessEvidence" rows="2" placeholder="Permission, route, screening"></textarea>
+              </label>
+              <label>Delivery evidence
+                <textarea id="eDeliveryEvidence" rows="2" placeholder="Pilot, system rules, explicit approvals"></textarea>
+              </label>
+              <label>New buyer / identity evidence
+                <textarea id="eBuyerEvidenceNew" rows="2" placeholder="Registry or officer confirmation"></textarea>
+              </label>
+              <label>Why hire / timing pressure
+                <textarea id="eTiming" rows="2" placeholder="Time pressure, capacity, workflow mismatch"></textarea>
               </label>
             </div>
+            <label>Next qualification question / step
+              <input id="eNextAction" placeholder="e.g. Confirm director &amp; unmet outcome">
+            </label>
             <label>Follow-up note / target feedback
               <textarea id="eNotes" rows="3"></textarea>
             </label>
+            <h3>Contact management &amp; durable opt-out (Muse + Ed)</h3>
+            <div class="grid3">
+              <label>Contact permission (explicit 3-state)
+                <select id="eContactPermission">
+                  <option value="unknown">Unknown — not yet established</option>
+                  <option value="yes">Yes — affirmative permission evidenced</option>
+                  <option value="no">No — do not contact</option>
+                </select>
+              </label>
+              <label>Durable opt-out (survives deletion/re-import)
+                <select id="eOptOut">
+                  <option value="no">No — not opted out (still check permission)</option>
+                  <option value="yes">YES — OPTED OUT (permanent suppression)</option>
+                </select>
+              </label>
+              <label>Opt-out date
+                <input id="eOptOutDate" type="date">
+              </label>
+              <label>Opt-out source / evidence
+                <input id="eOptOutSource" placeholder="e.g. Email reply 28 Dec">
+              </label>
+              <label>Next contact date
+                <input id="eNextContactDate" type="date">
+              </label>
+              <label>Objection code
+                <select id="eObjectionCode">
+                  <option value="none">None</option>
+                  <option value="already_covered">Already covered by incumbent/broker</option>
+                  <option value="timing_later">Timing / later quarter</option>
+                  <option value="price_budget">Price / budget</option>
+                  <option value="not_in_scope">Not in scope / below threshold</option>
+                  <option value="no_authority">No purchasing authority</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>Offer fit
+                <select id="eOfferFit">
+                  <option value="unassessed">Unassessed</option>
+                  <option value="high">High fit</option>
+                  <option value="medium">Medium fit</option>
+                  <option value="low">Low fit</option>
+                  <option value="no_fit">No fit</option>
+                </select>
+              </label>
+            </div>
+            <label>Objection detail
+              <input id="eObjectionNote" placeholder="Specific objection in buyer's words">
+            </label>
+            <div class="section">
+              <div class="small"><strong>Append-only reply history (read-only log)</strong></div>
+              <pre id="eReplyLog"></pre>
+              <label>Append new dated reply entry
+                <textarea id="eReplyAppend" rows="2" placeholder="2026-12-28: ..."></textarea>
+              </label>
+            </div>
             <div class="actions">
               <button id="saveEditBtn" class="primary" type="button">Queue encrypted update</button>
               <button id="cancelEditBtn" type="button">Close</button>
@@ -194,10 +333,29 @@ v1.0.0 · 2026-12-27 · Initial version.
         <div class="pane-head">
           <p class="eyebrow">EP056 END-TO-END OUTCOME PACKAGES</p>
           <h2>Decrypted Outcome Artifacts (Zero Localhost / Windows Path Reliance)</h2>
-          <p class="small">Select any package asset below to open it inside an opaque-origin sandboxed Blob iframe (inline JS runs safely; zero access to parent RAM credentials; zero outbound network).</p>
+          <p class="small">Select any package asset below to open it inside an isolated static sandbox runner (inline JS runs safely; zero access to parent RAM credentials; zero outbound network).</p>
+          <div class="searchrow">
+            <input type="search" id="outcomeSearch" placeholder="Filter packages, rules, or products...">
+          </div>
         </div>
         <div class="pane-body" id="outcomesCatalog"></div>
       </div>
+    </section>
+
+    <section id="tabMandates" class="wide hidden">
+      <div id="mandatesView"></div>
+    </section>
+
+    <section id="tabSources" class="wide hidden">
+      <div id="sourcesView"></div>
+    </section>
+
+    <section id="tabInbound" class="wide hidden">
+      <div id="inboundView"></div>
+    </section>
+
+    <section id="tabLearning" class="wide hidden">
+      <div id="learningView"></div>
     </section>
 
     <section id="tabReceipts" class="wide hidden">
@@ -209,6 +367,85 @@ v1.0.0 · 2026-12-27 · Initial version.
       </div>
     </section>
   </section>
+
+  <dialog id="intakeDialog">
+    <form id="intakeForm">
+      <input type="hidden" id="inMandateId" name="mandateId">
+      <div class="pane-head">
+        <p class="eyebrow">NEW EVIDENCE (ENCRYPTED INTAKE)</p>
+        <h3>Capture a demand signal</h3>
+      </div>
+      <div class="pane-body">
+        <div class="formgrid">
+          <label>Source family
+            <select id="inType" name="type">
+              <option value="direct-project-brief">Explicit project request / procurement</option>
+              <option value="direct-employer-vacancy">Employer vacancy</option>
+              <option value="business-event">Business event / commitment</option>
+              <option value="legal-mandate">Mandate / legal change</option>
+              <option value="payment-performance">Payment performance</option>
+              <option value="funded-exploration">Funded exploration</option>
+              <option value="inbound-request">Inbound / handle it for me</option>
+              <option value="public-problem">Public problem statement</option>
+            </select>
+          </label>
+          <label>Company / organisation
+            <input id="inCompany" name="legalCompany" placeholder="Leave blank if unidentified">
+          </label>
+          <label>Company number
+            <input id="inCoNum" name="companyNumber" placeholder="Exact legal number">
+          </label>
+          <label>Signal date
+            <input id="inDate" name="signalDate" type="date">
+          </label>
+          <label>Signal title
+            <input id="inSignal" name="signal" required placeholder="What happened or was requested?">
+          </label>
+          <label>Evidence URL or receipt ID
+            <input id="inSourceUrl" name="sourceUrl" required placeholder="Primary source URL or approved receipt ID">
+          </label>
+          <label>Receipt ID (exact dedup key, optional)
+            <input id="inReceiptId" name="receiptId" placeholder="e.g. cbam_chk_20261228_...">
+          </label>
+          <label>Deletion review date (optional)
+            <input id="inDelDate" name="deletionReviewDate" type="date">
+          </label>
+          <label>Buyer candidate
+            <input id="inBuyer" name="buyerCandidate">
+          </label>
+          <label>Role / owner
+            <input id="inBuyerRole" name="buyerRole">
+          </label>
+          <label>Buyer evidence URL
+            <input id="inBuyerEvidence" name="buyerEvidence">
+          </label>
+          <label>Budget evidence (if any)
+            <input id="inBudget" name="budgetEvidence">
+          </label>
+          <label>Demand evidence
+            <input id="inDemandEvidence" name="demandEvidence">
+          </label>
+          <label>Public business route
+            <input id="inRoute" name="businessRoute">
+          </label>
+          <label>Route evidence URL
+            <input id="inRouteEvidence" name="routeEvidence">
+          </label>
+        </div>
+        <label>Verified fact and specific outcome requested / potential need
+          <textarea id="inNeed" name="need" rows="3" required></textarea>
+        </label>
+        <label>Next qualification question
+          <textarea id="inNext" name="nextAction" rows="2"></textarea>
+        </label>
+        <p class="small" id="intakeStatus" role="status"></p>
+        <div class="actions">
+          <button type="submit" class="primary">Queue encrypted signal</button>
+          <button type="button" id="closeIntakeBtn">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
 
   <footer>Private encrypted workspace (Ed + Muse). Public-source evidence is not permission to contact. No prospect messages, paid checks, CRM writes, or unapproved publication.</footer>
 </main>

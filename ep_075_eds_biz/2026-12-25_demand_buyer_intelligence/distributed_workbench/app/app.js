@@ -2,6 +2,13 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/app.js — Safe DOM-only UI controller matching local Tech Principle EP075 Demand Intelligence workbench 1-to-1.
  *
  * VERSION HISTORY
+ * v1.9.0 · 2026-12-28 · Hardened per Claude & Dot (20261228T053616354_dot_23122638): explicit 3-state contactPermission (unknown/yes/no), read-only append-only reply log (#eReplyLog + #eReplyAppend), and durable suppression teardown on Lock.
+ * v1.8.0 · 2026-12-28 · Added Muse contact-management & durable opt-out fields (optOut, optOutDate, optOutSource, nextContactDate, objectionCode, objectionNote, offerFit, replyHistory), Next contact date sorting, OPTED OUT queue badge, and Lock teardown per Claude (20261228T045313178_claude_c7587766) & Dot (20261228T050629913_dot_a4fdb683).
+ * v1.7.0 · 2026-12-28 · Closed all concrete local :8176 parity gaps per Dot's Edge QA (20261228T043333204_dot_33101734): exact local enums without coercion, all editable qualification/evidence fields, 4-gate offer gate, urgent inbound amber bar + nav badge + inbound-ack channel, priority triage sorting, queue family/disposition/sort filters, local 5 KPIs, Export register JSON download, Mandate Search affected firms + official source links, Outcome search, Source explorer pagination, and full Lock teardown.
+ * v1.6.0 · 2026-12-28 · Full local :8176 feature parity per Ed directive & Dot handoff (20261228T040333727_dot_b7302650): added safe DOM-only Mandate radar (with rule drill-down), Source explorer (portfolio + searchable Evidence inbox + scan history), Inbound & delivery (queue + Roofing/Trades links + EP064 outcome matrix), Learning & board (triage yield table + board findings), '+ Capture a signal' encrypted intake modal, and complete Lock-session teardown of all 7 tabs & modal.
+ * v1.5.0 · 2026-12-28 · Integrated rule-parent mandateProducts catalog (e.g. uk-cbam-2027), record mandateId/impactKind/productIds display, and rule-linked EP056 outcome package resolution per Ed directive & Dot handoff (20261228T005853441_dot_ec88dcda).
+ * v1.4.2 · 2026-12-28 · Fixed Dot's real-Edge QA (20261228T000126692_dot_5d645899): added allow-forms to sandbox_runner iframe (paired with child CSP form-action 'none' & connect-src 'none', zero allow-same-origin) so Direct Tool form submit runs locally; fixed lockSession() to clear exact rendered DOM IDs (recList, outcomesCatalog, pkgArea, recordMeta, receiptRows, editTitle, offerGateBanner, eOutcome/eDemand/eBuyer/eAccess/eNextAction/eNotes, searchBox, KPI metrics).
+ * v1.4.1 · 2026-12-27 · Switched EP056 sandbox preview to dedicated static ./sandbox_runner.html (via postMessage, sandbox="allow-scripts allow-downloads", no blob: CSP inheritance) and added full Lock-session iframe + rendered decrypted DOM teardown per Dot's real-Edge QA.
  * v1.4.0 · 2026-12-27 · Wired Encrypted GitHub Gist default transport UI fields (stateGistId, inboxGistId, gistToken) cleared on Lock session.
  * v1.3.0 · 2026-12-27 · Upgraded to full Tech Principle workbench parity (5-column KPI strip, 3-tab navigation: Demand queue / Outcome packages / Sync & receipts, 2-column .work split pane, Lock session button) while preserving strict CSP, DOM-only textContent rendering, opaque-origin Blob sandbox with child connect-src 'none', and field-level patch submission.
  * v1.2.0 · 2026-12-27 · Fixed Dot's sandbox CSP blocker: opaque-origin Blob URL in sandbox="allow-scripts allow-downloads" + isolated child CSP (connect-src 'none'; form-action 'none'); field-level patch only on save_edit.
@@ -18,19 +25,33 @@
   let selectedRec = null;
   let currentPage = 1;
   let activeTab = 'queue';
-  let activeBlobUrl = null;
+  let pendingSandboxHtml = null;
 
-  function revokeActiveBlob() {
-    if (activeBlobUrl) {
-      try { URL.revokeObjectURL(activeBlobUrl); } catch {}
-      activeBlobUrl = null;
+  window.addEventListener('message', ev => {
+    const frame = document.getElementById('assetFrame');
+    if (!frame || !pendingSandboxHtml) return;
+    if (ev && ev.source === frame.contentWindow && ev.data && ev.data.type === 'ep75_runner_ready') {
+      const html = pendingSandboxHtml;
+      pendingSandboxHtml = null;
+      frame.contentWindow.postMessage({ type: 'ep75_render', html }, '*');
     }
-  }
+  });
 
-  function buildIsolatedChildHtml(rawHtml) {
-    const s = String(rawHtml || '');
-    if (/<head[^>]*>/i.test(s)) return s.replace(/<head[^>]*>/i, m => m + CHILD_SANDBOX_CSP);
-    return `<!doctype html><html><head>${CHILD_SANDBOX_CSP}</head><body>${s}</body></html>`;
+  function clearPreviewFrame() {
+    pendingSandboxHtml = null;
+    const frame = document.getElementById('assetFrame');
+    if (frame) {
+      frame.removeAttribute('srcdoc');
+      frame.src = 'about:blank';
+      frame.classList.add('hidden');
+    }
+    const pre = document.getElementById('assetPre');
+    if (pre) {
+      pre.textContent = '';
+      pre.classList.add('hidden');
+    }
+    const wrap = document.getElementById('assetPreviewWrap');
+    if (wrap) wrap.classList.add('hidden');
   }
 
   function el(tag, className, text) {
@@ -54,9 +75,65 @@
     document.querySelectorAll('#nav button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tab);
     });
-    document.getElementById('tabQueue').classList.toggle('hidden', tab !== 'queue');
-    document.getElementById('tabOutcomes').classList.toggle('hidden', tab !== 'outcomes');
-    document.getElementById('tabReceipts').classList.toggle('hidden', tab !== 'receipts');
+    const map = {
+      queue: 'tabQueue',
+      outcomes: 'tabOutcomes',
+      mandates: 'tabMandates',
+      sources: 'tabSources',
+      inbound: 'tabInbound',
+      learning: 'tabLearning',
+      receipts: 'tabReceipts'
+    };
+    Object.entries(map).forEach(([k, id]) => {
+      const node = document.getElementById(id);
+      if (node) node.classList.toggle('hidden', tab !== k);
+    });
+  }
+
+  function makeLink(url, label) {
+    const safe = safeHttpUrl(url);
+    if (!safe) return el('span', 'small', label || url || '-');
+    const a = document.createElement('a');
+    a.href = safe;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = label || safe;
+    return a;
+  }
+
+  function ruleIdOf(m) {
+    const n = String((m && m.n) || '');
+    return n.includes('CBAM') ? 'uk-cbam-2027' : n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function openIntakeModal(prefill) {
+    const dlg = document.getElementById('intakeDialog');
+    const form = document.getElementById('intakeForm');
+    if (!dlg || !form) return;
+    form.reset();
+    document.getElementById('intakeStatus').textContent = '';
+    const map = {
+      mandateId: 'inMandateId',
+      type: 'inType',
+      legalCompany: 'inCompany',
+      companyNumber: 'inCoNum',
+      signalDate: 'inDate',
+      signal: 'inSignal',
+      sourceUrl: 'inSourceUrl',
+      receiptId: 'inReceiptId',
+      deletionReviewDate: 'inDelDate',
+      buyerCandidate: 'inBuyer',
+      businessRoute: 'inRoute',
+      need: 'inNeed',
+      nextAction: 'inNext'
+    };
+    for (const [k, id] of Object.entries(map)) {
+      if (prefill && prefill[k] !== undefined && prefill[k] !== null) {
+        const node = document.getElementById(id);
+        if (node) node.value = String(prefill[k]);
+      }
+    }
+    if (typeof dlg.showModal === 'function') dlg.showModal();
   }
 
   document.querySelectorAll('#nav button').forEach(btn => {
@@ -76,21 +153,21 @@
     const titleEl = document.getElementById('assetPreviewTitle');
     const frame = document.getElementById('assetFrame');
     const pre = document.getElementById('assetPre');
-    titleEl.textContent = `${pkg.recordId} — ${a.kind} [${a.status || a.filename}] (decrypted in RAM; opaque-origin isolated)`;
+    titleEl.textContent = `${pkg.recordId} — ${a.kind} [${a.status || a.filename}] (decrypted in RAM; isolated static runner)`;
     if (a.contentType === 'text/markdown') {
-      revokeActiveBlob();
+      pendingSandboxHtml = null;
+      frame.src = 'about:blank';
       frame.classList.add('hidden');
       pre.classList.remove('hidden');
       pre.textContent = a.content || '';
     } else {
+      pre.textContent = '';
       pre.classList.add('hidden');
       frame.classList.remove('hidden');
-      revokeActiveBlob();
-      frame.setAttribute('sandbox', 'allow-scripts allow-downloads');
-      const blob = new Blob([buildIsolatedChildHtml(a.content || '')], { type: 'text/html;charset=utf-8' });
-      activeBlobUrl = URL.createObjectURL(blob);
+      frame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-forms');
       frame.removeAttribute('srcdoc');
-      frame.src = activeBlobUrl;
+      pendingSandboxHtml = String(a.content || '');
+      frame.src = `./sandbox_runner.html?t=${Date.now()}`;
     }
     previewWrap.classList.remove('hidden');
   }
@@ -112,6 +189,8 @@
       await client.fetchAndUnlock();
       document.getElementById('unlockCard').classList.add('hidden');
       document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('captureBtn').classList.remove('hidden');
+      document.getElementById('exportBtn').classList.remove('hidden');
       document.getElementById('refreshBtn').classList.remove('hidden');
       document.getElementById('lockBtn').classList.remove('hidden');
       const b = document.getElementById('modeBadge');
@@ -125,15 +204,49 @@
   }
 
   function lockSession() {
-    revokeActiveBlob();
+    clearPreviewFrame();
+    selectedRec = null;
     client.unlocked = false;
     client.bundle = null;
     client.configure({ passphrase: '', gistToken: '', ghPat: '', actorToken: '' });
-    document.getElementById('passphrase').value = '';
-    document.getElementById('gistToken').value = '';
-    document.getElementById('ghPat').value = '';
-    document.getElementById('actorToken').value = '';
+    ['passphrase', 'gistToken', 'ghPat', 'actorToken', 'searchBox', 'outcomeSearch', 'eCommitment', 'eDeadline', 'eMetric', 'eIncumbent', 'eOutcomeDate', 'eContactRouteNew', 'eEvidence', 'eAuthorityEvidence', 'eAccessEvidence', 'eDeliveryEvidence', 'eBuyerEvidenceNew', 'eTiming', 'eNextAction', 'eNotes', 'eOptOutDate', 'eOptOutSource', 'eNextContactDate', 'eObjectionNote', 'eReplyAppend'].forEach(id => {
+      const node = document.getElementById(id);
+      if (node) node.value = '';
+    });
+    const rlog = document.getElementById('eReplyLog');
+    if (rlog) rlog.textContent = '';
+    const defaultsSel = { eOutcome: 'Research', eDemand: 'hypothesis', eBuyer: 'unresolved', eAccess: 'none', eDelivery: 'unknown', eCompetition: 'Not assessed', eContactPermission: 'unknown', eOptOut: 'no', eObjectionCode: 'none', eOfferFit: 'unassessed', qFamily: 'all', qFilter: 'all', qSort: 'priority' };
+    Object.entries(defaultsSel).forEach(([id, val]) => {
+      const node = document.getElementById(id);
+      if (node) node.value = val;
+    });
+    ['recList', 'outcomesCatalog', 'mandatesView', 'sourcesView', 'inboundView', 'learningView', 'receiptRows', 'recordMeta', 'pkgArea', 'inboundUrgent'].forEach(id => {
+      const node = document.getElementById(id);
+      if (node) node.replaceChildren();
+    });
+    const urgBar = document.getElementById('inboundUrgent');
+    if (urgBar) urgBar.classList.add('hidden');
+    const inDlg = document.getElementById('intakeDialog');
+    if (inDlg && inDlg.open && typeof inDlg.close === 'function') inDlg.close();
+    const inForm = document.getElementById('intakeForm');
+    if (inForm) inForm.reset();
+    const inSt = document.getElementById('intakeStatus');
+    if (inSt) inSt.textContent = '';
+    ['mTotal', 'mQual', 'mMandates', 'mConfirmed', 'mPaid'].forEach(id => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = '0';
+    });
+    const editTitle = document.getElementById('editTitle');
+    if (editTitle) editTitle.textContent = 'Select a record from the demand queue';
+    ['metaSummary', 'offerGateBanner', 'assetPreviewTitle', 'editStatus'].forEach(id => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = '';
+    });
+    document.getElementById('editCard').classList.add('hidden');
+    document.getElementById('detailEmpty').classList.remove('hidden');
     document.getElementById('appView').classList.add('hidden');
+    document.getElementById('captureBtn').classList.add('hidden');
+    document.getElementById('exportBtn').classList.add('hidden');
     document.getElementById('refreshBtn').classList.add('hidden');
     document.getElementById('lockBtn').classList.add('hidden');
     document.getElementById('unlockCard').classList.remove('hidden');
@@ -142,25 +255,84 @@
     b.classList.remove('live');
   }
 
+  function setSelectSafe(id, val, fallback) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const target = val || fallback;
+    const hasOpt = Array.from(sel.options).some(o => o.value === target);
+    if (!hasOpt && target) {
+      const opt = document.createElement('option');
+      opt.value = target;
+      opt.textContent = target;
+      sel.appendChild(opt);
+    }
+    sel.value = target;
+  }
+
+  function isUrgentInbound(r, ed) {
+    if (!r || r.type !== 'inbound-request') return false;
+    const out = (ed && ed.outcome) || 'Advance to qualification';
+    if (['Reject', 'Lost', 'Signed / paid', 'Hold'].includes(out)) return false;
+    return !String((ed && ed.channel) || '').startsWith('inbound-ack:');
+  }
+
+  function rankRecord(r, ed) {
+    if (isUrgentInbound(r, ed)) return -100;
+    const out = (ed && ed.outcome) || 'Research';
+    if (r.type === 'inbound-request' && !['Reject', 'Lost', 'Signed / paid', 'Hold'].includes(out)) return -10;
+    if (out === 'Signed / paid') return -3;
+    if (ed && ed.demand === 'buyerConfirmed' && ed.buyer === 'authorityConfirmed') return -2;
+    if (out === 'Advance to qualification') return 10;
+    if (out === 'Hold') return 100;
+    if (out === 'Reject' || out === 'Lost') return 200;
+    return 40;
+  }
+
   function openEditor(r, ed, pkg) {
     selectedRec = { r, ed, pkg };
     document.getElementById('detailEmpty').classList.add('hidden');
     document.getElementById('editCard').classList.remove('hidden');
     document.getElementById('editTitle').textContent = `${r.legalCompany || r.company || r.id} [${r.id}] · rev ${ed.revision || 0}`;
-    document.getElementById('eOutcome').value = ed.outcome || 'Not started';
-    document.getElementById('eDemand').value = ed.demand || '';
-    document.getElementById('eBuyer').value = ed.buyer || '';
-    document.getElementById('eAccess').value = ed.access || '';
+    setSelectSafe('eOutcome', ed.outcome, 'Research');
+    setSelectSafe('eDemand', ed.demand, 'hypothesis');
+    setSelectSafe('eBuyer', ed.buyer, r.buyerCandidate ? 'candidate' : 'unresolved');
+    setSelectSafe('eAccess', ed.access, 'none');
+    setSelectSafe('eDelivery', ed.delivery, pkg ? 'proved' : 'fit');
+    setSelectSafe('eCompetition', ed.competition, 'Not assessed');
+    document.getElementById('eCommitment').value = ed.commitment || '';
+    document.getElementById('eDeadline').value = ed.deadline || '';
+    document.getElementById('eMetric').value = ed.metric || '';
+    document.getElementById('eIncumbent').value = ed.incumbent || '';
+    document.getElementById('eOutcomeDate').value = ed.outcomeDate || '';
+    document.getElementById('eContactRouteNew').value = ed.contactRouteNew || '';
+    document.getElementById('eEvidence').value = ed.evidence || '';
+    document.getElementById('eAuthorityEvidence').value = ed.authorityEvidence || '';
+    document.getElementById('eAccessEvidence').value = ed.accessEvidence || '';
+    document.getElementById('eDeliveryEvidence').value = ed.deliveryEvidence || '';
+    document.getElementById('eBuyerEvidenceNew').value = ed.buyerEvidenceNew || '';
+    document.getElementById('eTiming').value = ed.timing || '';
     document.getElementById('eNextAction').value = ed.nextAction || '';
     document.getElementById('eNotes').value = ed.note || '';
+    setSelectSafe('eContactPermission', ed.contactPermission, String(ed.optOut || '').toLowerCase() === 'yes' ? 'no' : 'unknown');
+    setSelectSafe('eOptOut', ed.optOut, 'no');
+    document.getElementById('eOptOut').disabled = String(ed.optOut || '').toLowerCase() === 'yes';
+    document.getElementById('eOptOutDate').value = ed.optOutDate || '';
+    document.getElementById('eOptOutSource').value = ed.optOutSource || '';
+    document.getElementById('eNextContactDate').value = ed.nextContactDate || '';
+    setSelectSafe('eObjectionCode', ed.objectionCode, 'none');
+    setSelectSafe('eOfferFit', ed.offerFit, 'unassessed');
+    document.getElementById('eObjectionNote').value = ed.objectionNote || '';
+    document.getElementById('eReplyLog').textContent = ed.replyHistory || '(No replies recorded yet)';
+    document.getElementById('eReplyAppend').value = '';
     document.getElementById('editStatus').textContent = '';
+    document.getElementById('saveEditBtn').textContent = isUrgentInbound(r, ed) ? 'Queue encrypted update & acknowledge' : 'Queue encrypted update';
 
     const gateBanner = document.getElementById('offerGateBanner');
-    const gateReady = ed.demand === 'buyerConfirmed' && ed.buyer === 'authorityConfirmed' && ed.access === 'reached';
+    const gateReady = ed.demand === 'buyerConfirmed' && ed.buyer === 'authorityConfirmed' && ed.access === 'reached' && (ed.delivery === 'proved' || ed.delivery === 'approved');
     gateBanner.className = gateReady ? 'callout' : 'callout warning';
     gateBanner.textContent = gateReady
-      ? 'OFFER GATE READY: Need, buyer authority, and reached route evidenced — ready for outcome-first presentation (minimise user action to only necessary).'
-      : 'OFFER GATE HELD: Do not present offer until need, consequence, buyer authority, and timing are evidenced.';
+      ? 'OFFER GATE READY (4/4): Need, buyer authority, reached route, and delivery scope evidenced — ready for outcome-first presentation.'
+      : 'OFFER GATE HELD: All 4 independent gates (demand, buyer authority, reached access, proved/approved delivery) must be evidenced before presenting an offer.';
 
     const meta = document.getElementById('recordMeta');
     meta.replaceChildren();
@@ -169,8 +341,14 @@
       ['Company No.', r.companyNumber || '-'],
       ['Signal', r.signal || r.need || '-'],
       ['Deadline', ed.deadline || r.deadline || '-'],
-      ['Buyer / Route', `${r.buyerCandidate || r.buyer || '-'} · ${r.contactRoute || '-'}`]
+      ['Buyer / Route', `${r.buyerCandidate || r.buyer || '-'} · ${r.businessRoute || r.contactRoute || '-'}`]
     ];
+    if (r.mandateId) {
+      pairs.push(['Parent Rule', `${r.mandateId}${r.impactKind ? ' (' + r.impactKind + ')' : ''}`]);
+    }
+    if (Array.isArray(r.productIds) && r.productIds.length) {
+      pairs.push(['Linked Products', r.productIds.join(', ')]);
+    }
     for (const [k, v] of pairs) {
       const kv = el('div', 'kv');
       kv.appendChild(el('span', '', k));
@@ -226,22 +404,90 @@
     if (!b) return;
     const recs = (b.state && b.state.records) || [];
     const edits = (b.state && b.state.edits) || {};
+    const mandates = (b.state && b.state.mandates) || [];
     const pkgs = b.outcome_packages || {};
     const receipts = b.receipts || [];
 
-    const activeQual = Object.values(edits).filter(e => e && e.outcome && e.outcome !== 'Not started' && e.outcome !== 'Hold').length;
+    // Urgent inbound amber banner + nav badge (exact local :8176 parity)
+    const urgentList = recs.filter(r => isUrgentInbound(r, edits[r.id] || {}));
+    const urgBar = document.getElementById('inboundUrgent');
+    if (urgBar) {
+      urgBar.replaceChildren();
+      urgBar.classList.toggle('hidden', !urgentList.length);
+      if (urgentList.length) {
+        urgBar.appendChild(el('strong', '', `IMMEDIATE RESPONSE | ${urgentList.length} new inbound ${urgentList.length === 1 ? 'request' : 'requests'} — `));
+        urgBar.appendChild(el('span', '', 'Buyer requested help. Review and queue qualification to acknowledge. '));
+        for (const ur of urgentList) {
+          const ub = el('button', '', `${ur.legalCompany || ur.id} | Review now`);
+          ub.type = 'button';
+          ub.addEventListener('click', () => {
+            setTab('queue');
+            openEditor(ur, edits[ur.id] || {}, pkgs[ur.id] || (ur.mandateId ? pkgs[ur.mandateId] : null));
+          });
+          urgBar.appendChild(ub);
+        }
+      }
+    }
+    const inbNav = document.querySelector('#nav button[data-tab="inbound"]');
+    if (inbNav) inbNav.textContent = urgentList.length ? `Inbound & delivery (${urgentList.length} urgent)` : 'Inbound & delivery';
+
+    // Exact local 5 KPIs
+    const qualCount = recs.filter(r => (edits[r.id] || {}).outcome === 'Advance to qualification').length;
+    const confirmedCount = recs.filter(r => { const e = edits[r.id] || {}; return e.demand === 'buyerConfirmed' && e.buyer === 'authorityConfirmed'; }).length;
+    const paidCount = recs.filter(r => (edits[r.id] || {}).outcome === 'Signed / paid').length;
     document.getElementById('mTotal').textContent = String(recs.length);
-    document.getElementById('mPkgs').textContent = String(Object.keys(pkgs).length);
-    document.getElementById('mQual').textContent = String(activeQual);
-    document.getElementById('mSeq').textContent = String(b.seq || 0);
-    document.getElementById('mReceipts').textContent = String(receipts.length);
+    document.getElementById('mQual').textContent = String(qualCount);
+    document.getElementById('mMandates').textContent = String(mandates.length);
+    document.getElementById('mConfirmed').textContent = String(confirmedCount);
+    document.getElementById('mPaid').textContent = String(paidCount);
+
+    // Populate family filter dynamically
+    const famSel = document.getElementById('qFamily');
+    if (famSel) {
+      const prevFam = famSel.value || 'all';
+      const fams = Array.from(new Set(recs.map(r => r.type || 'Other'))).sort();
+      famSel.replaceChildren();
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'All signals';
+      famSel.appendChild(allOpt);
+      for (const f of fams) {
+        const o = document.createElement('option');
+        o.value = f;
+        o.textContent = f;
+        famSel.appendChild(o);
+      }
+      famSel.value = fams.includes(prevFam) ? prevFam : 'all';
+    }
 
     const q = document.getElementById('searchBox').value.trim().toLowerCase();
-    const filtered = recs.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q) || JSON.stringify(edits[r.id] || {}).toLowerCase().includes(q));
+    const famVal = famSel ? famSel.value : 'all';
+    const filtVal = document.getElementById('qFilter') ? document.getElementById('qFilter').value : 'all';
+    const sortVal = document.getElementById('qSort') ? document.getElementById('qSort').value : 'priority';
+    const filtered = recs.filter(r => {
+      const e = edits[r.id] || {};
+      const out = e.outcome || 'Research';
+      if (famVal !== 'all' && (r.type || 'Other') !== famVal) return false;
+      if (filtVal === 'active' && ['Hold', 'Reject', 'Lost'].includes(out)) return false;
+      if (filtVal === 'qualify' && out !== 'Advance to qualification') return false;
+      if (filtVal === 'hold' && out !== 'Hold') return false;
+      if (filtVal === 'reject' && !['Reject', 'Lost'].includes(out)) return false;
+      if (filtVal === 'confirmed' && !(e.demand === 'buyerConfirmed' && e.buyer === 'authorityConfirmed')) return false;
+      return !q || JSON.stringify(r).toLowerCase().includes(q) || JSON.stringify(e).toLowerCase().includes(q);
+    }).sort((a, c) => {
+      if (sortVal === 'nextContact') {
+        const da = (edits[a.id] || {}).nextContactDate || '9999-12-31';
+        const dc = (edits[c.id] || {}).nextContactDate || '9999-12-31';
+        return String(da).localeCompare(String(dc));
+      }
+      if (sortVal === 'name') return String(a.legalCompany || a.id).localeCompare(String(c.legalCompany || c.id));
+      if (sortVal === 'date') return String(c.signalDate || c.observedAt || '').localeCompare(String(a.signalDate || a.observedAt || ''));
+      return rankRecord(a, edits[a.id] || {}) - rankRecord(c, edits[c.id] || {});
+    });
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = totalPages;
 
-    document.getElementById('metaSummary').textContent = `${filtered.length} of ${recs.length} records · Page ${currentPage}/${totalPages} · exported ${b.exported_at}`;
+    document.getElementById('metaSummary').textContent = `${filtered.length} of ${recs.length} records · seq ${b.seq || 0} · Page ${currentPage}/${totalPages} · exported ${b.exported_at}`;
     document.getElementById('prevPageBtn').disabled = currentPage <= 1;
     document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
 
@@ -251,7 +497,7 @@
 
     for (const r of slice) {
       const ed = edits[r.id] || {};
-      const pkg = pkgs[r.id] || null;
+      const pkg = pkgs[r.id] || (r.mandateId ? pkgs[r.mandateId] : null) || null;
       const row = el('div', 'row');
       row.dataset.id = r.id;
       if (selectedRec && selectedRec.r.id === r.id) row.classList.add('selected');
@@ -262,7 +508,10 @@
       if (r.signal || r.need) left.appendChild(el('div', 'reason', r.signal || r.need));
 
       const right = el('div', 'right');
-      const pill = el('span', 'pill ' + (ed.outcome === 'Pilot proposed' ? 'good' : ed.outcome === 'Hold' ? 'hold' : ''), ed.outcome || 'Not started');
+      if (String(ed.optOut || '').toLowerCase() === 'yes') {
+        right.appendChild(el('span', 'pill bad', 'OPTED OUT'));
+      }
+      const pill = el('span', 'pill ' + (ed.outcome === 'Advance to qualification' || ed.outcome === 'Signed / paid' ? 'good' : ed.outcome === 'Hold' ? 'hold' : ''), ed.outcome || 'Research');
       right.appendChild(pill);
       if (pkg) {
         const hasApp = (pkg.assets || []).some(a => a.kind === 'operational-application' && a.available);
@@ -275,10 +524,28 @@
       list.appendChild(row);
     }
 
-    // Outcome packages tab
+    // Outcome packages & Rule-linked products tab
     const cat = document.getElementById('outcomesCatalog');
     cat.replaceChildren();
-    const pkgList = Object.values(pkgs);
+    const oq = (document.getElementById('outcomeSearch') ? document.getElementById('outcomeSearch').value : '').trim().toLowerCase();
+    const mandateProducts = (b.state && b.state.mandateProducts) || {};
+    const ruleEntries = Object.values(mandateProducts).filter(rule => !oq || JSON.stringify(rule).toLowerCase().includes(oq));
+    if (ruleEntries.length) {
+      for (const rule of ruleEntries) {
+        const linkedCount = recs.filter(r => r.mandateId === rule.ruleId).length;
+        const sec = el('div', 'section');
+        sec.appendChild(el('h3', '', `Rule Parent: ${rule.name || rule.ruleId} [${rule.ruleId}] · ${(rule.products || []).length} products · ${linkedCount} linked records`));
+        if (rule.summary) sec.appendChild(el('p', 'small', rule.summary));
+        for (const p of rule.products || []) {
+          const kv = el('div', 'kv');
+          kv.appendChild(el('span', '', `${p.title || p.id} [${p.id}]`));
+          kv.appendChild(el('span', '', `${p.buyer || '-'} — ${p.outcome || '-'}`));
+          sec.appendChild(kv);
+        }
+        cat.appendChild(sec);
+      }
+    }
+    const pkgList = Object.values(pkgs).filter(pkg => !oq || JSON.stringify({ id: pkg.recordId, gate: pkg.gate, products: pkg.products }).toLowerCase().includes(oq));
     if (!pkgList.length) {
       cat.appendChild(el('p', 'small', 'No EP056 outcome packages present in this snapshot.'));
     } else {
@@ -322,22 +589,376 @@
         tr.appendChild(el('td', '', x.action_id || '-'));
         tr.appendChild(el('td', '', x.actor || '-'));
         tr.appendChild(el('td', '', x.type || '-'));
-        tr.appendChild(el('td', '', x.record_id || '-'));
+        tr.appendChild(el('td', '', x.record_id || x.receipt_id || '-'));
         tr.appendChild(el('td', '', x.error ? `${x.status} (${x.error})` : (x.status || '-')));
         tr.appendChild(el('td', '', x.at || '-'));
         tbody.appendChild(tr);
       }
     }
+
+    // Mandate radar tab
+    renderMandatesTab(recs, edits, pkgs, (b.state && b.state.mandates) || [], (b.state && b.state.mandateProducts) || {});
+    // Source explorer tab
+    renderSourcesTab((b.state && b.state.inbox) || [], (b.state && b.state.scans) || []);
+    // Inbound & delivery tab
+    renderInboundTab(recs, edits, pkgs);
+    // Learning & board tab
+    renderLearningTab(recs, edits, (b.state && b.state.board) || []);
   }
 
+  function renderMandatesTab(recs, edits, pkgs, mandates, mandateProducts) {
+    const root = document.getElementById('mandatesView');
+    if (!root) return;
+    root.replaceChildren();
+    const headPane = el('div', 'pane pane-head');
+    headPane.appendChild(el('h2', '', `Mandate radar (${mandates.length})`));
+    headPane.appendChild(el('p', 'small', 'Legal deadlines create cohorts; company-specific workload and buyer access determine whether there is a sale.'));
+    root.appendChild(headPane);
+
+    const wrap = el('div', 'tablewrap');
+    const tbl = document.createElement('table');
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Deadline / confidence', 'Who has the work?', 'Commercial opportunity', 'Decision', 'Actions'].forEach(h => hr.appendChild(el('th', '', h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tb = document.createElement('tbody');
+    const sorted = mandates.slice().sort((a, b) => String(a.d || '').localeCompare(String(b.d || '')));
+    for (const m of sorted) {
+      const rid = ruleIdOf(m);
+      const linked = recs.filter(r => r.mandateId === rid);
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td');
+      td1.appendChild(el('strong', '', m.n || '-'));
+      td1.appendChild(el('div', 'small', `${m.dl || '-'} · ${m.c || '-'}`));
+      tr.appendChild(td1);
+      const td2 = document.createElement('td');
+      td2.appendChild(el('strong', '', m.buyer || '-'));
+      td2.appendChild(el('div', 'small', `Obliged: ${m.law || '-'}`));
+      tr.appendChild(td2);
+      const td3 = document.createElement('td');
+      td3.appendChild(el('div', '', m.why || '-'));
+      if (Array.isArray(m.src) && m.src.length) {
+        const srcRow = el('div', 'pkg-row');
+        for (const s of m.src.slice(0, 3)) {
+          if (Array.isArray(s) && s[1]) srcRow.appendChild(makeLink(s[1], s[0] || 'Official source'));
+        }
+        td3.appendChild(srcRow);
+      }
+      tr.appendChild(td3);
+      const td4 = document.createElement('td');
+      td4.appendChild(el('span', 'pill', m.v || '-'));
+      td4.appendChild(el('div', 'small', m.risk || ''));
+      tr.appendChild(td4);
+      const td5 = document.createElement('td');
+      td5.appendChild(makeLink(`https://www.google.com/search?q=${encodeURIComponent('UK ' + (m.buyer || '') + ' ' + (m.n || ''))}`, 'Search affected firms'));
+      const capBtn = el('button', '', 'Capture candidate');
+      capBtn.type = 'button';
+      capBtn.addEventListener('click', () => openIntakeModal({
+        type: 'legal-mandate',
+        mandateId: rid,
+        signal: m.n || '',
+        need: m.why || '',
+        sourceUrl: (Array.isArray(m.src) && m.src[0] && m.src[0][1]) ? m.src[0][1] : ''
+      }));
+      td5.appendChild(capBtn);
+      const ruleBtn = el('button', '', `Products & businesses (${linked.length})`);
+      ruleBtn.type = 'button';
+      ruleBtn.addEventListener('click', () => {
+        const rule = mandateProducts[rid];
+        root.replaceChildren();
+        const top = el('div', 'pane pane-head');
+        const backBtn = el('button', '', 'Back to mandate radar');
+        backBtn.type = 'button';
+        backBtn.addEventListener('click', () => renderMandatesTab(recs, edits, pkgs, mandates, mandateProducts));
+        top.appendChild(backBtn);
+        top.appendChild(el('h2', '', m.n || rid));
+        top.appendChild(el('p', '', (rule && rule.summary) || m.why || ''));
+        if (pkgs[rid]) {
+          const openPkgBtn = el('button', 'primary', 'Open encrypted outcome package');
+          openPkgBtn.type = 'button';
+          openPkgBtn.addEventListener('click', () => setTab('outcomes'));
+          top.appendChild(openPkgBtn);
+        }
+        root.appendChild(top);
+        const prodPane = el('div', 'pane pane-body');
+        prodPane.appendChild(el('h3', '', `Products attached (${((rule && rule.products) || []).length})`));
+        for (const p of (rule && rule.products) || []) {
+          const kv = el('div', 'kv');
+          kv.appendChild(el('span', '', `${p.title || p.id} [${p.id}]`));
+          kv.appendChild(el('span', '', `${p.buyer || '-'} — ${p.outcome || '-'}`));
+          prodPane.appendChild(kv);
+        }
+        prodPane.appendChild(el('h3', '', `Linked businesses (${linked.length})`));
+        for (const r of linked) {
+          const row = el('div', 'kv');
+          row.appendChild(el('span', '', `${r.legalCompany || r.company || r.id} (${r.companyNumber || '-'}) · ${r.impactKind || 'candidate'}`));
+          const openBtn = el('button', '', 'Open qualification');
+          openBtn.type = 'button';
+          openBtn.addEventListener('click', () => {
+            setTab('queue');
+            openEditor(r, edits[r.id] || {}, pkgs[r.id] || pkgs[rid] || null);
+          });
+          row.appendChild(openBtn);
+          prodPane.appendChild(row);
+        }
+        root.appendChild(prodPane);
+      });
+      td5.appendChild(ruleBtn);
+      tr.appendChild(td5);
+      tb.appendChild(tr);
+    }
+    tbl.appendChild(tb);
+    wrap.appendChild(tbl);
+    root.appendChild(wrap);
+  }
+
+  function renderSourcesTab(inbox, scans) {
+    const root = document.getElementById('sourcesView');
+    if (!root) return;
+    root.replaceChildren();
+    const head = el('div', 'pane pane-head');
+    head.appendChild(el('h2', '', `Source explorer & Evidence inbox (${inbox.length})`));
+    head.appendChild(el('p', 'small', 'Snapshot of public source notices captured locally. Use Review to queue an encrypted research signal.'));
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.placeholder = 'Filter notices by title, company, or family...';
+    head.appendChild(search);
+    root.appendChild(head);
+
+    const tblWrap = el('div', 'tablewrap');
+    root.appendChild(tblWrap);
+    let inboxPage = 1;
+    const INBOX_PAGE_SIZE = 25;
+    function drawInbox(q) {
+      tblWrap.replaceChildren();
+      const lq = String(q || '').toLowerCase();
+      const allRows = inbox.filter(x => !lq || JSON.stringify(x).toLowerCase().includes(lq));
+      const totalInboxPages = Math.max(1, Math.ceil(allRows.length / INBOX_PAGE_SIZE));
+      if (inboxPage > totalInboxPages) inboxPage = totalInboxPages;
+      const rows = allRows.slice((inboxPage - 1) * INBOX_PAGE_SIZE, inboxPage * INBOX_PAGE_SIZE);
+      const pager = el('div', 'actions');
+      pager.appendChild(el('span', 'small', `${allRows.length} notices · Page ${inboxPage}/${totalInboxPages}`));
+      const pPrev = el('button', '', 'Prev');
+      pPrev.type = 'button';
+      pPrev.disabled = inboxPage <= 1;
+      pPrev.addEventListener('click', () => { inboxPage--; drawInbox(search.value); });
+      const pNext = el('button', '', 'Next');
+      pNext.type = 'button';
+      pNext.disabled = inboxPage >= totalInboxPages;
+      pNext.addEventListener('click', () => { inboxPage++; drawInbox(search.value); });
+      pager.appendChild(pPrev);
+      pager.appendChild(pNext);
+      tblWrap.appendChild(pager);
+      const tbl = document.createElement('table');
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      ['Signal', 'Company', 'Status', 'Action'].forEach(h => hr.appendChild(el('th', '', h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = document.createElement('tbody');
+      if (!rows.length) {
+        const tr = document.createElement('tr');
+        const td = el('td', 'small', 'No matching inbox notices.');
+        td.colSpan = 4;
+        tr.appendChild(td);
+        tb.appendChild(tr);
+      } else {
+        for (const x of rows) {
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td');
+          td1.appendChild(el('strong', '', x.title || '-'));
+          td1.appendChild(el('div', 'small', `${x.family || '-'} · ${String(x.date || '').slice(0, 10)}`));
+          if (x.source) td1.appendChild(makeLink(x.source, 'Primary source'));
+          tr.appendChild(td1);
+          tr.appendChild(el('td', '', `${x.company || 'Cohort to identify'} (${x.companyNumber || '-'})`));
+          tr.appendChild(el('td', 'small', x.status || x.stage || '-'));
+          const td4 = document.createElement('td');
+          const revBtn = el('button', '', 'Review');
+          revBtn.type = 'button';
+          revBtn.addEventListener('click', () => openIntakeModal({
+            type: x.family === 'Legislation' ? 'legal-mandate' : x.family === 'Payment performance' ? 'payment-performance' : 'contract-mobilisation',
+            legalCompany: x.company || '',
+            companyNumber: x.companyNumber || '',
+            signal: x.title || '',
+            sourceUrl: x.source || '',
+            signalDate: String(x.date || '').slice(0, 10),
+            need: x.description || x.status || ''
+          }));
+          td4.appendChild(revBtn);
+          tr.appendChild(td4);
+          tb.appendChild(tr);
+        }
+      }
+      tbl.appendChild(tb);
+      tblWrap.appendChild(tbl);
+    }
+    search.addEventListener('input', () => drawInbox(search.value));
+    drawInbox('');
+
+    const scanPane = el('div', 'pane pane-body');
+    scanPane.appendChild(el('h3', '', `Recent local scan history (${scans.length})`));
+    for (const sc of scans.slice(-10).reverse()) {
+      scanPane.appendChild(el('div', 'small', `${sc.checked || '-'} · ${sc.query || sc.source || '-'} · ${sc.count ?? sc.total ?? 0} results`));
+    }
+    root.appendChild(scanPane);
+  }
+
+  function renderInboundTab(recs, edits, pkgs) {
+    const root = document.getElementById('inboundView');
+    if (!root) return;
+    root.replaceChildren();
+    const inb = recs.filter(r => r.type === 'inbound-request');
+    const qPane = el('div', 'pane pane-body');
+    qPane.appendChild(el('h2', '', `Inbound response queue (${inb.length})`));
+    if (!inb.length) {
+      qPane.appendChild(el('p', 'small', 'No genuine inbound requests recorded.'));
+    } else {
+      for (const r of inb) {
+        const kv = el('div', 'kv');
+        kv.appendChild(el('span', '', `${r.legalCompany || r.id} — ${r.signal || ''}`));
+        const btn = el('button', '', 'Review request');
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          setTab('queue');
+          openEditor(r, edits[r.id] || {}, pkgs[r.id] || (r.mandateId ? pkgs[r.mandateId] : null));
+        });
+        kv.appendChild(btn);
+        qPane.appendChild(kv);
+      }
+    }
+    const addBtn = el('button', 'primary', 'Record a genuine inbound request');
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', () => openIntakeModal({
+      type: 'inbound-request',
+      need: 'Record only an actual buyer request, what work they asked us to handle, and consent/route.'
+    }));
+    qPane.appendChild(addBtn);
+    root.appendChild(qPane);
+
+    const chPane = el('div', 'pane pane-body');
+    chPane.appendChild(el('h3', '', 'Live inbound channels & EP064 outcome-not-tool matrix'));
+    const links = el('div', 'pkg-row');
+    links.appendChild(makeLink('https://thetechprinciple.com/roofing-2027/', 'Roofing 2027 checker'));
+    links.appendChild(makeLink('https://thetechprinciple.com/trades-2027/', 'Trades 2027 checker'));
+    links.appendChild(makeLink('https://thetechprinciple.com/ep_064_business_solutions/agents.html', 'EP064 agent demos'));
+    chPane.appendChild(links);
+    const matrix = [
+      ['Missed calls / job coordination · Frontdesk', 'Qualified enquiry and a known next action'],
+      ['Quotes and follow-up · Closer', 'Site visit -> structured quote -> follow-up; owner approves'],
+      ['Unpaid invoices · Collector', 'Payment reminders, exceptions and receipts'],
+      ['Paperwork / records · Bookkeeper', 'Validated inputs, transaction records and exception routing'],
+      ['Prospect discovery · Scout', 'Actual signal and identified buyer; no message without authority'],
+      ['Retention / repeat work · Keeper', 'Customer follow-up where legitimate and opted in']
+    ];
+    for (const [k, v] of matrix) {
+      const kv = el('div', 'kv');
+      kv.appendChild(el('span', '', k));
+      kv.appendChild(el('span', '', v));
+      chPane.appendChild(kv);
+    }
+    root.appendChild(chPane);
+  }
+
+  function renderLearningTab(recs, edits, board) {
+    const root = document.getElementById('learningView');
+    if (!root) return;
+    root.replaceChildren();
+    const groups = {};
+    for (const r of recs) {
+      const fam = r.type || 'Other';
+      const g = groups[fam] || (groups[fam] = { n: 0, qual: 0, hold: 0, rej: 0, confirmed: 0, paid: 0 });
+      g.n++;
+      const e = edits[r.id] || {};
+      if (e.outcome === 'Advance to qualification' || e.outcome === 'In qualification') g.qual++;
+      if (e.outcome === 'Hold') g.hold++;
+      if (e.outcome === 'Reject' || e.outcome === 'Lost') g.rej++;
+      if (e.demand === 'buyerConfirmed' && e.buyer === 'authorityConfirmed') g.confirmed++;
+      if (e.outcome === 'Signed / paid') g.paid++;
+    }
+    const pane = el('div', 'pane pane-head');
+    pane.appendChild(el('h2', '', 'Demand engine learning'));
+    pane.appendChild(el('p', 'small', 'Measure outcome quality, not record count.'));
+    root.appendChild(pane);
+
+    const wrap = el('div', 'tablewrap');
+    const tbl = document.createElement('table');
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Source family', 'Records', 'Qualify', 'Hold / Reject', 'Confirmed buyer', 'Signed / paid', 'Triage %'].forEach(h => hr.appendChild(el('th', '', h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tb = document.createElement('tbody');
+    for (const [k, g] of Object.entries(groups)) {
+      const tr = document.createElement('tr');
+      tr.appendChild(el('td', '', k));
+      tr.appendChild(el('td', '', String(g.n)));
+      tr.appendChild(el('td', '', String(g.qual)));
+      tr.appendChild(el('td', '', `${g.hold} / ${g.rej}`));
+      tr.appendChild(el('td', '', String(g.confirmed)));
+      tr.appendChild(el('td', '', String(g.paid)));
+      tr.appendChild(el('td', '', `${Math.round(100 * g.qual / Math.max(1, g.n))}%`));
+      tb.appendChild(tr);
+    }
+    tbl.appendChild(tb);
+    wrap.appendChild(tbl);
+    root.appendChild(wrap);
+
+    const bPane = el('div', 'pane pane-body');
+    bPane.appendChild(el('h3', '', `Shared EP075 board findings (${board.length})`));
+    for (const x of board.slice().reverse()) {
+      const sec = el('div', 'section');
+      sec.appendChild(el('div', 'small', `${x.timestamp || '-'} · ${x.agent || '-'}`));
+      sec.appendChild(el('strong', '', x.summary || '-'));
+      if (x.details) sec.appendChild(el('p', 'small', x.details));
+      bPane.appendChild(sec);
+    }
+    root.appendChild(bPane);
+  }
+
+  document.getElementById('captureBtn').addEventListener('click', () => openIntakeModal({}));
+  document.getElementById('closeIntakeBtn').addEventListener('click', () => {
+    const dlg = document.getElementById('intakeDialog');
+    if (dlg && typeof dlg.close === 'function') dlg.close();
+  });
+  document.getElementById('intakeForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const st = document.getElementById('intakeStatus');
+    try {
+      const fd = new FormData(ev.target);
+      const payload = {};
+      for (const [k, v] of fd.entries()) {
+        if (String(v).trim() !== '') payload[k] = String(v).trim();
+      }
+      const res = await client.submitAction('intake', payload);
+      st.textContent = `Queued encrypted intake action ${res.action_id}`;
+    } catch (e) {
+      st.textContent = 'Error: ' + (e && e.message ? e.message : String(e));
+    }
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    if (!client.unlocked || !client.bundle) return;
+    const blob = new Blob([JSON.stringify(client.bundle.state || {}, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ep075-minimized-register-seq${client.bundle.seq || 0}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   document.getElementById('unlockBtn').addEventListener('click', doSync);
   document.getElementById('refreshBtn').addEventListener('click', doSync);
   document.getElementById('lockBtn').addEventListener('click', lockSession);
   document.getElementById('searchBox').addEventListener('input', () => { currentPage = 1; render(); });
+  document.getElementById('qFamily').addEventListener('change', () => { currentPage = 1; render(); });
+  document.getElementById('qFilter').addEventListener('change', () => { currentPage = 1; render(); });
+  document.getElementById('qSort').addEventListener('change', () => { currentPage = 1; render(); });
+  document.getElementById('outcomeSearch').addEventListener('input', () => render());
   document.getElementById('prevPageBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
   document.getElementById('nextPageBtn').addEventListener('click', () => { currentPage++; render(); });
   document.getElementById('cancelEditBtn').addEventListener('click', () => {
-    revokeActiveBlob();
+    clearPreviewFrame();
     selectedRec = null;
     document.getElementById('editCard').classList.add('hidden');
     document.getElementById('detailEmpty').classList.remove('hidden');
@@ -347,17 +968,49 @@
     if (!selectedRec) return;
     const st = document.getElementById('editStatus');
     try {
+      const editPatch = {
+        outcome: document.getElementById('eOutcome').value,
+        demand: document.getElementById('eDemand').value,
+        buyer: document.getElementById('eBuyer').value,
+        access: document.getElementById('eAccess').value,
+        delivery: document.getElementById('eDelivery').value,
+        competition: document.getElementById('eCompetition').value,
+        commitment: document.getElementById('eCommitment').value.trim(),
+        deadline: document.getElementById('eDeadline').value,
+        metric: document.getElementById('eMetric').value.trim(),
+        incumbent: document.getElementById('eIncumbent').value.trim(),
+        outcomeDate: document.getElementById('eOutcomeDate').value,
+        contactRouteNew: document.getElementById('eContactRouteNew').value.trim(),
+        evidence: document.getElementById('eEvidence').value.trim(),
+        authorityEvidence: document.getElementById('eAuthorityEvidence').value.trim(),
+        accessEvidence: document.getElementById('eAccessEvidence').value.trim(),
+        deliveryEvidence: document.getElementById('eDeliveryEvidence').value.trim(),
+        buyerEvidenceNew: document.getElementById('eBuyerEvidenceNew').value.trim(),
+        timing: document.getElementById('eTiming').value.trim(),
+        nextAction: document.getElementById('eNextAction').value.trim(),
+        note: document.getElementById('eNotes').value.trim(),
+        optOut: document.getElementById('eOptOut').value,
+        optOutDate: document.getElementById('eOptOutDate').value,
+        optOutSource: document.getElementById('eOptOutSource').value.trim(),
+        contactPermission: document.getElementById('eContactPermission').value,
+        nextContactDate: document.getElementById('eNextContactDate').value,
+        objectionCode: document.getElementById('eObjectionCode').value,
+        objectionNote: document.getElementById('eObjectionNote').value.trim(),
+        offerFit: document.getElementById('eOfferFit').value,
+        replyHistory: (() => {
+          const prev = String((selectedRec.ed && selectedRec.ed.replyHistory) || '').trim();
+          const add = document.getElementById('eReplyAppend').value.trim();
+          if (!add) return prev;
+          return prev ? `${prev}\n${add}` : add;
+        })()
+      };
+      if (selectedRec.r && selectedRec.r.type === 'inbound-request') {
+        editPatch.channel = `inbound-ack:${new Date().toISOString()}`;
+      }
       const res = await client.submitAction('save_edit', {
         id: selectedRec.r.id,
         revision: Number(selectedRec.ed.revision || 0),
-        edit: {
-          outcome: document.getElementById('eOutcome').value,
-          demand: document.getElementById('eDemand').value,
-          buyer: document.getElementById('eBuyer').value,
-          access: document.getElementById('eAccess').value,
-          nextAction: document.getElementById('eNextAction').value.trim(),
-          note: document.getElementById('eNotes').value.trim()
-        }
+        edit: editPatch
       });
       st.textContent = `Queued encrypted action ${res.action_id}`;
     } catch (e) {
