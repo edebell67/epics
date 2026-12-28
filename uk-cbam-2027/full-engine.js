@@ -94,6 +94,8 @@
     });
   }
 
+  /* The look back counts from the monthly check date (Finance Act 2026 Sch 17 para 2, HMRC summary of December 2026). `from` is the day the
+     running total crossed the line, which HMRC's July guide uses instead. Both are kept so an adviser can decide. */
   /* Two separate tests. "Confirmed" counts goods whose code, origin and value are settled. "Possible" adds the rest.
      A missing rate, weight or tax row does not affect whether goods count, so those stay in "confirmed". */
   const DOUBT = ['code', 'origin', 'law', 'join', 'conflict'];
@@ -116,7 +118,7 @@
       });
       c = r2(c); p = r2(p); fwd.push({ on, to: end, confirmed: c, possible: p, state: state(c, p, false) });
     }
-    const f = (a, k, dk) => { const x = a.find(z => z[k] >= T); return x ? { on: x.on, from: dk ? x[dk] : x.on } : null; }, bk = { confirmed: f(back, 'confirmed', 'confirmedFrom'), possible: f(back, 'possible', 'possibleFrom') }, fw = { confirmed: f(fwd, 'confirmed'), possible: f(fwd, 'possible') }, early = k => [bk[k] && bk[k].from, fw[k] && fw[k].on].filter(Boolean).sort()[0] || null;
+    const f = (a, k, dk) => { const x = a.find(z => z[k] >= T); return x ? { on: x.on, from: dk ? x[dk] : x.on } : null; }, bk = { confirmed: f(back, 'confirmed', 'confirmedFrom'), possible: f(back, 'possible', 'possibleFrom') }, fw = { confirmed: f(fwd, 'confirmed'), possible: f(fwd, 'possible') }, early = k => [bk[k] && bk[k].on, fw[k] && fw[k].on].filter(Boolean).sort()[0] || null;
     const confirmedFrom = early('confirmed'), possibleFrom = early('possible');
     return { limit: T, back: { checks: back, first: bk }, forward: { today: fwd[fwd.length - 1], first: fw }, confirmedFrom, possibleFrom, state: confirmedFrom ? 'met' : possibleFrom ? 'possible' : back.some(x => x.gap) ? 'unknown' : 'not met' };
   }
@@ -173,7 +175,7 @@
   function scenario(x) { const t = x.kg / 1000, tax = r2(t * x.intensity * x.rate), duty = r2(x.price * x.dutyPct / 100), before = r2(x.price + x.freight + duty), landed = r2(before + tax), u = landed / x.units; return { tax, duty, before, landed, unit: u, taxUnit: tax / x.units, margin: (x.sell - u) / x.sell, profit: r2(x.sell * x.units - landed), keepProfitPrice: x.sell + tax / x.units }; }
 
   /* Registration signals are added and never removed. */
-  function note(n, p) { const th = p.thresholds; [['past 12 months', th.back.first, 'from'], ['next 30 days', th.forward.first, 'on']].forEach(([test, x, k]) => ['confirmed', 'possible'].forEach(level => { const hit = x[level]; if (hit && !n.signals.some(y => y.test === test && y.level === level && y.date === hit[k])) n.signals.push({ test, level, date: hit[k], seen: n.today, revision: p.revision }); })); }
+  function note(n, p) { const th = p.thresholds; [['past 12 months', th.back.first, 'on'], ['next 30 days', th.forward.first, 'on']].forEach(([test, x, k]) => ['confirmed', 'possible'].forEach(level => { const hit = x[level]; if (hit && !n.signals.some(y => y.test === test && y.level === level && y.date === hit[k])) n.signals.push({ test, level, date: hit[k], seen: n.today, revision: p.revision }); })); }
 
   /* Every change goes through here. It returns a new state and never alters the old one. */
   function apply(s, act) {
