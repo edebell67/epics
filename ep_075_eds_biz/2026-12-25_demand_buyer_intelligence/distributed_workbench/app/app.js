@@ -2,6 +2,9 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/app.js — Safe DOM-only UI controller matching local Tech Principle EP075 Demand Intelligence workbench 1-to-1.
  *
  * VERSION HISTORY
+ * v1.10.2 · 2026-12-28 · Hardened evalBenchmarkGate() per Dot QA (20261228T210208983_dot_1f1f4530): parsed HTTP(S) URL with real host, safe bounded maxAgeDays, structured observedEvidenceRefs linkage, unknown-coverage HOLD, and retain-only HOLD.
+ * v1.10.1 · 2026-12-28 · Hardened client-side evalBenchmarkGate() per Dot QA (20261228T200121404_dot_7ed4fdbf) to enforce exact binding, >=1 observed competitor with functionsObserved, per-source non-future <=90d dates, complete 11-field outcomeMatrix, non-blank economics/rationale/changes, and historical benchmarkFingerprint drift.
+ * v1.10.0 · 2026-12-28 · Added visible Competition / Alternatives pre-proposal gate & benchmark matrix in Mandate radar, Outcome packages, and Record detail (DOM-only), plus client-side fail-closed pre-proposal check on buyer-ready outcomes.
  * v1.9.0 · 2026-12-28 · Hardened per Claude & Dot (20261228T053616354_dot_23122638): explicit 3-state contactPermission (unknown/yes/no), read-only append-only reply log (#eReplyLog + #eReplyAppend), and durable suppression teardown on Lock.
  * v1.8.0 · 2026-12-28 · Added Muse contact-management & durable opt-out fields (optOut, optOutDate, optOutSource, nextContactDate, objectionCode, objectionNote, offerFit, replyHistory), Next contact date sorting, OPTED OUT queue badge, and Lock teardown per Claude (20261228T045313178_claude_c7587766) & Dot (20261228T050629913_dot_a4fdb683).
  * v1.7.0 · 2026-12-28 · Closed all concrete local :8176 parity gaps per Dot's Edge QA (20261228T043333204_dot_33101734): exact local enums without coercion, all editable qualification/evidence fields, 4-gate offer gate, urgent inbound amber bar + nav badge + inbound-ack channel, priority triage sorting, queue family/disposition/sort filters, local 5 KPIs, Export register JSON download, Mandate Search affected firms + official source links, Outcome search, Source explorer pagination, and full Lock teardown.
@@ -288,6 +291,142 @@
     return 40;
   }
 
+  function getBenchmarks() {
+    return (client.bundle && client.bundle.state && client.bundle.state.competitiveBenchmarks) || {};
+  }
+
+  function isValidHttpUrl(v) {
+    if (typeof v !== 'string' || !v.trim() || /\s/.test(v.trim())) return false;
+    try {
+      const u = new URL(v.trim());
+      return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname && u.hostname.includes('.') && !u.hostname.startsWith('.') && !u.hostname.endsWith('.');
+    } catch (_) { return false; }
+  }
+
+  function tokSet(t) {
+    const stop = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'into', 'not', 'all', 'are', 'was', 'have', 'per', 'only', 'demo', 'public']);
+    return new Set((String(t || '').toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(w => !stop.has(w)));
+  }
+
+  function evalBenchmarkGate(b, r, ed) {
+    if (!b || typeof b !== 'object') return { passed: false, cls: 'hold', label: 'HOLD · Unassessed (blocks buyer-ready proposal)' };
+    if (r) {
+      const rid = String(r.id || '').toLowerCase();
+      const rm = String(r.mandateId || '').toLowerCase();
+      const bid = String(b.id || '').toLowerCase();
+      const bm = String(b.mandateId || '').toLowerCase();
+      const app = new Set((Array.isArray(b.applicableRecordIds) ? b.applicableRecordIds : []).map(x => String(x || '').toLowerCase()));
+      if (!((rm && (bid === rm || bm === rm)) || (rid && (bid === rid || app.has(rid))))) {
+        return { passed: false, cls: 'bad', label: 'HOLD · Unbound benchmark' };
+      }
+    }
+    const v = String(b.verdict || '').toLowerCase();
+    const st = String(b.status || '').toLowerCase();
+    if (v === 'hold_incumbent_adequate' || st === 'incumbent_adequate') {
+      return { passed: false, cls: 'bad', label: 'HOLD · Incumbent adequate (no forced sales)' };
+    }
+    const rawAge = (b.maxAgeDays === undefined || b.maxAgeDays === null) ? 90 : b.maxAgeDays;
+    const maxAge = (typeof rawAge === 'boolean') ? 0 : (typeof rawAge === 'number' && Number.isInteger(rawAge) ? rawAge : (typeof rawAge === 'string' && /^\d{1,3}$/.test(rawAge.trim()) ? Number(rawAge.trim()) : 0));
+    if (maxAge < 1 || maxAge > 90) return { passed: false, cls: 'hold', label: 'HOLD · Invalid maxAgeDays schema' };
+    const ch = (Array.isArray(b.designChangesSummary) ? b.designChangesSummary : []).filter(x => typeof x === 'string').map(x => x.trim()).filter(Boolean);
+    if (!['differentiate', 'improve'].includes(v) || st !== 'assessed' || typeof b.incrementalValue !== 'string' || !b.incrementalValue.trim() || typeof b.pricingComparison !== 'string' || !b.pricingComparison.trim() || typeof b.verdictRationale !== 'string' || !b.verdictRationale.trim() || !ch.length) {
+      return { passed: false, cls: 'hold', label: 'HOLD · Incomplete benchmark economics/rationale' };
+    }
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const tMs = Date.parse(todayIso + 'T00:00:00Z');
+    const topMs = Date.parse(String(b.checkedAt || '') + 'T00:00:00Z');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.checkedAt || '')) || !Number.isFinite(topMs) || topMs > tMs || ((tMs - topMs) / 86400000) > maxAge) {
+      return { passed: false, cls: 'hold', label: 'HOLD · Invalid/future/stale benchmark date' };
+    }
+    const comps = Array.isArray(b.competitors) ? b.competitors : [];
+    const obsIdx = {};
+    let obs = 0;
+    for (const c of comps) {
+      const cMs = Date.parse(String((c && c.checkedAt) || '') + 'T00:00:00Z');
+      if (!c || typeof c.name !== 'string' || !c.name.trim() || !isValidHttpUrl(c.sourceUrl) || !/^\d{4}-\d{2}-\d{2}$/.test(String(c.checkedAt || '')) || !Number.isFinite(cMs) || cMs > tMs || ((tMs - cMs) / 86400000) > maxAge) {
+        return { passed: false, cls: 'hold', label: 'HOLD · Invalid/stale competitor source' };
+      }
+      const fns = [];
+      (Array.isArray(c.functionsObserved) ? c.functionsObserved : []).forEach((fn, fi) => {
+        if (fn && typeof fn === 'object' && fn.id && fn.label && isValidHttpUrl(fn.evidenceUrl || c.sourceUrl)) fns.push([String(fn.id).trim(), String(fn.label).trim()]);
+        else if (typeof fn === 'string' && fn.trim()) fns.push([c.name.trim().toLowerCase() + '#' + (fi + 1), fn.trim()]);
+      });
+      if (String(c.evidenceState || '').toLowerCase() === 'observed' && fns.length) {
+        obs++;
+        fns.forEach(([fid, flbl]) => { obsIdx[fid] = flbl; });
+      }
+    }
+    if (obs < 1) return { passed: false, cls: 'hold', label: 'HOLD · No observed competitor functions' };
+    const reqM = ['functionId', 'buyerOutcome', 'competitorCoverage', 'decision', 'automationTrigger', 'inputSource', 'outputArtifact', 'exceptionRule', 'approvalGate', 'acceptanceTest', 'designChangeFromBenchmark'];
+    const mat = Array.isArray(b.outcomeMatrix) ? b.outcomeMatrix : [];
+    let act = 0, di = 0, lnk = 0;
+    for (const m of mat) {
+      if (!m || reqM.some(f => typeof m[f] !== 'string' || !m[f].trim())) return { passed: false, cls: 'hold', label: 'HOLD · Incomplete outcomeMatrix row' };
+      const dec = m.decision.trim().toLowerCase();
+      if (dec !== 'omit') {
+        act++;
+        if (dec === 'differentiate' || dec === 'improve') di++;
+        const hasInd = isValidHttpUrl(m.independentEvidenceUrl) && typeof m.independentEvidenceRationale === 'string' && !!m.independentEvidenceRationale.trim();
+        if (/^(unknown|unverified|tbd|n\/a|none|not\s+known|\?)$/i.test(m.competitorCoverage.trim()) && !hasInd) {
+          return { passed: false, cls: 'hold', label: 'HOLD · Unknown outcome coverage' };
+        }
+        const rt = tokSet(m.buyerOutcome + ' ' + m.competitorCoverage + ' ' + m.designChangeFromBenchmark);
+        const okRef = (Array.isArray(m.observedEvidenceRefs) ? m.observedEvidenceRefs : []).some(ref => typeof ref === 'string' && obsIdx[ref.trim()] && Array.from(tokSet(obsIdx[ref.trim()])).some(w => rt.has(w)));
+        if (okRef) lnk++;
+        else if (!hasInd) return { passed: false, cls: 'hold', label: 'HOLD · Unlinked competitor evidence' };
+      }
+    }
+    if (act < 1) return { passed: false, cls: 'bad', label: 'HOLD · All outcomes omitted' };
+    if (di < 1) return { passed: false, cls: 'hold', label: 'HOLD · Retain-only (no differentiation)' };
+    if (lnk < 1) return { passed: false, cls: 'hold', label: 'HOLD · Unlinked observed functions' };
+    if (ed && ed.benchmarkFingerprint && b.fingerprint && ed.benchmarkFingerprint !== b.fingerprint) {
+      return { passed: false, cls: 'hold', label: 'HOLD · Benchmark changed since proposal saved' };
+    }
+    return { passed: true, cls: 'good', label: `PASSED · ${v} (${comps.length} alternatives · ${act} active · checked ${b.checkedAt})` };
+  }
+
+  function renderBenchmarkPanel(parent, b) {
+    const g = evalBenchmarkGate(b);
+    const box = el('div', 'section');
+    box.appendChild(el('h3', '', 'Competition & Alternatives (Pre-Proposal Gate)'));
+    box.appendChild(el('span', 'pill ' + g.cls, g.label));
+    if (!b) {
+      box.appendChild(el('p', 'small', 'No competitive benchmark recorded yet. Research drafts remain allowed, but buyer-ready proposals require dated, sourced competitor evidence and an outcome matrix.'));
+      parent.appendChild(box);
+      return;
+    }
+    if (b.verdictRationale) box.appendChild(el('p', 'small', b.verdictRationale));
+    if (b.pricingComparison) {
+      const kv = el('div', 'kv');
+      kv.appendChild(el('span', '', 'Pricing comparison'));
+      kv.appendChild(el('span', '', b.pricingComparison));
+      box.appendChild(kv);
+    }
+    if (b.incrementalValue) {
+      const kv = el('div', 'kv');
+      kv.appendChild(el('span', '', 'Incremental value'));
+      kv.appendChild(el('span', '', b.incrementalValue));
+      box.appendChild(kv);
+    }
+    for (const c of b.competitors || []) {
+      const kv = el('div', 'kv');
+      kv.appendChild(el('span', '', `${c.name || '-'} (${c.category || '-'} · ${c.evidenceState || '-'} · ${c.checkedAt || '-'})`));
+      const right = el('span');
+      right.appendChild(document.createTextNode(`${c.pricing || 'Pricing not observed'} `));
+      if (c.sourceUrl) right.appendChild(makeLink(c.sourceUrl, 'Source'));
+      if (c.uncertainty) right.appendChild(el('div', 'small', `Uncertainty: ${c.uncertainty}`));
+      kv.appendChild(right);
+      box.appendChild(kv);
+    }
+    if (Array.isArray(b.designChangesSummary) && b.designChangesSummary.length) {
+      const call = el('div', 'callout');
+      call.appendChild(el('strong', '', 'Changed in proposed design because of benchmark'));
+      for (const ch of b.designChangesSummary) call.appendChild(el('div', 'small', `• ${ch}`));
+      box.appendChild(call);
+    }
+    parent.appendChild(box);
+  }
+
   function openEditor(r, ed, pkg) {
     selectedRec = { r, ed, pkg };
     document.getElementById('detailEmpty').classList.add('hidden');
@@ -328,11 +467,14 @@
     document.getElementById('saveEditBtn').textContent = isUrgentInbound(r, ed) ? 'Queue encrypted update & acknowledge' : 'Queue encrypted update';
 
     const gateBanner = document.getElementById('offerGateBanner');
-    const gateReady = ed.demand === 'buyerConfirmed' && ed.buyer === 'authorityConfirmed' && ed.access === 'reached' && (ed.delivery === 'proved' || ed.delivery === 'approved');
+    const benchmarks = getBenchmarks();
+    const bench = benchmarks[ed.benchmarkId || r.mandateId || r.id] || null;
+    const compGate = evalBenchmarkGate(bench, r, ed);
+    const gateReady = ed.demand === 'buyerConfirmed' && ed.buyer === 'authorityConfirmed' && ed.access === 'reached' && (ed.delivery === 'proved' || ed.delivery === 'approved') && compGate.passed;
     gateBanner.className = gateReady ? 'callout' : 'callout warning';
     gateBanner.textContent = gateReady
-      ? 'OFFER GATE READY (4/4): Need, buyer authority, reached route, and delivery scope evidenced — ready for outcome-first presentation.'
-      : 'OFFER GATE HELD: All 4 independent gates (demand, buyer authority, reached access, proved/approved delivery) must be evidenced before presenting an offer.';
+      ? `OFFER GATE READY (4/4 + Competition ${compGate.label}): Need, buyer authority, reached route, delivery scope, and dated competitive benchmark evidenced.`
+      : `OFFER GATE HELD · Competition gate: ${compGate.label}. All 4 buyer gates plus a current sourced competitive benchmark are required before buyer-ready proposal.`;
 
     const meta = document.getElementById('recordMeta');
     meta.replaceChildren();
@@ -348,6 +490,10 @@
     }
     if (Array.isArray(r.productIds) && r.productIds.length) {
       pairs.push(['Linked Products', r.productIds.join(', ')]);
+    }
+    pairs.push(['Competition Gate', compGate.label]);
+    if (bench && Array.isArray(bench.designChangesSummary) && bench.designChangesSummary.length) {
+      pairs.push(['Design Changed (Benchmark)', bench.designChangesSummary.join(' | ')]);
     }
     for (const [k, v] of pairs) {
       const kv = el('div', 'kv');
@@ -552,7 +698,13 @@
       for (const pkg of pkgList) {
         const sec = el('div', 'section');
         sec.appendChild(el('h3', '', `${pkg.recordId} (${pkg.ep056.deliverables || 0} deliverables · ${pkg.ep056.plannedNodes || 0} planned nodes)`));
+        const bObj = getBenchmarks()[pkg.ruleId || pkg.recordId] || null;
+        const bGate = evalBenchmarkGate(bObj);
+        sec.appendChild(el('span', 'pill ' + bGate.cls, bGate.label));
         sec.appendChild(el('p', 'small', `Gate: ${pkg.gate} · Authority: ${pkg.buyerAuthority} · ${pkg.acceptance || ''}`));
+        if (bObj && Array.isArray(bObj.designChangesSummary) && bObj.designChangesSummary.length) {
+          sec.appendChild(el('p', 'small', `Design changed from benchmark: ${bObj.designChangesSummary.join(' | ')}`));
+        }
         const btnRow = el('div', 'pkg-row');
         for (const a of pkg.assets || []) {
           const btn = document.createElement('button');
@@ -648,6 +800,9 @@
       tr.appendChild(td3);
       const td4 = document.createElement('td');
       td4.appendChild(el('span', 'pill', m.v || '-'));
+      const mBench = getBenchmarks()[rid] || null;
+      const mGate = evalBenchmarkGate(mBench);
+      td4.appendChild(el('span', 'pill ' + mGate.cls, mGate.label));
       td4.appendChild(el('div', 'small', m.risk || ''));
       tr.appendChild(td4);
       const td5 = document.createElement('td');
@@ -681,6 +836,7 @@
           top.appendChild(openPkgBtn);
         }
         root.appendChild(top);
+        renderBenchmarkPanel(root, getBenchmarks()[rid] || null);
         const prodPane = el('div', 'pane pane-body');
         prodPane.appendChild(el('h3', '', `Products attached (${((rule && rule.products) || []).length})`));
         for (const p of (rule && rule.products) || []) {
@@ -968,8 +1124,17 @@
     if (!selectedRec) return;
     const st = document.getElementById('editStatus');
     try {
+      const nextOutcome = document.getElementById('eOutcome').value;
+      if (['Proposal prepared', 'Proposal accepted', 'Signed / paid'].includes(nextOutcome)) {
+        const bObj = getBenchmarks()[(selectedRec.ed && selectedRec.ed.benchmarkId) || (selectedRec.r && selectedRec.r.mandateId) || (selectedRec.r && selectedRec.r.id)] || null;
+        const cg = evalBenchmarkGate(bObj, selectedRec.r, selectedRec.ed);
+        if (!cg.passed) {
+          st.textContent = `Blocked by Competition Pre-Proposal Gate (${cg.label}). Record dated competitor evidence & outcome matrix first.`;
+          return;
+        }
+      }
       const editPatch = {
-        outcome: document.getElementById('eOutcome').value,
+        outcome: nextOutcome,
         demand: document.getElementById('eDemand').value,
         buyer: document.getElementById('eBuyer').value,
         access: document.getElementById('eAccess').value,

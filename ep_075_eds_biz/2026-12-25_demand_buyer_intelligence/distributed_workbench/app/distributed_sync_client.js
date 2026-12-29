@@ -2,6 +2,7 @@
  * epics/ep_075_eds_biz/2026-12-25_demand_buyer_intelligence/distributed_workbench/app/distributed_sync_client.js — Browser WebCrypto AES-256-GCM Sync & Action Outbox client for EP075 Distributed Demand Workbench.
  *
  * VERSION HISTORY
+ * v1.2.2 · 2026-12-28 · Improved 403/404 inbox submit error message per Claude (20261228T144213984_claude_f3187666) to explicitly explain missing 'gist' permission or Inbox Gist ID mismatch.
  * v1.2.1 · 2026-12-27 · Enforced distinct State vs Inbox Gist IDs and allowlisted raw_url host (https://gist.githubusercontent.com/) with zero Authorization header on >1MB truncated Gist fetches.
  * v1.2.0 · 2026-12-27 · Added Encrypted GitHub Gist default transport (State Gist + Inbox Gist comments) with fail-closed public===false verification and mandatory ep75_enc_v1 AES-256-GCM ciphertext.
  * v1.1.0 · 2026-12-27 · Hardened per Dot's review: added fail-closed verifyPrivateRepo() (rejects public, Pages-enabled, mismatched, or inaccessible repos before any read/write).
@@ -249,7 +250,12 @@
           },
           body: JSON.stringify({ body: JSON.stringify(enc) })
         });
-        if (!res.ok) throw new Error(`Encrypted Gist inbox submit failed (${res.status})`);
+        if (!res.ok) {
+          if (res.status === 404 || res.status === 403) {
+            throw new Error(`This token can't write to the inbox (HTTP ${res.status}). Check that it is a classic token with 'gist' permission and that the Inbox Gist ID is exact.`);
+          }
+          throw new Error(`Encrypted Gist inbox submit failed (${res.status})`);
+        }
       } else if (this.session.mode === 'github_private') {
         if (!this.repoVerified) await this.verifyPrivateRepo();
         const path = `inbox/${action.action_id}.enc.json`;
