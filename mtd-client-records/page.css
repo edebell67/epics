@@ -1,0 +1,2 @@
+.four{grid-template-columns:repeat(4,1fr)}.ticks{margin:0;padding-left:20px}.ticks li{margin:6px 0}.agree{display:flex;gap:10px;align-items:flex-start}.agree input{width:20px;height:20px;flex:none;margin:2px 0 0}.trap{position:absolute;left:-9999px;width:1px}#err{color:#a02c1c;font-weight:600}#enquire,#how,#software{scroll-margin-top:12px}form button{margin-top:8px}
+@media(max-width:1000px){.four{grid-template-columns:1fr 1fr}}@media(max-width:750px){.four{grid-template-columns:1fr}}
