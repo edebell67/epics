@@ -1,7 +1,7 @@
 {
   "version": "ep056_role_case_study_v2",
   "product": {
-    "name": "Forward Curve Service",
+    "name": "Trade-to-Settlement Control Tower",
     "what": "One controlled flow from deal capture to invoice, with exceptions explained to analysts instead of found in spreadsheets",
     "journey": [
       "Deal captured in the ETRM",
@@ -12,147 +12,137 @@
     ],
     "success": "Reconciliation down from 6 to 1.5 days a month; every invoice traceable to its deal"
   },
-  "generated": "2026-12-24T01:46:19.450Z",
+  "generated": "2026-12-30T00:55:38.021Z",
   "slug": "business-analyst-trade-to-settlement-control-tower",
-  "title": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
+  "title": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
   "role": {
-    "title": "Business Analyst – Front Office, Energy Trading",
+    "title": "Business Analyst - Energy Trading, Margining SME",
     "employer": "",
     "location": "London",
     "duties": [
       {
         "line": 4,
-        "text": "Lead requirements gathering, facilitate workshops and support UAT with energy traders, brokers and SMEs."
+        "text": "Define requirements for the daily initial and variation margin process."
       },
       {
         "line": 5,
-        "text": "Bridge the gap between the front office and technology to deliver business change."
+        "text": "Map current and target margining workflows."
       },
       {
         "line": 6,
-        "text": "Apply energy market conventions, curves, calendars and pricing inputs."
+        "text": "Work with risk, operations and technology."
       },
       {
         "line": 7,
-        "text": "Work across the trade lifecycle, from deal capture and amendments through to pricing, valuation and risk."
+        "text": "Support testing and cutover."
       }
     ],
-    "reqs": [
-      {
-        "line": 9,
-        "text": "Proven front office experience as a Business Analyst within commodities or energy trading."
-      },
-      {
-        "line": 10,
-        "text": "Familiarity with futures, forwards, swaps, options and spreads."
-      }
-    ],
+    "reqs": [],
     "intro": [
       {
         "line": 2,
-        "text": "A programme of work covering new ETRM implementations, onboarding additional products and clients, and expanding into new geographies."
+        "text": "An energy trading business replacing an off-the-shelf platform, with initial and variation margining a key process."
       }
     ]
   },
   "scenario": {
     "key": "trading",
-    "client": "A mid-size UK energy trading business",
+    "client": "An energy trading business replacing an off-the-shelf platform, with initial and variation margining a key process",
     "sector": "Energy trading",
     "problem": [
-      "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning"
+      "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM"
     ],
     "outcomes": [
       [
-        "Morning P&L breaks",
-        "25 a day",
-        "3 a day"
+        "Month-end reconciliation",
+        "6 days",
+        "1.5 days"
       ],
       [
-        "Curves built in spreadsheets",
-        "40",
-        "0"
+        "Invoice disputes",
+        "8%",
+        "2%"
       ],
       [
-        "Time to publish end-of-day curves",
-        "2 hours",
-        "15 minutes"
+        "Spreadsheet steps",
+        "35",
+        "5"
       ],
       [
-        "Curve errors reaching valuations",
-        "8 a month",
-        "<1 a month"
+        "Deals with full audit trail",
+        "60%",
+        "100%"
       ]
     ],
-    "process": "forward curve pricing"
+    "process": "trade-to-settlement"
   },
-  "company": null,
+  "company": "An energy trading business replacing an off-the-shelf platform, with initial and variation margining a key process",
   "kase": {
     "fit": {},
-    "product": "Forward Curve Service",
-    "process": "forward curve pricing",
-    "headline": "Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning",
-    "situation": "Forward and futures curves are built in spreadsheets by each desk. Risk, finance and trading use different versions, and curve errors flow into valuations.",
+    "process": "trade-to-settlement",
+    "headline": "Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM",
+    "situation": "Trade capture, nominations and settlement rely on spreadsheets around an ageing ETRM. Audit asks for a trail from deal to invoice.",
     "current": [
       [
-        "Market data arrives",
-        "Loaded into desk spreadsheets"
+        "Deal captured",
+        "Some fields keyed twice"
       ],
       [
-        "Curves built",
-        "Different methods per desk"
+        "Nominated and scheduled",
+        "Spreadsheets between teams"
       ],
       [
-        "Curves shared",
-        "Emailed as files"
+        "Actuals received",
+        "Matched by hand"
       ],
       [
-        "Valuations",
-        "Run on whichever curve was loaded"
+        "Invoice produced",
+        "Errors found by counterparties"
       ],
       [
-        "Morning",
-        "P&L and risk reconciled by hand"
+        "Month-end",
+        "Six analyst-days"
       ]
     ],
     "role": [
       [
-        "One curve service",
-        "Builds every curve once from agreed sources and methods"
+        "Capture check",
+        "Validates each deal against the confirmation"
       ],
       [
-        "Checks",
-        "Flags jumps, stale prices and missing points"
+        "Matching",
+        "Matches actuals to nominations and flags differences"
       ],
       [
-        "Explain",
-        "Shows what moved each curve overnight"
+        "Explanation",
+        "Explains each exception with the data behind it"
       ],
       [
-        "Publish",
-        "Serves the same curve to trading, risk and finance"
+        "Trail",
+        "Keeps one record from deal to invoice"
       ]
     ],
-    "people": "The curve owner approves methods and overrides; risk signs off end-of-day curves.",
+    "people": "Operations approves every exception; traders own deal amendments.",
     "outcomes": [
       [
-        "Morning P&L breaks",
-        "25 a day",
-        "3 a day"
+        "Month-end reconciliation",
+        "6 days",
+        "1.5 days"
       ],
       [
-        "Curves built in spreadsheets",
-        "40",
-        "0"
+        "Invoice disputes",
+        "8%",
+        "2%"
       ],
       [
-        "Time to publish end-of-day curves",
-        "2 hours",
-        "15 minutes"
+        "Spreadsheet steps",
+        "35",
+        "5"
       ],
       [
-        "Curve errors reaching valuations",
-        "8 a month",
-        "<1 a month"
+        "Deals with full audit trail",
+        "60%",
+        "100%"
       ]
     ]
   },
@@ -170,31 +160,20 @@
     {
       "duty": {
         "line": 4,
-        "text": "Lead requirements gathering, facilitate workshops and support UAT with energy traders, brokers and SMEs."
+        "text": "Define requirements for the daily initial and variation margin process."
       },
       "id": "C1",
-      "key": 4,
-      "name": "Delivery leadership",
-      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
-      "proof": "Gate reviews with evidence; weekly risk board."
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
     },
     {
       "duty": {
         "line": 5,
-        "text": "Bridge the gap between the front office and technology to deliver business change."
+        "text": "Map current and target margining workflows."
       },
       "id": "C2",
-      "key": 0,
-      "name": "Conversational experience",
-      "does": "One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low.",
-      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
-    },
-    {
-      "duty": {
-        "line": 6,
-        "text": "Apply energy market conventions, curves, calendars and pricing inputs."
-      },
-      "id": "C3",
       "key": 1,
       "name": "AI agents and workflows",
       "does": "A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
@@ -202,8 +181,19 @@
     },
     {
       "duty": {
+        "line": 6,
+        "text": "Work with risk, operations and technology."
+      },
+      "id": "C3",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
         "line": 7,
-        "text": "Work across the trade lifecycle, from deal capture and amendments through to pricing, valuation and risk."
+        "text": "Support testing and cutover."
       },
       "id": "C4",
       "key": 2,
@@ -216,43 +206,30 @@
     {
       "kind": "Duty",
       "line": 4,
-      "text": "Lead requirements gathering, facilitate workshops and support UAT with energy traders, brokers and SMEs.",
-      "where": "05 C1 Delivery leadership"
+      "text": "Define requirements for the daily initial and variation margin process.",
+      "where": "05 C1 Requirements and process redesign"
     },
     {
       "kind": "Duty",
       "line": 5,
-      "text": "Bridge the gap between the front office and technology to deliver business change.",
-      "where": "05 C2 Conversational experience"
+      "text": "Map current and target margining workflows.",
+      "where": "05 C2 AI agents and workflows"
     },
     {
       "kind": "Duty",
       "line": 6,
-      "text": "Apply energy market conventions, curves, calendars and pricing inputs.",
-      "where": "05 C3 AI agents and workflows"
+      "text": "Work with risk, operations and technology.",
+      "where": "05 C3 Conversational experience"
     },
     {
       "kind": "Duty",
       "line": 7,
-      "text": "Work across the trade lifecycle, from deal capture and amendments through to pricing, valuation and risk.",
+      "text": "Support testing and cutover.",
       "where": "05 C4 Enterprise integration"
-    },
-    {
-      "kind": "Requirement",
-      "line": 9,
-      "text": "Proven front office experience as a Business Analyst within commodities or energy trading.",
-      "where": "09 Why me"
-    },
-    {
-      "kind": "Requirement",
-      "line": 10,
-      "text": "Familiarity with futures, forwards, swaps, options and spreads.",
-      "where": "04 Assistant's role"
     }
   ],
   "experience": [
     "Business analysis and stakeholder management: 10 years",
-    "Programme management: 3 years; enterprise system replacement delivered",
     "ETRM / CTRM and energy trading: 5 years"
   ],
   "phases": [
@@ -282,5 +259,5 @@
     ]
   ],
   "label": "Illustrative case study · solution design, not client work",
-  "brief": "Project: Forward Curve Service in forward curve pricing\nGoal: Solve this problem for a mid-size UK energy trading business: Traders and risk price off different forward curves, so P&L and risk numbers disagree every morning. The Forward Curve Service supports: One curve service; Checks; Explain; Publish. Success: Morning P&L breaks 25 a day → 3 a day; Curves built in spreadsheets 40 → 0; Time to publish end-of-day curves 2 hours → 15 minutes; Curve errors reaching valuations 8 a month → <1 a month.\nDeliverable 1: Delivery leadership for the Forward Curve Service. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 2: Conversational experience for the Forward Curve Service. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the Forward Curve Service. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Enterprise integration for the Forward Curve Service. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 5: Go-live of the Forward Curve Service in forward curve pricing (depends on D1–D4). One curve service: Builds every curve once from agreed sources and methods; Checks: Flags jumps, stale prices and missing points; Explain: Shows what moved each curve overnight; Publish: Serves the same curve to trading, risk and finance. Acceptance: Morning P&L breaks 3 a day; Curves built in spreadsheets 0; Time to publish end-of-day curves 15 minutes; Curve errors reaching valuations <1 a month.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+  "brief": "Project: Trade-to-Settlement Control Tower in trade-to-settlement\nGoal: Solve this problem for an energy trading business replacing an off-the-shelf platform, with initial and variation margining a key process: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%.\nDeliverable 1: Requirements and process redesign for the Trade-to-Settlement Control Tower. Current and future-state maps of the trade-to-settlement process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: AI agents and workflows for the Trade-to-Settlement Control Tower. A supervisor agent routes each request to specialist agents for the main trade-to-settlement tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 3: Conversational experience for the Trade-to-Settlement Control Tower. One set of agents serves chat, voice and email for traders, schedulers and operations analysts, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: Enterprise integration for the Trade-to-Settlement Control Tower. Agents never touch core systems directly: every read and write goes through a governed API layer with least-privilege access, masked personal data and full audit logging. Acceptance: Integration tests against each system API; audit trail for every write.\nDeliverable 5: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4). Capture check: Validates each deal against the confirmation; Matching: Matches actuals to nominations and flags differences; Explanation: Explains each exception with the data behind it; Trail: Keeps one record from deal to invoice. Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
 }

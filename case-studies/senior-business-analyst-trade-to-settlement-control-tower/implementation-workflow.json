@@ -10,8 +10,8 @@
     "personal": true,
     "approvals": true
   },
-  "contract": "Goal: Solve this problem for a trading firm building out a precious metals desk alongside base metals and power and gas: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
-  "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → D6 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
+  "contract": "Goal: Solve this problem for an investment bank transforming global markets operations across equities, financing, FICC and derivatives clearing: Month-end takes six analyst-days because trades are reconciled in spreadsheets around the ETRM. The Trade-to-Settlement Control Tower supports: Capture check; Matching; Explanation; Trail. Success: Month-end reconciliation 6 days → 1.5 days; Invoice disputes 8% → 2%; Spreadsheet steps 35 → 5; Deals with full audit trail 60% → 100%. Constraints: Personal data is masked before any model call and stays in the UK. A person approves any action above the agreed limits; every AI action is logged for audit. AI drafts never act without an approval record.",
+  "order": "Order of work: contracts and access → D1 → D2 → D3 → D4 → D5 → end-to-end acceptance → controlled go-live → handover. Do not claim a component works before its completion test has evidence.",
   "lanes": [
     {
       "id": "contract",
@@ -61,8 +61,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [
@@ -88,8 +87,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -125,8 +123,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -162,8 +159,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -199,8 +195,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -236,8 +231,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -273,8 +267,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -310,8 +303,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -347,8 +339,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -396,8 +387,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [
@@ -423,8 +413,7 @@
             "D2",
             "D3",
             "D4",
-            "D5",
-            "D6"
+            "D5"
           ],
           "lines": [],
           "children": [],
@@ -473,8 +462,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [],
@@ -513,8 +501,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [],
@@ -856,22 +843,21 @@
     {
       "id": "D5",
       "lane": "build",
-      "tag": "Reporting",
-      "title": "Engagement tracking and weekly report",
-      "code": "app/reporting/",
-      "summary": "Capture engagement events and produce a weekly report with agreed metrics.",
-      "purpose": "Show the owner each week what happened: volume, response time, follow-ups, bookings and conversions.",
+      "tag": "Discovery",
+      "title": "Discovery and baseline + governance and controls",
+      "code": "docs/discovery/",
+      "summary": "Record how the work runs today and the baseline to measure against.",
+      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
       "steps": [
-        "Agree the metric list and exact definitions with the owner.",
-        "Capture the events each metric needs from intake, replies, follow-up and booking.",
-        "Compute weekly figures with the previous week for comparison.",
-        "Render the report (one page) and deliver it on a fixed day.",
-        "Keep each week's figures so trends can be shown."
+        "List processes in scope with owner and frequency.",
+        "Interview the people who do the work; record exceptions.",
+        "Map the current flow and pain points.",
+        "Record the baseline (time, volume, errors)."
       ],
-      "test": "Owner acceptance: Each is gated on measured results before more volume or scope is added. For a test week, every figure in the report can be recomputed from the stored events.",
-      "evidence": "Metric definitions, a sample weekly report and the reconciliation sheet.",
+      "test": "Owner acceptance: Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%. Owner confirms the current-state map and baseline figures are accurate.",
+      "evidence": "Current-state map, interview notes and baseline sheet.",
       "questions": [
-        "Which metrics matter most, and who receives the weekly report, in what format?"
+        "Who should be interviewed?"
       ],
       "status": "Planned",
       "serves": [
@@ -880,24 +866,24 @@
       "lines": [
         7
       ],
-      "label": "Delivery leadership for the Trade-to-Settlement Control Tower",
+      "label": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
       "deps": [],
       "children": [
         {
           "id": "D5.1",
-          "tag": "Contract",
-          "title": "Metric definitions",
-          "summary": "Name, formula, source events and owner per metric.",
-          "code": "config/metrics.yaml",
+          "tag": "Map",
+          "title": "Current-state map",
+          "summary": "Steps, owners, systems and exceptions as they run today.",
+          "code": "docs/discovery/current_state.md",
           "status": "Planned",
-          "purpose": "Name, formula, source events and owner per metric.",
+          "purpose": "Steps, owners, systems and exceptions as they run today.",
           "steps": [
-            "Name, formula, source events and owner per metric.",
-            "Write the completion test: Owner approves definitions before any report is sent.",
+            "Steps, owners, systems and exceptions as they run today.",
+            "Write the completion test: Owner signs off the map.",
             "Record the code location and test result as evidence."
           ],
-          "test": "Owner approves definitions before any report is sent.",
-          "evidence": "Code at config/metrics.yaml plus the result of the completion test.",
+          "test": "Owner signs off the map.",
+          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
           "deps": [],
           "questions": [],
           "serves": [
@@ -917,144 +903,6 @@
         },
         {
           "id": "D5.2",
-          "tag": "Data",
-          "title": "Event capture",
-          "summary": "Emit an event at each step the metrics need.",
-          "code": "app/reporting/events.py",
-          "status": "Planned",
-          "purpose": "Emit an event at each step the metrics need.",
-          "steps": [
-            "Emit an event at each step the metrics need.",
-            "Write the completion test: No metric depends on data that is not captured.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "No metric depends on data that is not captured.",
-          "evidence": "Code at app/reporting/events.py plus the result of the completion test.",
-          "deps": [
-            "D5.1"
-          ],
-          "questions": [],
-          "serves": [
-            "D5"
-          ],
-          "lines": [
-            7
-          ],
-          "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D5.3",
-          "tag": "Output",
-          "title": "Weekly report job",
-          "summary": "Scheduled job builds and sends the one-page report.",
-          "code": "app/reporting/weekly.py",
-          "status": "Planned",
-          "purpose": "Scheduled job builds and sends the one-page report.",
-          "steps": [
-            "Scheduled job builds and sends the one-page report.",
-            "Write the completion test: Report figures reconcile to stored events.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Report figures reconcile to stored events.",
-          "evidence": "Code at app/reporting/weekly.py plus the result of the completion test.",
-          "deps": [
-            "D5.2"
-          ],
-          "questions": [],
-          "serves": [
-            "D5"
-          ],
-          "lines": [
-            7
-          ],
-          "children": [],
-          "mode": "auto",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        }
-      ],
-      "mode": "auto",
-      "mix": {
-        "auto": 2,
-        "assist": 0,
-        "human": 1,
-        "setup": 0
-      }
-    },
-    {
-      "id": "D6",
-      "lane": "build",
-      "tag": "Discovery",
-      "title": "Discovery and baseline + governance and controls",
-      "code": "docs/discovery/",
-      "summary": "Record how the work runs today and the baseline to measure against.",
-      "purpose": "Establish the current process, owners, volumes and baseline effort before anything is changed.",
-      "steps": [
-        "List processes in scope with owner and frequency.",
-        "Interview the people who do the work; record exceptions.",
-        "Map the current flow and pain points.",
-        "Record the baseline (time, volume, errors)."
-      ],
-      "test": "Owner acceptance: Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%. Owner confirms the current-state map and baseline figures are accurate.",
-      "evidence": "Current-state map, interview notes and baseline sheet.",
-      "questions": [
-        "Who should be interviewed?"
-      ],
-      "status": "Planned",
-      "serves": [
-        "D6"
-      ],
-      "lines": [
-        8
-      ],
-      "label": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D5)",
-      "deps": [],
-      "children": [
-        {
-          "id": "D6.1",
-          "tag": "Map",
-          "title": "Current-state map",
-          "summary": "Steps, owners, systems and exceptions as they run today.",
-          "code": "docs/discovery/current_state.md",
-          "status": "Planned",
-          "purpose": "Steps, owners, systems and exceptions as they run today.",
-          "steps": [
-            "Steps, owners, systems and exceptions as they run today.",
-            "Write the completion test: Owner signs off the map.",
-            "Record the code location and test result as evidence."
-          ],
-          "test": "Owner signs off the map.",
-          "evidence": "Code at docs/discovery/current_state.md plus the result of the completion test.",
-          "deps": [],
-          "questions": [],
-          "serves": [
-            "D6"
-          ],
-          "lines": [
-            8
-          ],
-          "children": [],
-          "mode": "human",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
-        },
-        {
-          "id": "D6.2",
           "tag": "Measure",
           "title": "Baseline sheet",
           "summary": "Time, volume and error figures with sources.",
@@ -1069,14 +917,14 @@
           "test": "Each figure has a source.",
           "evidence": "Code at docs/discovery/baseline.csv plus the result of the completion test.",
           "deps": [
-            "D6.1"
+            "D5.1"
           ],
           "questions": [],
           "serves": [
-            "D6"
+            "D5"
           ],
           "lines": [
-            8
+            7
           ],
           "children": [],
           "mode": "human",
@@ -1088,7 +936,7 @@
           }
         },
         {
-          "id": "D6.3",
+          "id": "D5.3",
           "tag": "Governance",
           "title": "Governance and controls",
           "summary": "Who may do what, what is logged and how changes are approved.",
@@ -1107,14 +955,14 @@
             "Who signs off autonomy limits?"
           ],
           "serves": [
-            "D6"
+            "D5"
           ],
           "lines": [
-            8
+            7
           ],
           "children": [
             {
-              "id": "D6.3.1",
+              "id": "D5.3.1",
               "tag": "Control",
               "title": "Role and autonomy matrix",
               "summary": "Per workflow: what runs automatically, what needs approval, who approves.",
@@ -1131,10 +979,10 @@
               "deps": [],
               "questions": [],
               "serves": [
-                "D6"
+                "D5"
               ],
               "lines": [
-                8
+                7
               ],
               "children": [],
               "mode": "human",
@@ -1146,7 +994,7 @@
               }
             },
             {
-              "id": "D6.3.2",
+              "id": "D5.3.2",
               "tag": "Trace",
               "title": "Audit logging",
               "summary": "Every action, approval and change is logged with who and when.",
@@ -1161,14 +1009,14 @@
               "test": "Sample actions are fully traceable in the log.",
               "evidence": "Code at app/audit.py plus the result of the completion test.",
               "deps": [
-                "D6.3.1"
+                "D5.3.1"
               ],
               "questions": [],
               "serves": [
-                "D6"
+                "D5"
               ],
               "lines": [
-                8
+                7
               ],
               "children": [],
               "mode": "auto",
@@ -1180,7 +1028,7 @@
               }
             },
             {
-              "id": "D6.3.3",
+              "id": "D5.3.3",
               "tag": "Security",
               "title": "Least-privilege access check",
               "summary": "Each account has only the access its role needs.",
@@ -1195,14 +1043,14 @@
               "test": "Access test shows no excess permissions.",
               "evidence": "Code at docs/governance/access_review.md plus the result of the completion test.",
               "deps": [
-                "D6.3.2"
+                "D5.3.2"
               ],
               "questions": [],
               "serves": [
-                "D6"
+                "D5"
               ],
               "lines": [
-                8
+                7
               ],
               "children": [],
               "mode": "human",
@@ -1253,8 +1101,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "questions": [],
       "serves": [
@@ -1262,8 +1109,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [
@@ -1407,8 +1253,8 @@
           "id": "V_e2e.5",
           "tag": "D5",
           "title": "D5 scenario",
-          "summary": "Delivery leadership for the Trade-to-Settlement Control Tower",
-          "purpose": "Acceptance scenario for D5: Delivery leadership for the Trade-to-Settlement Control Tower",
+          "summary": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
+          "purpose": "Acceptance scenario for D5: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
           "code": "tests/e2e/test_d5.py",
           "status": "Planned",
           "steps": [
@@ -1416,7 +1262,7 @@
             "Run the scenario.",
             "Record evidence."
           ],
-          "test": "Each is gated on measured results before more volume or scope is added",
+          "test": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
           "evidence": "Run log and screenshots.",
           "deps": [
             "D5"
@@ -1436,47 +1282,13 @@
             "human": 0,
             "setup": 0
           }
-        },
-        {
-          "id": "V_e2e.6",
-          "tag": "D6",
-          "title": "D6 scenario",
-          "summary": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D5)",
-          "purpose": "Acceptance scenario for D6: Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D5)",
-          "code": "tests/e2e/test_d6.py",
-          "status": "Planned",
-          "steps": [
-            "Set up test data.",
-            "Run the scenario.",
-            "Record evidence."
-          ],
-          "test": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
-          "evidence": "Run log and screenshots.",
-          "deps": [
-            "D6"
-          ],
-          "questions": [],
-          "serves": [
-            "D6"
-          ],
-          "lines": [
-            8
-          ],
-          "children": [],
-          "mode": "assist",
-          "mix": {
-            "auto": 0,
-            "assist": 0,
-            "human": 0,
-            "setup": 0
-          }
         }
       ],
       "status": "Planned",
       "mode": "assist",
       "mix": {
         "auto": 0,
-        "assist": 6,
+        "assist": 5,
         "human": 0,
         "setup": 0
       }
@@ -1508,8 +1320,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [],
@@ -1547,8 +1358,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [],
@@ -1585,8 +1395,7 @@
         "D2",
         "D3",
         "D4",
-        "D5",
-        "D6"
+        "D5"
       ],
       "lines": [],
       "children": [],
@@ -1627,15 +1436,9 @@
     },
     {
       "id": "D5",
-      "title": "Delivery leadership for the Trade-to-Settlement Control Tower",
-      "accept": "Each is gated on measured results before more volume or scope is added",
-      "line": 7
-    },
-    {
-      "id": "D6",
-      "title": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D5)",
+      "title": "Go-live of the Trade-to-Settlement Control Tower in trade-to-settlement (depends on D1–D4)",
       "accept": "Acceptance: Month-end reconciliation 1.5 days; Invoice disputes 2%; Spreadsheet steps 5; Deals with full audit trail 100%",
-      "line": 8
+      "line": 7
     }
   ],
   "aiRule": " AI drafts never act without an approval record."
