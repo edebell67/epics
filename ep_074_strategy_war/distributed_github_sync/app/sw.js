@@ -2,12 +2,13 @@
  * epics/ep_074_strategy_war/distributed_github_sync/app/sw.js — Offline PWA Service Worker for GitHub-Backed Distributed Strategy Wars.
  *
  * VERSION HISTORY
+ * v1.0.3 · 2026-12-30 03:13 · Bumped CACHE_NAME to sw-distributed-v3 so installed PWAs immediately pick up Option B prizes, tiered attack fees, translucent expiring shields, persistent Player X (You), and Top Standings Performance Curves.
  * v1.0.2 · 2026-12-27 04:50 · Bumped CACHE_NAME to sw-distributed-v2 so existing browser tabs & installed PWAs immediately pick up the live State Gist default feed.
  * v1.0.1 · 2026-12-24 · Merged Claude's fix: state cached under a query-free key so ?_t= polling no longer stores a new copy each poll.
  * v1.0.0 · 2026-12-24 13:47 · Initial version: caches app shell for Home Screen offline launch; network-first with cache fallback for state_latest.json.
  */
 
-const CACHE_NAME = 'sw-distributed-v2';
+const CACHE_NAME = 'sw-distributed-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',

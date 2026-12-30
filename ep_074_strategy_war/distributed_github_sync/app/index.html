@@ -68,6 +68,11 @@
           <strong class="pot-value" id="potValue">1,000.00</strong>
           <span class="pot-leader" id="potLeader">Leader: —</span>
         </div>
+        <div id="prizeStrip" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding:4px 8px 2px;font-size:10px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.06)">
+          <span>#2: <strong id="prize2Val" style="color:var(--cyan)">—</strong></span>
+          <span>#3: <strong id="prize3Val" style="color:var(--lime)">—</strong></span>
+          <span id="prizeRefundLbl">#4–#53: Activity Refund</span>
+        </div>
         <div class="activity-strip">
           <div><span>PLAYERS</span><strong id="actPlayers">—</strong></div>
           <div><span>OUTBOX</span><strong id="actOutbox">0</strong></div>
@@ -290,6 +295,22 @@
     </div>
     <div class="pl-kpis" id="plKpis"></div>
     <div id="plDetailsWrap">
+      <div class="panel-head" style="margin-top:8px">
+        <strong style="font-size:12px">Performance Curves</strong>
+        <div style="display:flex;align-items:center;gap:5px">
+          <span class="pill-info" id="plCurveStats">—</span>
+          <button id="plCurveToggleBtn" class="mini-btn" style="padding:2px 7px;font-size:10px" type="button">Hide</button>
+        </div>
+      </div>
+      <div id="plCurveWrap">
+        <div class="series-toggles" id="plSeriesToggles" style="display:flex;flex-wrap:wrap;gap:5px;margin:5px 0">
+          <button class="series-pill active" data-series="warsNet" style="--sc:#ceff49" type="button"><i></i>Wars</button>
+          <button class="series-pill active" data-series="totalScore" style="--sc:#ffb84d" type="button"><i></i>Total</button>
+          <button class="series-pill active" data-series="swapNet" style="--sc:#ff5c8a" type="button"><i></i>Swap</button>
+          <button class="series-pill active" data-series="moves" style="--sc:#4ee0ff" type="button"><i></i>Moves</button>
+        </div>
+        <div id="plCurveBox" class="chart-box" style="margin-bottom:8px;min-height:110px;background:#070c1a;border:1px solid #1d2a49;border-radius:10px;padding:6px"></div>
+      </div>
       <div class="panel-head" style="margin-top:8px">
         <strong style="font-size:12px">Holdings</strong>
         <span class="pill-info">DISTRIBUTED SNAPSHOT</span>

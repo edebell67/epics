@@ -341,11 +341,12 @@
       const rawRoster = engine.getArenaRoster ? engine.getArenaRoster(MAX_ROCKS) : [];
       const nextRoster = [];
       for (let i = 0; i < rawRoster.length && i < MAX_ROCKS; i++) {
-        const [id, rank, score, sh, arm, name] = rawRoster[i];
+        const [id, rank, score, sh, arm, name, shRemRaw] = rawRoster[i];
+        const shRem = Array.isArray(shRemRaw) ? shRemRaw : (engine.playerHoldings && engine.shieldRemainingMin ? engine.playerHoldings(id).filter((h) => h && h.spent).slice(0, 3).map((h) => engine.shieldRemainingMin(h)) : []);
         let node = this.playersMap.get(id);
         if (!node) {
           node = {
-            id, rank, score, sh, arm, name,
+            id, rank, score, sh, arm, name, shRem,
             a: seededHash(id + 11) * TAU,
             rd: null, th: null, wx: 0, wy: 0, wz: 0, x: 0, y: 0,
             sz: 0, spin: 0, hitT: null, ec: 0, path: [], planet: rank <= 10 || id === me
@@ -357,6 +358,7 @@
           node.sh = sh;
           node.arm = arm;
           node.name = name;
+          node.shRem = shRem;
         }
         nextRoster.push(node);
       }
@@ -677,14 +679,20 @@
           g.restore();
         }
 
-        // 3 aqua shield arcs
+        // 3 aqua shield arcs (fades more transparent when <= 30 min from expiry)
         const sh = Math.max(0, Math.min(3, p.sh || 0));
         for (let s = 0; s < 3; s++) {
           const a0 = -Math.PI / 2 + s * (TAU / 3) + 0.16;
           const a1 = a0 + (TAU / 3) - 0.32;
           g.beginPath();
           g.arc(p.x, p.y, r + 3, a0, a1);
-          g.strokeStyle = s < sh ? '#35e296' : 'rgba(255, 255, 255, 0.15)';
+          if (s < sh) {
+            const rem = (p.shRem && p.shRem[s] !== undefined && p.shRem[s] !== null) ? Number(p.shRem[s]) : null;
+            const alpha = (rem !== null && rem <= 30) ? Math.max(0.22, Math.min(0.55, 0.22 + 0.33 * (Math.max(0, rem) / 30))) : 1;
+            g.strokeStyle = `rgba(53, 226, 150, ${alpha.toFixed(2)})`;
+          } else {
+            g.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+          }
           g.lineWidth = 2;
           g.stroke();
         }
@@ -704,7 +712,8 @@
 
         g.fillStyle = isYou ? '#ceff49' : '#e6f5f5';
         g.font = isYou ? '800 10px system-ui, sans-serif' : '600 9.5px system-ui, sans-serif';
-        g.fillText(`${p.name} ${Math.round(p.score).toLocaleString('en-US')}`, p.x, p.y - r - 6);
+        const dispName = (isYou && p.id !== 0) ? `${p.name} (You)` : p.name;
+        g.fillText(`${dispName} ${Math.round(p.score).toLocaleString('en-US')}`, p.x, p.y - r - 6);
       }
     }
 
@@ -857,8 +866,10 @@
         o.hot.scale.setScalar(z * (5 + Math.min(1, -p.arm / 350) * 3));
         o.s.children.forEach((m, k) => {
           const on = k < p.sh;
+          const rem = (on && p.shRem && p.shRem[k] !== undefined && p.shRem[k] !== null) ? Number(p.shRem[k]) : null;
+          const activeOpacity = (rem !== null && rem <= 30) ? Math.max(0.22, Math.min(0.55, 0.22 + 0.33 * (Math.max(0, rem) / 30))) : 1;
           m.material.color.set(on ? C.shield : '#3f7f7f');
-          m.material.opacity = on ? 1 : 0.45;
+          m.material.opacity = on ? activeOpacity : 0.45;
         });
       });
 
@@ -992,7 +1003,8 @@
         const z = scr(p.wx + Math.cos(this.yaw) * size(p) * 1.7, p.wy, p.wz - Math.sin(this.yaw) * size(p) * 1.7);
         const pz = Math.abs(z.x - p.x);
         setFont(11, 700);
-        const labelStr = `${p.name} ${f0(p.score)}`;
+        const disp3d = (p.id === me && me !== 0) ? `${p.name} (You)` : p.name;
+        const labelStr = `${disp3d} ${f0(p.score)}`;
         const ww = Math.max(g.measureText(labelStr).width, 24) + 6;
         const clampX = (v) => Math.max(ww / 2 + 4, Math.min(w - ww / 2 - 4, v));
         let lx = 0, ly2 = 0, best = 1e9;

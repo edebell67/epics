@@ -87,6 +87,8 @@
           <p>Click any player in <strong>Standings &amp; Ledger</strong> to open their Complete Player Log and 4-series intraday performance graph:</p>
           <ul class="coach-list">
             <li><strong style="color:#ceff49">Wars Net:</strong> Starting points + strategy moves − hit damage − war fees.</li>
+            <li><strong>Tiered Attack Costs &amp; Expiring Shields:</strong> Attacking higher rank ranges carries a higher configurable activity fee. When system-wide shield expiry is enabled, deployed shields last for a configurable duration based on the depth of the attack that created them before reopening the slot.</li>
+            <li><strong>Tiered Payouts &amp; Refunds:</strong> #1 takes the full Winner's Pot; #2 earns a configurable share of #1's prize, #3 earns a configurable share of #2's prize, and the next configurable tier of runners-up receive a full refund of their activity fees (funded from the House share).</li>
             <li><strong style="color:#ff5c8a">Swap Net:</strong> Cash earned from shield sales &amp; swaps minus purchases and swap fees.</li>
             <li><strong style="color:#4ee0ff">Moves:</strong> Pure intraday price movement of held strategies.</li>
             <li><strong style="color:#ffb84d">Total Score:</strong> <code>Wars Net + Swap Net</code> — determines your orbit around the Winner's Pot.</li>

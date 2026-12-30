@@ -42,6 +42,9 @@
     minDefence: 50,
     openingPot: 1000,
     potFeeSharePct: 100,
+    secondPlacePctOfFirst: 10,
+    thirdPlacePctOfSecond: 10,
+    refundNextPlacesCount: 50,
     openingIntrinsic: 100,
     swapTriggerThreshold: 100,
     lossWindow: 5,
@@ -55,6 +58,18 @@
     bottomToTopAttackFee: 25,
     topTierCutoff: 10,
     bottomTierPct: 50,
+    attackTier1MaxRank: 50,
+    attackTier1Fee: 100,
+    attackTier2MaxRank: 100,
+    attackTier2Fee: 50,
+    attackTier3MaxRank: 500,
+    attackTier3Fee: 30,
+    shieldExpiryEnabled: true,
+    shieldTier1MaxDepth: 100,
+    shieldTier1ExpiryMin: 60,
+    shieldTier2MaxDepth: 300,
+    shieldTier2ExpiryMin: 120,
+    shieldTier3ExpiryMin: 180,
     gameStartTime: '00:00',
     gameEndTime: '21:00',
     gameTimezone: 'Europe/London'
@@ -185,6 +200,7 @@
       this.potFees = Number(snap.potFees || 0);
       this.houseFees = Number(snap.houseFees || 0);
       this.potFeeStats = snap.potFeeStats || this.potFeeStats;
+      this.serverPrizeBreakdown = snap.prizeBreakdown || null;
       this.activityPotLog = snap.activityPotLog || [];
       this.logs = snap.logs || [];
       this.swapTransactions = snap.swapTransactions || [];
@@ -212,6 +228,7 @@
         this.ownerIndex[p.id] = [];
       });
       this._sortedBoard = [...pList].sort((a, b) => (b.score - a.score) || (a.rank - b.rank) || (a.id - b.id));
+      this._ensureActivePlayerHydrated();
 
       this.holdings = [];
       (snap.holdings || []).forEach((h) => {
@@ -680,18 +697,52 @@
       return { ok: true, price, holding: h, tx, text: msg };
     }
 
+    _ensureActivePlayerHydrated() {
+      const pid = Number(this.activePlayerId ?? 0);
+      if (!Number.isFinite(pid) || pid < 0) return;
+      if (this.players && this.players[pid]) return;
+      if (!Array.isArray(this.serverArenaRoster)) return;
+      const row = this.serverArenaRoster.find((r) => Array.isArray(r) && Number(r[0]) === pid);
+      if (!row) return;
+      const [id, rank, score, sh, arm, name] = row;
+      const stub = {
+        id: Number(id),
+        name: String(name || `Player ${Number(id) + 1}`),
+        rank: Number(rank || 1),
+        score: Number(score || 0),
+        warsNet: Number(score || 0),
+        swapNet: 0,
+        starting: Number(this.config.startingPoints || 1),
+        movements: 0,
+        hitDamage: 0,
+        attacksUsed: 0,
+        feesPaid: 0,
+        activityBalance: Number(this.config.startingActivityBudget ?? 50),
+        rosterShields: Number(sh || 0),
+        rosterArm: Number(arm || 0),
+        fromRosterStub: true
+      };
+      this.players[stub.id] = stub;
+      if (!this.ownerIndex) this.ownerIndex = [];
+      if (!this.ownerIndex[stub.id]) this.ownerIndex[stub.id] = [];
+      if (this._sortedBoard && !this._sortedBoard.some((p) => p.id === stub.id)) {
+        this._sortedBoard.push(stub);
+      }
+    }
+
     getActivePlayerId() {
       const pid = Number(this.activePlayerId ?? 0);
-      return (this.players && this.players[pid]) ? pid : 0;
+      if (Number.isFinite(pid) && pid >= 0) {
+        if (!this.players || !this.players[pid]) this._ensureActivePlayerHydrated();
+        if (this.players && this.players[pid]) return pid;
+      }
+      return 0;
     }
 
     setActivePlayer(playerId) {
-      const pid = Number(playerId);
-      if (Number.isFinite(pid) && this.players && this.players[pid]) {
-        this.activePlayerId = pid;
-      } else {
-        this.activePlayerId = 0;
-      }
+      const pid = Math.max(0, Math.floor(Number(playerId || 0)));
+      this.activePlayerId = Number.isFinite(pid) ? pid : 0;
+      this._ensureActivePlayerHydrated();
       return this.activePlayerId;
     }
 
@@ -843,18 +894,57 @@
 
     getAttackFee(attackerId, targetId) {
       const baseFee = round2(Math.max(0, Number(this.config.deployFee || 0.5)));
-      const n = this.serverLiveSync ? (this.serverPlayersTotal || this.players.length) : this.players.length;
-      const topCut = Math.max(1, Number(this.config.topTierCutoff || 10));
-      const botPct = Math.max(0, Math.min(100, Number(this.config.bottomTierPct ?? 50)));
-      const atk = this.players[attackerId];
       const tgt = this.players[targetId];
-      if (n > topCut && botPct > 0 && atk && tgt) {
-        const botStart = Math.round(n * (1 - botPct / 100)) + 1;
-        if (atk.rank >= botStart && tgt.rank <= topCut) {
-          return Math.max(baseFee, round2(Math.max(0, Number(this.config.bottomToTopAttackFee ?? 25))));
-        }
+      if (tgt) {
+        const tRank = Number(tgt.rank || 999999);
+        const t1Rank = Math.max(1, Number(this.config.attackTier1MaxRank || 50));
+        const t2Rank = Math.max(t1Rank, Number(this.config.attackTier2MaxRank || 100));
+        const t3Rank = Math.max(t2Rank, Number(this.config.attackTier3MaxRank || 500));
+        if (tRank <= t1Rank) return Math.max(baseFee, round2(Math.max(0, Number(this.config.attackTier1Fee ?? 100))));
+        if (tRank <= t2Rank) return Math.max(baseFee, round2(Math.max(0, Number(this.config.attackTier2Fee ?? 50))));
+        if (tRank <= t3Rank) return Math.max(baseFee, round2(Math.max(0, Number(this.config.attackTier3Fee ?? 30))));
       }
       return baseFee;
+    }
+
+    getShieldExpiryMin(depth) {
+      const d = Math.abs(Number(depth || 0));
+      const t1Max = Math.max(1, Number(this.config.shieldTier1MaxDepth ?? 100));
+      const t2Max = Math.max(t1Max, Number(this.config.shieldTier2MaxDepth ?? 300));
+      if (d <= t1Max) return Math.max(5, Math.round(Number(this.config.shieldTier1ExpiryMin ?? 60)));
+      if (d <= t2Max) return Math.max(5, Math.round(Number(this.config.shieldTier2ExpiryMin ?? 120)));
+      return Math.max(5, Math.round(Number(this.config.shieldTier3ExpiryMin ?? 180)));
+    }
+
+    shieldRemainingMin(h) {
+      if (!h || !h.spent || this.config.shieldExpiryEnabled === false) return null;
+      if (h.shieldRemainingMin !== undefined && h.shieldRemainingMin !== null) return Math.max(0, Number(h.shieldRemainingMin));
+      if (h.shieldExpiryBar === undefined || h.shieldExpiryBar === null) return null;
+      return Math.max(0, (Number(h.shieldExpiryBar) - Number(this.barIndex || 0)) * 5);
+    }
+
+    _expireShields() {
+      if (this.config.shieldExpiryEnabled === false) return 0;
+      let count = 0;
+      for (let i = 0; i < this.holdings.length; i++) {
+        const h = this.holdings[i];
+        if (!h || !h.spent || h.shieldExpiryBar === undefined || h.shieldExpiryBar === null) continue;
+        if (this.barIndex >= h.shieldExpiryBar) {
+          const oid = h.owner;
+          if (this.ownerIndex && this.ownerIndex[oid]) {
+            const idx = this.ownerIndex[oid].indexOf(h);
+            if (idx >= 0) this.ownerIndex[oid].splice(idx, 1);
+          }
+          h.spent = false;
+          h.expired = true;
+          h.owner = -1;
+          count += 1;
+          if (oid >= 0 && this.players[oid]) {
+            this._recordPlayerEvent(oid, 'war', 'SHIELD EXPIRED', `Shield ${h.name} expired after ${h.shieldExpiryMin || 60}m — slot reopened`);
+          }
+        }
+      }
+      return count;
     }
 
     availableProfitTopUp(playerId = 0) {
@@ -947,6 +1037,42 @@
       if (this.activityPotLog.length > 400) this.activityPotLog.pop();
     }
 
+    getPrizeBreakdown() {
+      if (this.serverLiveSync && this.serverPrizeBreakdown) return this.serverPrizeBreakdown;
+      const board = this.getLeaderboard();
+      const firstPrize = round2(Number(this.pot || 0));
+      const secondPct = Math.max(0, Number(this.config.secondPlacePctOfFirst ?? 10));
+      const thirdPct = Math.max(0, Number(this.config.thirdPlacePctOfSecond ?? 10));
+      const refundPlaces = Math.max(0, Math.round(Number(this.config.refundNextPlacesCount ?? 50)));
+      const secondPrize = round2(firstPrize * (secondPct / 100));
+      const thirdPrize = round2(secondPrize * (thirdPct / 100));
+      const refundSlice = refundPlaces > 0 ? board.slice(3, 3 + refundPlaces) : [];
+      const refundTotal = round2(refundSlice.reduce((s, p) => s + Math.max(0, Number(p.feesPaid || 0)), 0));
+      const houseFees = round2(Number(this.houseFees || 0));
+      const housePayoutsTotal = round2(secondPrize + thirdPrize + refundTotal);
+      const houseNet = round2(houseFees - housePayoutsTotal);
+      const pinfo = (idx, prize) => (board[idx] ? { rank: idx + 1, id: board[idx].id, name: board[idx].name, score: board[idx].score, prize } : null);
+      return {
+        fundingMode: 'house_funded',
+        firstPrize,
+        secondPctOfFirst: secondPct,
+        secondPrize,
+        thirdPctOfSecond: thirdPct,
+        thirdPrize,
+        refundNextPlacesCount: refundPlaces,
+        refundRankStart: refundPlaces > 0 ? 4 : null,
+        refundRankEnd: refundPlaces > 0 ? (3 + refundPlaces) : null,
+        refundEligibleCount: refundSlice.length,
+        refundTotal,
+        houseFees,
+        housePayoutsTotal,
+        houseNet,
+        firstPlayer: pinfo(0, firstPrize),
+        secondPlayer: pinfo(1, secondPrize),
+        thirdPlayer: pinfo(2, thirdPrize)
+      };
+    }
+
     getActivityPotBreakdown() {
       const pct = Math.max(0, Math.min(100, Number(this.config.potFeeSharePct ?? 100)));
       const leader = this.getLeaderInfo();
@@ -958,6 +1084,7 @@
         houseFees: this.houseFees,
         potFeeSharePct: pct,
         houseFeeSharePct: round2(100 - pct),
+        prizeBreakdown: this.getPrizeBreakdown(),
         leaderText: !leader.leaders.length
           ? '—'
           : (leader.tied
@@ -1011,7 +1138,8 @@
             }
           }
         }
-        return [p.id, p.rank, p.score, sh, arm, p.name];
+        const shRem = owned.filter((h) => h.spent).slice(0, this.config.slots || 3).map((h) => this.shieldRemainingMin(h));
+        return [p.id, p.rank, p.score, sh, arm, p.name, shRem];
       });
     }
 
@@ -1220,6 +1348,10 @@
       this._moveOwner(h, targetId);
       h.spent = true;
       h.fromPlayer = attackerId;
+      const expMin = this.getShieldExpiryMin(damage);
+      h.shieldCreatedBar = this.barIndex;
+      h.shieldExpiryMin = expMin;
+      h.shieldExpiryBar = this.barIndex + Math.max(1, Math.round(expMin / 5));
 
       this.recentHits.push({ ts: Date.now(), attacker: attackerId, target: targetId, damage, dna: h.name });
       this._bumpTimeline('hit');
@@ -1444,6 +1576,7 @@
       const inBarWindow = endM > startM ? (nextM >= startM && nextM < endM) : (nextM >= startM || nextM < endM);
 
       this.barIndex += 1;
+      this._expireShields();
 
       // 1. Advance the K (~36-200) unique DNA states once: O(K)
       const bIdx = this.barIndex;
@@ -1464,7 +1597,7 @@
       for (let i = 0; i < holdings.length; i++) {
         const h = holdings[i];
         const d = h.dnaState.lastDelta;
-        if (d !== 0) players[h.owner].movements += d;
+        if (d !== 0 && h.owner >= 0 && players[h.owner]) players[h.owner].movements += d;
       }
 
       // 3. Recompute player scores in tight O(N) loop

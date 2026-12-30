@@ -31,6 +31,8 @@
   let selectedHoldingId = null;
   let inspectedPlayerId = null;
   let ledgerSortBy = 'score';
+  let plCurveVisible = true;
+  const plVisibleSeries = { warsNet: true, totalScore: true, swapNet: true, moves: true };
   let lastPot = 1000;
   let toastTimer = null;
   let nextSyncAtMs = Date.now() + syncClient.cfg.pollIntervalSec * 1000;
@@ -100,6 +102,16 @@
     const leader = engine.getLeaderInfo();
     $('potLeader').textContent = !leader.leaders.length ? 'Leader: —'
       : (leader.tied ? `Tied (${leader.leaders.length})` : `#1 ${leader.leaders[0].name} (${fmt(leader.score)})`);
+    if (engine.getPrizeBreakdown) {
+      const pr = engine.getPrizeBreakdown();
+      if ($('prize2Val')) $('prize2Val').textContent = fmt(pr.secondPrize);
+      if ($('prize3Val')) $('prize3Val').textContent = fmt(pr.thirdPrize);
+      if ($('prizeRefundLbl')) {
+        $('prizeRefundLbl').textContent = pr.refundNextPlacesCount > 0
+          ? `#${pr.refundRankStart}–#${pr.refundRankEnd}: Fee Refund`
+          : 'Fee Refunds: Off';
+      }
+    }
     if (engine.pot > lastPot) {
       $('potPill').classList.remove('bump');
       void $('potPill').offsetWidth;
@@ -122,7 +134,7 @@
       $('walletBadge').textContent = `⚡ ${bal.toFixed(1)}`;
       $('walletBadge').className = bal <= 0 ? 'mini-badge offline' : 'mini-badge ok';
       if ($('perspectiveBadge')) {
-        $('perspectiveBadge').textContent = me === 0 ? '👁 You' : `👁 #${you.rank} ${you.name}`;
+        $('perspectiveBadge').textContent = me === 0 ? '👁 You' : `👁 ${you.name} (You)`;
       }
       if ($('topUpWalletBtn')) {
         $('topUpWalletBtn').hidden = !(avail > 0);
@@ -293,9 +305,12 @@
     const defs = engine.playerHoldings(me).filter((h) => h.spent);
     $('resaleList').innerHTML = defs.length ? defs.map((h) => {
       const bid = engine.shieldPrice(h);
+      const rem = engine.shieldRemainingMin ? engine.shieldRemainingMin(h) : null;
+      const expLbl = rem !== null ? ` · ${rem}m` : '';
+      const fading = rem !== null && rem <= 30;
       return `
-        <div class="resale-row">
-          <div><strong>${escHtml(h.name)}</strong> <span class="tag" style="background:rgba(53,226,150,0.15);color:var(--green)">SHIELD</span><div style="font-size:11px;color:var(--muted)">Bid +${fmt(bid)}</div></div>
+        <div class="resale-row" style="${fading ? 'opacity:0.48' : ''}">
+          <div><strong>${escHtml(h.name)}</strong> <span class="tag" style="background:rgba(53,226,150,0.15);color:var(--green);${fading ? 'opacity:0.5' : ''}">SHIELD${escHtml(expLbl)}</span><div style="font-size:11px;color:var(--muted)">Bid +${fmt(bid)}</div></div>
           <button class="act-btn" data-sell="${Number(h.id)}" type="button">Sell</button>
         </div>
       `;
@@ -327,13 +342,23 @@
       : board.slice(0, 25);
 
     const me = engine.getActivePlayerId();
+    const pr = engine.getPrizeBreakdown ? engine.getPrizeBreakdown() : null;
     $('ledgerList').innerHTML = visible.map((p) => {
       const occ = engine.occupiedSlots(p.id);
       const col = defColor(occ, engine.config.slots);
+      let prizeTag = '';
+      if (pr) {
+        if (p.rank === 1) prizeTag = ` <span class="tag" style="color:var(--amber);background:rgba(255,184,77,0.14)">#1 ${fmt(pr.firstPrize)}</span>`;
+        else if (p.rank === 2) prizeTag = ` <span class="tag" style="color:var(--cyan);background:rgba(78,224,255,0.14)">#2 ${fmt(pr.secondPrize)}</span>`;
+        else if (p.rank === 3) prizeTag = ` <span class="tag" style="color:var(--lime);background:rgba(206,255,73,0.14)">#3 ${fmt(pr.thirdPrize)}</span>`;
+        else if (pr.refundNextPlacesCount > 0 && p.rank >= pr.refundRankStart && p.rank <= pr.refundRankEnd) {
+          prizeTag = ` <span class="tag" style="color:var(--green);background:rgba(53,226,150,0.14)">FEE REFUND</span>`;
+        }
+      }
       return `
         <div class="ledger-card ${p.id === me ? 'mine' : ''}" data-inspect-player="${Number(p.id)}" style="border-left:3px solid ${col}">
           <div class="ledger-top">
-            <div><strong>#${Number(p.rank)} ${escHtml(p.name)}${p.id === me && me !== 0 ? ' (YOU)' : ''}</strong> <span class="tag" style="color:${col};background:rgba(255,255,255,0.06)">${occ}/${engine.config.slots} DEF</span></div>
+            <div><strong>#${Number(p.rank)} ${escHtml(p.name)}${p.id === me && me !== 0 ? ' (YOU)' : ''}</strong> <span class="tag" style="color:${col};background:rgba(255,255,255,0.06)">${occ}/${engine.config.slots} DEF</span>${prizeTag}</div>
             <strong class="${p.score < 0 ? 'down' : 'up'}" style="font-size:14px">${fmt(p.score)}</strong>
           </div>
           <div class="ledger-grid">
@@ -356,6 +381,74 @@
     `).join('');
   }
 
+  function renderPlayerCurves(pid) {
+    const box = $('plCurveBox');
+    const statsEl = $('plCurveStats');
+    if (!box || !engine.getPlayerCurve) return;
+    if ($('plCurveWrap')) $('plCurveWrap').hidden = !plCurveVisible;
+    if ($('plCurveToggleBtn')) $('plCurveToggleBtn').textContent = plCurveVisible ? 'Hide' : 'Show';
+    if (!plCurveVisible) return;
+
+    const c = engine.getPlayerCurve(pid);
+    const seriesMeta = [
+      { key: 'warsNet', color: '#ceff49', dash: '' },
+      { key: 'totalScore', color: '#ffb84d', dash: '4 2' },
+      { key: 'swapNet', color: '#ff5c8a', dash: '' },
+      { key: 'moves', color: '#4ee0ff', dash: '' }
+    ].filter((s) => plVisibleSeries[s.key] && Array.isArray(c[s.key]) && c[s.key].length);
+
+    if (!seriesMeta.length) {
+      if (statsEl) statsEl.textContent = 'Select a series';
+      box.innerHTML = `<div class="panel-hint" style="text-align:center;padding:24px 0">Select at least one series above.</div>`;
+      return;
+    }
+
+    const allVals = [];
+    seriesMeta.forEach((s) => c[s.key].forEach((v) => { if (Number.isFinite(Number(v))) allVals.push(Number(v)); }));
+    const wArr = Array.isArray(c.warsNet) && c.warsNet.length ? c.warsNet : allVals;
+    const peak = Math.max(...wArr);
+    const low = Math.min(...wArr);
+    if (statsEl) statsEl.textContent = `Peak ${fmt(peak)} · Low ${fmt(low)} (${wArr.length} pts)`;
+
+    const W = 330, H = 110, padL = 42, padR = 10, padT = 12, padB = 18;
+    let minV = Math.min(...allVals);
+    let maxV = Math.max(...allVals);
+    if (Math.abs(maxV - minV) < 1) { minV -= 10; maxV += 10; }
+    const padV = (maxV - minV) * 0.08;
+    minV -= padV; maxV += padV;
+    const span = Math.max(1e-6, maxV - minV);
+    const len = Math.max(1, ...seriesMeta.map((s) => c[s.key].length));
+    const xAt = (i) => padL + (len <= 1 ? 0 : (i / (len - 1)) * (W - padL - padR));
+    const yAt = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+    const zeroY = (minV <= 0 && maxV >= 0) ? yAt(0) : null;
+    const lines = seriesMeta.map((s) => {
+      const arr = c[s.key];
+      if (arr.length === 1) {
+        return `<circle cx="${xAt(0).toFixed(1)}" cy="${yAt(arr[0]).toFixed(1)}" r="3" fill="${s.color}"/>`;
+      }
+      const pts = arr.map((v, i) => `${xAt(i).toFixed(1)},${yAt(Number(v)).toFixed(1)}`).join(' ');
+      const lastX = xAt(arr.length - 1).toFixed(1);
+      const lastY = yAt(Number(arr[arr.length - 1])).toFixed(1);
+      return `<polyline fill="none" stroke="${s.color}" stroke-width="1.9" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} points="${pts}"/><circle cx="${lastX}" cy="${lastY}" r="2.6" fill="${s.color}"/>`;
+    }).join('');
+
+    const times = Array.isArray(c.times) ? c.times : [];
+    const t0 = escHtml(times[0] || '00:05');
+    const t1 = escHtml(times[times.length - 1] || engine.currentTimeLabel());
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:110px;display:block" role="img" aria-label="Player performance curves">
+        ${zeroY !== null ? `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 3"/>` : ''}
+        <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" fill="#7d8cb8" font-size="8.5">${Math.round(maxV)}</text>
+        <text x="${padL - 4}" y="${H - padB}" text-anchor="end" fill="#7d8cb8" font-size="8.5">${Math.round(minV)}</text>
+        <text x="${padL}" y="${H - 3}" text-anchor="start" fill="#7d8cb8" font-size="8.5">${t0}</text>
+        <text x="${W - padR}" y="${H - 3}" text-anchor="end" fill="#7d8cb8" font-size="8.5">${t1}</text>
+        ${lines}
+      </svg>
+    `;
+  }
+
   function openPlayerLog(pid) {
     const p = engine.players[pid];
     if (!p) return;
@@ -374,10 +467,14 @@
       <div class="pl-kpi"><span>WARS NET</span><strong>${fmt(p.warsNet)}</strong></div>
       <div class="pl-kpi"><span>SWAP NET</span><strong>${fmtSigned(p.swapNet)}</strong></div>
     `;
+    renderPlayerCurves(pid);
     const holdings = engine.playerHoldings(pid);
-    $('plHoldings').innerHTML = holdings.map((h) => `
-      <span class="pl-hchip"><strong>${escHtml(h.name)}</strong> ${escHtml(h.product)} · Intr ${fmt(engine.currentIntrinsic(h))} ${h.spent ? 'DEF' : ''}</span>
-    `).join('') || `<span class="panel-hint">No visible holdings in snapshot.</span>`;
+    $('plHoldings').innerHTML = holdings.map((h) => {
+      const rem = (h.spent && engine.shieldRemainingMin) ? engine.shieldRemainingMin(h) : null;
+      const defTag = h.spent ? (rem !== null ? `DEF · ${rem}m` : 'DEF') : '';
+      const fading = rem !== null && rem <= 30;
+      return `<span class="pl-hchip" style="${fading ? 'opacity:0.45' : ''}"><strong>${escHtml(h.name)}</strong> ${escHtml(h.product)} · Intr ${fmt(engine.currentIntrinsic(h))} ${escHtml(defTag)}</span>`;
+    }).join('') || `<span class="panel-hint">No visible holdings in snapshot.</span>`;
     $('playerLogDialog').showModal();
   }
 
@@ -426,13 +523,35 @@
 
   function populatePerspectiveSelect() {
     const sel = $('perspectiveSelect');
-    if (!sel || !engine.players) return;
-    const me = engine.getActivePlayerId();
-    const candidates = engine.getLeaderboard().filter((p) => p && (p.id === 0 || engine.playerHoldings(p.id).length > 0));
-    if (engine.players[0] && !candidates.some((p) => p.id === 0)) candidates.unshift(engine.players[0]);
-    sel.innerHTML = candidates.slice(0, 40).map((p) => {
-      const hCount = engine.playerHoldings(p.id).length;
-      const lbl = `#${p.rank} ${p.name} (${fmt(p.score)} · ${hCount} holdings)`;
+    if (!sel) return;
+    const me = Number(syncClient.cfg.playerId ?? engine.activePlayerId ?? 0);
+    const seen = new Set();
+    const candidates = [];
+    const pushItem = (id, rank, name, score, hCount) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      candidates.push({ id, rank, name, score, hCount });
+    };
+    if (engine.players && engine.players[me]) {
+      const p = engine.players[me];
+      pushItem(p.id, p.rank, p.name, p.score, engine.playerHoldings(p.id).length);
+    }
+    (engine.getLeaderboard() || []).forEach((p) => {
+      if (p) pushItem(p.id, p.rank, p.name, p.score, engine.playerHoldings(p.id).length);
+    });
+    if (Array.isArray(engine.serverArenaRoster)) {
+      for (let i = 0; i < engine.serverArenaRoster.length && candidates.length < 300; i++) {
+        const [id, rank, score, , , name] = engine.serverArenaRoster[i];
+        pushItem(Number(id), Number(rank), String(name || `Player ${Number(id) + 1}`), Number(score || 0), engine.playerHoldings(Number(id)).length);
+      }
+    }
+    if (engine.players && engine.players[0]) {
+      const p0 = engine.players[0];
+      pushItem(0, p0.rank, p0.name, p0.score, engine.playerHoldings(0).length);
+    }
+    candidates.sort((a, b) => (a.id === me ? -1 : b.id === me ? 1 : a.rank - b.rank || a.id - b.id));
+    sel.innerHTML = candidates.map((p) => {
+      const lbl = `#${p.rank} ${p.name}${p.id === me && p.id !== 0 ? ' (You)' : ''} (${fmt(p.score)}${p.hCount ? ` · ${p.hCount}h` : ''})`;
       return `<option value="${Number(p.id)}" ${p.id === me ? 'selected' : ''}>${escHtml(lbl)}</option>`;
     }).join('');
     sel.value = String(me);
@@ -556,6 +675,20 @@
   $('playerSearch').addEventListener('input', renderBoardTab);
   $('ledgerSortSelect').addEventListener('change', () => { ledgerSortBy = $('ledgerSortSelect').value || 'score'; renderBoardTab(); });
   $('closePlayerLogBtn').addEventListener('click', () => $('playerLogDialog').close());
+  if ($('plCurveToggleBtn')) {
+    $('plCurveToggleBtn').addEventListener('click', () => {
+      plCurveVisible = !plCurveVisible;
+      if (inspectedPlayerId !== null) renderPlayerCurves(inspectedPlayerId);
+    });
+  }
+  document.querySelectorAll('#plSeriesToggles .series-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.series;
+      plVisibleSeries[k] = !plVisibleSeries[k];
+      btn.classList.toggle('active', plVisibleSeries[k]);
+      if (inspectedPlayerId !== null) renderPlayerCurves(inspectedPlayerId);
+    });
+  });
   document.querySelectorAll('#radarFilters .rf-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.dataset.rf;
@@ -573,6 +706,9 @@
 
   // Expose lightweight hooks for automated E2E verification
   window.__SW_DIST__ = { syncClient, engine, pullStateNow, queueAction, switchPerspective };
+
+  // Restore persisted player perspective immediately before hydrating cached/live state
+  engine.setActivePlayer(Number(syncClient.cfg.playerId || 0));
 
   // Boot: hydrate cached state immediately if offline, then pull latest JSON
   const cached = syncClient.getCachedState();
