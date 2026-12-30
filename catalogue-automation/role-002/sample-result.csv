@@ -1,0 +1,6 @@
+sku,description,uom,category,image,action,erp,web
+P-101,Copper coupling 15mm,EA,Fittings,IMG-101,launch,MATCHED,MATCHED
+P-102,Radiator valve set,SET,Heating,IMG-102,launch,MATCHED,MATCHED
+P-103,Insulated pipe 22mm,M,Pipe,IMG-103,update,MATCHED,MATCHED
+P-104,Drain connector,EA,Fittings,IMG-104,update,MATCHED,MATCHED
+P-105,Legacy pump bracket,EA,Heating,IMG-105,retire,MATCHED,MATCHED

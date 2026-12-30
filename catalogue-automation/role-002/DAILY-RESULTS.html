@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Daily results dashboard</title>
+<meta name="claude:search" content="A daily operations results dashboard for managed automation services. Each line says in plain words what a task produced that day, what was rejected or held, and whether the counts add up. Pick a day, open a line for the evidence, or copy the summary. White page with a large green or pink verdict band.">
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef7f2);--mute:light-dark(#55605a,#a3b5ab);--line:light-dark(#d9dfdb,#23392f);--ok:light-dark(#00754b,#4fd6a0);--band:light-dark(#00754b,#00603e);--bad:light-dark(#b3123f,#ff9db6);--pink:light-dark(#ffd6e0,#5a1730);--wait:light-dark(#8a5200,#ffc46b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+button,select,textarea{font:inherit;color:inherit;border-radius:8px}
+button,select{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header b{font-weight:800}header small{display:block;color:var(--mute);font-size:14px}
+#back{color:inherit;display:flex;min-height:44px;align-items:center}
+.band{background:var(--band);color:#fff}.band.bad{background:var(--pink);color:var(--ink)}
+.band .in{padding-block:clamp(28px,5vw,52px)}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;margin:6px 0 24px;max-width:18ch;text-wrap:balance}
+.band p{margin:0}.figs{display:flex;flex-wrap:wrap;gap:16px 44px}
+.figs b{display:block;font-size:32px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<header><div class="in"><div><b id="proj"></b><small id="meta"></small></div><a id="back">Back to proposal</a></div></header>
+<section class="band" id="band" aria-live="polite"><div class="in"><p id="day"></p><h1 id="verdict"></h1><div class="figs" id="figs"></div></div></section>
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding-block:20px 8px}
+.days button{flex:none;width:76px;min-height:60px;background:none;border:1px solid var(--line);font-size:14px;line-height:1.25;padding:6px}
+.days button[aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
+.days i{display:block;font-style:normal;font-size:13px;color:var(--ok)}.days .bad i{color:var(--bad)}.days .wait i{color:var(--wait)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+h2{font-size:24px;font-weight:800;margin:0}
+.act{background:var(--ink);color:var(--bg);border:0;padding:0 18px;font-weight:700}
+#rows{margin-top:12px;border-top:2px solid var(--ink)}
+#rows details{border-bottom:1px solid var(--line)}
+#rows summary{display:grid;grid-template-columns:5.2ch minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+#rows summary::-webkit-details-marker{display:none}
+.n{font-size:34px;line-height:1;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.say{font-size:18px;line-height:1.35}.say small{display:block;font-size:14px;color:var(--mute)}
+.st{font-weight:700;font-size:15px;color:var(--ok);display:flex;gap:7px;align-items:center}.st svg{width:18px;height:18px;flex:none}
+.st.bad{color:var(--bad)}.st.wait{color:var(--wait)}
+.more{padding:0 0 18px calc(34px*2.9 + 18px);font-size:15px}
+.more p{margin:0 0 8px;max-width:68ch}.more ul{margin:0;padding:0;list-style:none}
+.more li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 16px}
+.more li b{min-width:9ch}.more li span:last-child{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin:16px 0 36px}
+@media(max-width:600px){#rows summary{grid-template-columns:auto minmax(0,1fr)}.n{text-align:left;min-width:2.2ch}.st{grid-column:2}.more{padding-left:0}}
+</style>
+<main class="in">
+<nav class="days" id="days" aria-label="Recent runs"></nav>
+<div class="bar"><h2>What was done</h2><button class="act" id="copy">Copy summary</button></div>
+<div id="rows"></div>
+<p class="note" id="note"></p>
+</main>
+<script src="daily-results-data.js"></script><script src="daily-results-core.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=DailyResults,{D,runs,state,sum,verdict,extra,nice,num,esc}=R;let at=runs.length-1;
+const icon={ok:'<path d="M4 10l4 4 8-9"/>',wait:'<path d="M10 4v7M10 15v1"/>',bad:'<path d="M5 5l10 10M15 5L5 15"/>'};
+function draw(){
+ const r=runs[at],s=sum(r),late=R.late&&at==runs.length-1;
+ $('proj').textContent=D.project;$('meta').textContent=(D.live?'':'Example for ')+D.client;
+ $('day').textContent=nice(r.date)+(r.finished?', finished '+r.finished:'');
+ $('verdict').textContent=late?'No run received since '+nice(r.date,{day:'numeric',month:'long'}):verdict(s);
+ $('band').className='band'+(s.bad||late?' bad':'');
+ $('figs').innerHTML=[[s.ok+'/'+s.n,'tasks completed'],[s.rej,'rejected'],[s.wait,'waiting for a decision']].map(f=>`<p><b>${f[0]}</b>${f[1]}</p>`).join('');
+ $('days').innerHTML=runs.map((x,i)=>{const q=sum(x),c=q.bad?'bad':q.wait?'wait':'ok';return`<button data-i="${i}" class="${c}" aria-pressed="${i==at}">${esc(nice(x.date,{weekday:'short'}))}<br>${esc(nice(x.date,{day:'numeric',month:'short'}))}<i>${q.bad?q.bad+' to fix':q.wait?q.wait+' waiting':'All done'}</i></button>`}).join('');
+ $('rows').innerHTML=r.lines.map(l=>{const t=state(l),e=extra(l);return`<details${t.c=='ok'?'':' open'}><summary><span class="n">${num(l.done)?l.done.toLocaleString('en-GB'):'–'}</span><span class="say">${esc(l.says)}<small>${esc(l.task)}${e?': '+esc(e):''}</small></span><span class="st ${t.c}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">${icon[t.c]}</svg>${esc(t.t)}</span></summary><div class="more">${t.s?`<p><b>${esc(t.s)}</b></p>`:''}<p>${t.c=='bad'?'Expected check':'How it was checked'}: ${esc(l.check||'no check supplied')}</p>${num(l.received)?`<p>${l.received.toLocaleString('en-GB')} in = ${(l.done||0).toLocaleString('en-GB')} done + ${l.rejected||0} rejected + ${l.waiting||0} waiting${t.c=='bad'?' + '+(l.received-l.done-(l.rejected||0)-(l.waiting||0))+' unaccounted for':''}</p>`:''}<ul>${(l.items||[]).map(i=>`<li><b>${esc(i.ref)}</b><span>${esc(i.reason)}</span><span>${esc(i.owner)}</span></li>`).join('')}</ul></div></details>`}).join('');
+ $('note').textContent=D.live?'':'Sample data, not '+D.client+' records. No live process is connected yet.';
+}
+const text=()=>{const r=runs[at],s=sum(r);return[`${D.project}, ${nice(r.date)}`,verdict(s),'',...r.lines.map(l=>{const t=state(l),e=extra(l);return t.c=='bad'?`PROBLEM: ${l.task}, ${t.t.toLowerCase()}`:`${l.done} ${l.says}${e?', '+e:''}`}),...(s.rej+s.wait?['','Rejected or waiting:',...r.lines.flatMap(l=>(l.items||[]).map(i=>`${i.ref}: ${i.reason} (${i.owner})`))]:[]),...(D.live?[]:['','Sample data'])].join('\n')};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('days').scrollLeft;at=+b.dataset.i;draw();$('days').scrollLeft=x;$('days').children[at].focus()}};
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text())}catch{ok=false}$('copy').textContent=ok?'Copied':'Copy was blocked';setTimeout(()=>$('copy').textContent='Copy summary',1800)};
+document.title=D.client+' daily results';$('back').href=D.proposal+'#daily-results';draw();$('days').scrollLeft=9999;
+}</script>
+</body></html>

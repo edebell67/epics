@@ -1,0 +1,7 @@
+"key","sku","variant","channel","price","stock","visibility","media","copy","promo","status"
+"ACC-01|Slate|Retail demo|v1","ACC-01","Slate","Retail demo","12","9","AVAILABLE","image-a","ACC-01 — Slate finish; 20 g.","Approved fixture","RECONCILED"
+"ACC-01|Slate|Trade demo|v1","ACC-01","Slate","Trade demo","12","9","AVAILABLE","image-a","ACC-01 — Slate finish; 20 g.","None","RECONCILED"
+"ACC-02|Amber|Retail demo|v1","ACC-02","Amber","Retail demo","16","4","AVAILABLE","image-b","ACC-02 — Amber finish; 30 g.","None","RECONCILED"
+"ACC-02|Amber|Trade demo|v1","ACC-02","Amber","Trade demo","16","4","AVAILABLE","image-b","ACC-02 — Amber finish; 30 g.","None","RECONCILED"
+"ACC-03|Mint|Retail demo|v1","ACC-03","Mint","Retail demo","22","0","OUT OF STOCK","image-c","ACC-03 — Mint finish; 45 g.","None","RECONCILED"
+"ACC-03|Mint|Trade demo|v1","ACC-03","Mint","Trade demo","22","0","OUT OF STOCK","image-c","ACC-03 — Mint finish; 45 g.","None","RECONCILED"

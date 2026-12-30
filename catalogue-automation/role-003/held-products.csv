@@ -1,0 +1,4 @@
+"id","sku","variant","price","basePrice","stock","media","facts","promo","status","reason","copy"
+"R4","ACC-01","Slate","12","12","9","image-a","Slate finish; 20 g","true","HELD","Duplicate variant",""
+"R5","ACC-05","Blue","10","10","7","","Blue finish; 15 g","false","HELD","Missing media",""
+"R6","ACC-06","Ivory","19","15","5","image-f","Ivory finish; 25 g","false","HELD","Price mismatch",""
