@@ -751,7 +751,8 @@
       if (me === 0) return this.offers || [];
       const yours = this.playerHoldings(me).filter((h) => h && !h.spent);
       if (!yours.length) return [];
-      const allH = this.holdings.filter((h) => h && !h.spent && h.owner !== me);
+      const hasOpenSlot = this.openSlots(me) > 0;
+      const allH = this.holdings.filter((h) => h && !h.expired && h.owner >= 0 && h.owner !== me && (!h.spent || hasOpenSlot));
       const thresh = Number(this.config.swapTriggerThreshold || 100);
       const out = [];
       for (let i = 0; i < yours.length && out.length < 6; i++) {
@@ -760,9 +761,12 @@
         for (let j = 0; j < allH.length && out.length < 6; j++) {
           const get = allH[j];
           if (get.dna === give.dna || this.ownsDna(me, get.dna)) continue;
+          const isShield = Boolean(get.spent);
           const tDelta = this.deltaFromOpen(get);
-          if (Math.abs(tDelta) < thresh) continue;
-          const cashDelta = round2(Math.max(0, Math.abs(tDelta) - Math.abs(gDelta)));
+          if (!isShield && Math.abs(tDelta) < thresh) continue;
+          const cashDelta = isShield
+            ? round2(this.shieldPrice(get) - Math.max(0, Math.abs(gDelta)))
+            : round2(Math.max(0, Math.abs(tDelta) - Math.abs(gDelta)));
           const cp = this.players[get.owner];
           out.push({
             id: `persp_${me}_${give.id}_${get.id}`,
@@ -773,6 +777,8 @@
             getId: get.id,
             getName: get.name,
             getProduct: get.product,
+            isShieldSwap: isShield,
+            shieldRemainingMin: isShield ? this.shieldRemainingMin(get) : null,
             triggerDelta: tDelta,
             cashDelta,
             fee: round2(this.config.swapFee + this.config.acquireFee),

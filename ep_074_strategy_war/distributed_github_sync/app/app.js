@@ -280,10 +280,13 @@
     const activeOffers = engine.getOffersForPlayer ? engine.getOffersForPlayer(me) : engine.offers;
     $('offerList').innerHTML = activeOffers.length ? activeOffers.map((o) => {
       const cashLine = o.cashDelta === 0 ? 'Even swap' : (o.cashDelta > 0 ? `Pay ${fmt(o.cashDelta)}` : `Receive +${fmt(Math.abs(o.cashDelta))}`);
+      const rem = o.isShieldSwap && o.shieldRemainingMin !== undefined && o.shieldRemainingMin !== null ? Number(o.shieldRemainingMin) : null;
+      const fading = rem !== null && rem <= 30;
+      const shieldTag = o.isShieldSwap ? ` <span class="tag" style="background:rgba(53,226,150,0.15);color:var(--green);${fading ? 'opacity:0.45' : ''}">SHIELD${rem !== null ? ` · ${rem}m` : ''}</span>` : '';
       return `
         <div class="offer-row">
           <div>
-            <strong>Give ${escHtml(o.giveName)} → ${escHtml(o.getName)}</strong>
+            <strong>Give ${escHtml(o.giveName)} → ${escHtml(o.getName)}</strong>${shieldTag}
             <div style="font-size:11px;color:var(--muted)">${escHtml(o.counterpartyName)} · ${escHtml(o.getProduct)} · ${escHtml(cashLine)}</div>
           </div>
           <button class="act-btn" data-offer="${escHtml(o.id)}" type="button">Swap</button>
