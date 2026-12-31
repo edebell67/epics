@@ -212,6 +212,9 @@
       this.serverClimbers = Number(snap.climbers || 0);
       this.serverFallers = Number(snap.fallers || 0);
       this.serverArenaRoster = Array.isArray(snap.arenaRoster) ? snap.arenaRoster : null;
+      this.serverDnaIndex = Array.isArray(snap.dnaIndex) ? snap.dnaIndex : [];
+      this.serverRosterHoldings = Array.isArray(snap.rosterHoldings) ? snap.rosterHoldings : [];
+      this._hydratedHoldingOwners = new Set();
       this.serverEvents = Array.isArray(snap.events) ? snap.events : [];
 
       // Build DNA lookup & holding index matching existing renderers
@@ -569,7 +572,60 @@
     }
 
     playerHoldings(playerId) {
+      if (this.serverLiveSync && this.serverRosterHoldings && this.serverRosterHoldings.length) {
+        if ((!this.ownerIndex || !this.ownerIndex[playerId] || !this.ownerIndex[playerId].length) && (!this._hydratedHoldingOwners || !this._hydratedHoldingOwners.has(playerId))) {
+          this._hydrateHoldingsFromRoster(playerId);
+        }
+      }
       return (this.ownerIndex && this.ownerIndex[playerId]) ? this.ownerIndex[playerId] : [];
+    }
+
+    _hydrateHoldingsFromRoster(pid) {
+      if (!this._hydratedHoldingOwners) this._hydratedHoldingOwners = new Set();
+      this._hydratedHoldingOwners.add(pid);
+      if (!Array.isArray(this.serverRosterHoldings) || !this.serverRosterHoldings.length) return;
+      if (!Array.isArray(this.serverDnaIndex) || !this.serverDnaIndex.length) return;
+      if (!this.ownerIndex) this.ownerIndex = [];
+      if (!this.ownerIndex[pid]) this.ownerIndex[pid] = [];
+      if (this.ownerIndex[pid].length > 0) return;
+      for (let i = 0; i < this.serverRosterHoldings.length; i++) {
+        const row = this.serverRosterHoldings[i];
+        if (!Array.isArray(row) || Number(row[1]) !== pid) continue;
+        const hid = Number(row[0]);
+        const dRow = this.serverDnaIndex[Number(row[2])];
+        if (!dRow) continue;
+        const [dna, name, product, openIntr, curIntr] = dRow;
+        const spent = Boolean(row[3]);
+        const shRem = row.length >= 5 && row[4] !== null && row[4] !== undefined ? Number(row[4]) : null;
+        const ds = {
+          dna: String(dna),
+          name: String(name || dna),
+          strategyName: String(name || dna),
+          product: String(product || 'multi'),
+          openingIntrinsic: Number(openIntr ?? 100),
+          intrinsicHistory: [Number(openIntr ?? 100), Number(curIntr ?? 100)],
+          exchangeHistory: [Number(curIntr ?? 100)],
+          exchangeSpentHistory: [Number(curIntr ?? 100)],
+          lastDelta: 0
+        };
+        const fullH = {
+          id: hid,
+          dna: ds.dna,
+          name: ds.name,
+          strategyName: ds.strategyName,
+          product: ds.product,
+          owner: pid,
+          spent,
+          expired: false,
+          shieldRemainingMin: shRem,
+          openingIntrinsic: ds.openingIntrinsic,
+          dnaState: ds,
+          intrinsicHistory: ds.intrinsicHistory,
+          exchangeHistory: ds.exchangeHistory
+        };
+        this.holdings[hid] = fullH;
+        this.ownerIndex[pid].push(fullH);
+      }
     }
 
     recentMove(h) {
@@ -580,6 +636,9 @@
 
     occupiedSlots(playerId) {
       const list = this.playerHoldings(playerId);
+      if (!list.length && this.players && this.players[playerId] && this.players[playerId].fromRosterStub) {
+        return Math.min(this.config.slots, Number(this.players[playerId].rosterShields || 0));
+      }
       let count = 0;
       for (let i = 0; i < list.length; i++) if (this.isDefenceEligible(list[i])) count++;
       return Math.min(this.config.slots, count);
@@ -697,18 +756,20 @@
       return { ok: true, price, holding: h, tx, text: msg };
     }
 
-    _ensureActivePlayerHydrated() {
-      const pid = Number(this.activePlayerId ?? 0);
-      if (!Number.isFinite(pid) || pid < 0) return;
-      if (this.players && this.players[pid]) return;
-      if (!Array.isArray(this.serverArenaRoster)) return;
-      const row = this.serverArenaRoster.find((r) => Array.isArray(r) && Number(r[0]) === pid);
-      if (!row) return;
+    // 2026-12-30: Unified roster stub hydrator for active player perspective & full 1,000-player search.
+    ensurePlayerFromRoster(pid) {
+      const targetId = Number(pid);
+      if (!Number.isFinite(targetId) || targetId < 0) return null;
+      if (this.players && this.players[targetId]) return this.players[targetId];
+      if (!Array.isArray(this.serverArenaRoster)) return null;
+      const row = this.serverArenaRoster.find((r) => Array.isArray(r) && Number(r[0]) === targetId);
+      if (!row) return null;
       const [id, rank, score, sh, arm, name] = row;
       const stub = {
         id: Number(id),
         name: String(name || `Player ${Number(id) + 1}`),
         rank: Number(rank || 1),
+        rankDelta: 0,
         score: Number(score || 0),
         warsNet: Number(score || 0),
         swapNet: 0,
@@ -717,15 +778,24 @@
         hitDamage: 0,
         attacksUsed: 0,
         feesPaid: 0,
+        warFees: 0,
+        swapFees: 0,
         activityBalance: Number(this.config.startingActivityBudget ?? 50),
         rosterShields: Number(sh || 0),
         rosterArm: Number(arm || 0),
         fromRosterStub: true
       };
+      if (!this.players) this.players = [];
       this.players[stub.id] = stub;
       if (!this.ownerIndex) this.ownerIndex = [];
       if (!this.ownerIndex[stub.id]) this.ownerIndex[stub.id] = [];
-      if (this._sortedBoard && !this._sortedBoard.some((p) => p.id === stub.id)) {
+      return stub;
+    }
+
+    _ensureActivePlayerHydrated() {
+      const pid = Number(this.activePlayerId ?? 0);
+      const stub = this.ensurePlayerFromRoster(pid);
+      if (stub && this._sortedBoard && !this._sortedBoard.some((p) => p.id === stub.id)) {
         this._sortedBoard.push(stub);
       }
     }
@@ -746,47 +816,143 @@
       return this.activePlayerId;
     }
 
-    getOffersForPlayer(playerId = null) {
+    getOffersForPlayer(playerId = null, limit = 6) {
       const me = playerId !== null && playerId !== undefined ? Number(playerId) : this.getActivePlayerId();
-      if (me === 0) return this.offers || [];
-      const yours = this.playerHoldings(me).filter((h) => h && !h.spent);
-      if (!yours.length) return [];
+      if (me === 0 && Array.isArray(this.offers) && this.offers.length) return this.offers;
+      const owned = this.playerHoldings(me);
+      const unspent = owned.filter((h) => h && !h.spent && !h.expired);
+      if (!unspent.length) return [];
+
+      const p = this.players[me];
+      const maxAtk = Number(this.config.attacks || 3);
+      const hasAtkLeft = !p || (Number(p.attacksUsed || 0) < maxAtk);
       const hasOpenSlot = this.openSlots(me) > 0;
-      const allH = this.holdings.filter((h) => h && !h.expired && h.owner >= 0 && h.owner !== me && (!h.spent || hasOpenSlot));
+      const minAtk = Number(this.config.minAttack || 50);
       const thresh = Number(this.config.swapTriggerThreshold || 100);
-      const out = [];
-      for (let i = 0; i < yours.length && out.length < 6; i++) {
-        const give = yours[i];
-        const gDelta = this.deltaFromOpen(give);
-        for (let j = 0; j < allH.length && out.length < 6; j++) {
-          const get = allH[j];
-          if (get.dna === give.dna || this.ownsDna(me, get.dna)) continue;
-          const isShield = Boolean(get.spent);
-          const tDelta = this.deltaFromOpen(get);
-          if (!isShield && Math.abs(tDelta) < thresh) continue;
-          const cashDelta = isShield
-            ? round2(this.shieldPrice(get) - Math.max(0, Math.abs(gDelta)))
-            : round2(Math.max(0, Math.abs(tDelta) - Math.abs(gDelta)));
-          const cp = this.players[get.owner];
-          out.push({
-            id: `persp_${me}_${give.id}_${get.id}`,
-            counterpartyId: get.owner,
-            counterpartyName: cp ? cp.name : `Player ${get.owner}`,
-            giveId: give.id,
-            giveName: give.name,
-            getId: get.id,
-            getName: get.name,
-            getProduct: get.product,
-            isShieldSwap: isShield,
-            shieldRemainingMin: isShield ? this.shieldRemainingMin(get) : null,
-            triggerDelta: tDelta,
-            cashDelta,
-            fee: round2(this.config.swapFee + this.config.acquireFee),
-            feeYou: round2(this.config.swapFee + this.config.acquireFee)
-          });
+      const fee = round2(Number(this.config.swapFee || 0.1) + Number(this.config.acquireFee || 0.25));
+
+      const utilOf = (delta, spent) => (!spent && delta <= -minAtk) ? round2(Math.abs(delta)) : round2(Math.max(0, delta));
+      const sortedUnspent = [...unspent].sort((a, b) => (utilOf(this.deltaFromOpen(a), false) - utilOf(this.deltaFromOpen(b), false)) || (Math.abs(this.deltaFromOpen(a)) - Math.abs(this.deltaFromOpen(b))));
+      const weakestGive = sortedUnspent[0];
+      const strongestGive = sortedUnspent[sortedUnspent.length - 1];
+      const weakDelta = this.deltaFromOpen(weakestGive);
+      const weakUtil = utilOf(weakDelta, false);
+      const strongDelta = this.deltaFromOpen(strongestGive);
+      const strongUtil = utilOf(strongDelta, false);
+      const strongActive = Math.abs(strongDelta) > thresh;
+      const myDnas = new Set(owned.map((h) => h.dna));
+
+      const rosterMap = new Map();
+      if (Array.isArray(this.serverArenaRoster)) {
+        for (let i = 0; i < this.serverArenaRoster.length; i++) {
+          const r = this.serverArenaRoster[i];
+          if (Array.isArray(r)) rosterMap.set(Number(r[0]), String(r[5] || `Player ${Number(r[0]) + 1}`));
         }
       }
-      return out;
+
+      const upgrades = [];
+      const cashouts = [];
+      const shields = [];
+
+      const mkOffer = (giveH, getId, getOwner, getName, getProduct, tDelta, category, tag, reason, cashDelta, remMin = null) => ({
+        id: `persp_${me}_${giveH.id}_${getId}`,
+        playerId: me,
+        counterpartyId: getOwner,
+        counterpartyName: (this.players[getOwner] && this.players[getOwner].name) || rosterMap.get(getOwner) || `Player ${getOwner + 1}`,
+        giveId: giveH.id,
+        giveName: giveH.name,
+        getId,
+        getName,
+        getProduct,
+        isShieldSwap: category === 'shield_barter',
+        shieldRemainingMin: remMin,
+        triggerDelta: tDelta,
+        cashDelta,
+        fee,
+        feeYou: fee,
+        category,
+        favourTag: tag,
+        favourReason: reason
+      });
+
+      const considerCandidate = (getId, getOwner, dna, getName, getProduct, spent, tDelta, remMin) => {
+        if (getOwner < 0 || getOwner === me || myDnas.has(dna)) return;
+        if (spent) {
+          if (!hasOpenSlot) return;
+          const price = round2(Math.max(1, Math.max(Number(this.config.minDefence || 50), Math.abs(tDelta)) * (Number(this.config.bidPct || 100) / 100)));
+          const cashDelta = round2(price - weakUtil);
+          const freshBonus = (remMin === null || remMin > 30) ? 200 : 0;
+          const remBonus = remMin !== null ? remMin * 0.5 : 60;
+          const score = freshBonus + remBonus - cashDelta * 0.5;
+          const reason = remMin !== null ? `${remMin}m shield` : 'Active shield';
+          shields.push([score, mkOffer(weakestGive, getId, getOwner, getName, getProduct, tDelta, 'shield_barter', 'SHIELD', reason, cashDelta, remMin)]);
+          return;
+        }
+        const tUtil = utilOf(tDelta, false);
+        const tActive = Math.abs(tDelta) > thresh;
+        if (hasAtkLeft && tActive && tDelta <= -minAtk && Math.abs(tDelta) > Math.abs(weakDelta) && tUtil > weakUtil) {
+          const gain = Math.abs(tDelta) - Math.abs(weakDelta);
+          const cashDelta = round2(tUtil - weakUtil);
+          const score = gain * 0.6 + (gain / Math.max(1, Math.abs(cashDelta))) * 120;
+          upgrades.push([score, mkOffer(weakestGive, getId, getOwner, getName, getProduct, tDelta, 'weapon_upgrade', 'WEAPON UPGRADE', `+${Math.round(gain)} strike`, cashDelta)]);
+        }
+        if (strongActive) {
+          const cashDelta = round2(tUtil - strongUtil);
+          if (cashDelta < -fee) {
+            const netCash = Math.abs(cashDelta) - fee;
+            const score = netCash * (hasAtkLeft ? 1.0 : 1.6);
+            cashouts.push([score, mkOffer(strongestGive, getId, getOwner, getName, getProduct, strongDelta, 'cash_out', 'CASH OUT', `Receive +${Math.round(netCash)} net`, cashDelta)]);
+          }
+        }
+      };
+
+      if (Array.isArray(this.serverRosterHoldings) && this.serverRosterHoldings.length && Array.isArray(this.serverDnaIndex) && this.serverDnaIndex.length) {
+        for (let i = 0; i < this.serverRosterHoldings.length; i++) {
+          const row = this.serverRosterHoldings[i];
+          if (!Array.isArray(row) || row.length < 4) continue;
+          const dRow = this.serverDnaIndex[Number(row[2])];
+          if (!dRow) continue;
+          const shRem = row.length >= 5 && row[4] !== null && row[4] !== undefined ? Number(row[4]) : null;
+          considerCandidate(Number(row[0]), Number(row[1]), String(dRow[0]), String(dRow[1]), String(dRow[2]), Boolean(row[3]), Number(dRow[5] || 0), shRem);
+        }
+      } else {
+        for (let i = 0; i < this.holdings.length; i++) {
+          const h = this.holdings[i];
+          if (!h || h.expired) continue;
+          considerCandidate(h.id, h.owner, h.dna, h.name, h.product, Boolean(h.spent), this.deltaFromOpen(h), h.spent ? this.shieldRemainingMin(h) : null);
+        }
+      }
+
+      upgrades.sort((a, b) => b[0] - a[0]);
+      cashouts.sort((a, b) => b[0] - a[0]);
+      shields.sort((a, b) => b[0] - a[0]);
+
+      const picked = [];
+      const usedGet = new Set();
+      const take = (bucket, maxTake) => {
+        let taken = 0;
+        for (let i = 0; i < bucket.length && picked.length < limit && taken < maxTake; i++) {
+          const off = bucket[i][1];
+          if (usedGet.has(off.getId)) continue;
+          usedGet.add(off.getId);
+          picked.push(off);
+          taken++;
+        }
+      };
+
+      if (!hasAtkLeft) {
+        take(cashouts, 3);
+        take(shields, 2);
+      } else {
+        take(upgrades, 3);
+        take(shields, 2);
+        take(cashouts, 2);
+      }
+      if (picked.length < limit) {
+        const rest = [...upgrades, ...cashouts, ...shields].sort((a, b) => b[0] - a[0]);
+        take(rest, limit - picked.length);
+      }
+      return picked;
     }
 
     getTacticalOptions(aimedTargetId = null) {
@@ -1121,6 +1287,47 @@
     }
 
     getLeaderboard() { return this._sortedBoard || this.players; }
+
+    searchPlayers(query, limit = 40, baseBoard = null) {
+      const q = String(query || '').trim().toLowerCase();
+      const board = Array.isArray(baseBoard) ? baseBoard : this.getLeaderboard();
+      if (!q) return board.slice(0, limit);
+      const rawRank = q.startsWith('#') ? q.slice(1).trim() : q;
+      const rankNum = rawRank !== '' && /^\d+$/.test(rawRank) ? Number(rawRank) : NaN;
+      const results = [];
+      const seen = new Set();
+
+      for (let i = 0; i < board.length; i++) {
+        const p = board[i];
+        if (!p || seen.has(p.id)) continue;
+        const nameLower = String(p.name || '').toLowerCase();
+        if (nameLower.includes(q) || (Number.isFinite(rankNum) && Number(p.rank) === rankNum)) {
+          seen.add(p.id);
+          results.push(p);
+        }
+      }
+
+      if (Array.isArray(this.serverArenaRoster)) {
+        for (let i = 0; i < this.serverArenaRoster.length; i++) {
+          const row = this.serverArenaRoster[i];
+          if (!Array.isArray(row)) continue;
+          const id = Number(row[0]);
+          if (!Number.isFinite(id) || seen.has(id)) continue;
+          const rank = Number(row[1] || 0);
+          const nameStr = String(row[5] || `Player ${id + 1}`);
+          if (nameStr.toLowerCase().includes(q) || (Number.isFinite(rankNum) && rank === rankNum)) {
+            const p = this.ensurePlayerFromRoster(id);
+            if (p) {
+              seen.add(id);
+              results.push(p);
+            }
+          }
+        }
+      }
+
+      results.sort((a, b) => (Number(a.rank || 0) - Number(b.rank || 0)) || (Number(a.id || 0) - Number(b.id || 0)));
+      return results.slice(0, limit);
+    }
 
     getArenaRoster(maxCount = 1000) {
       if (this.serverLiveSync && this.serverArenaRoster && this.serverArenaRoster.length) {

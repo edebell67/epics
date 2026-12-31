@@ -171,9 +171,11 @@
           return queueAction('sell_defence', { holdingId: hid }, price);
         },
         onSwap: (offerId) => {
-          const activeOffers = engine.getOffersForPlayer ? engine.getOffersForPlayer() : engine.offers;
+          const me = engine.getActivePlayerId();
+          const activeOffers = engine.getOffersForPlayer ? engine.getOffersForPlayer(me) : engine.offers;
           const off = activeOffers.find((o) => o.id === offerId);
-          return queueAction('swap', { offerId }, off ? off.cashDelta : null);
+          const payload = off ? { offerId, playerId: me, giveHoldingId: off.giveId, getHoldingId: off.getId } : { offerId };
+          return queueAction('swap', payload, off ? off.cashDelta : null);
         }
       });
       window.RadarViews.renderSwapMarketScatter($('swapMarketSvg'), $('swapMarketSub'), engine, { compact: true });
@@ -282,12 +284,19 @@
       const cashLine = o.cashDelta === 0 ? 'Even swap' : (o.cashDelta > 0 ? `Pay ${fmt(o.cashDelta)}` : `Receive +${fmt(Math.abs(o.cashDelta))}`);
       const rem = o.isShieldSwap && o.shieldRemainingMin !== undefined && o.shieldRemainingMin !== null ? Number(o.shieldRemainingMin) : null;
       const fading = rem !== null && rem <= 30;
-      const shieldTag = o.isShieldSwap ? ` <span class="tag" style="background:rgba(53,226,150,0.15);color:var(--green);${fading ? 'opacity:0.45' : ''}">SHIELD${rem !== null ? ` · ${rem}m` : ''}</span>` : '';
+      const shieldTag = o.isShieldSwap
+        ? ` <span class="tag" style="background:rgba(53,226,150,0.15);color:var(--green);${fading ? 'opacity:0.45' : ''}">SHIELD${rem !== null ? ` · ${rem}m` : ''}</span>`
+        : (o.category === 'cash_out'
+            ? ` <span class="tag" style="background:rgba(206,255,73,0.14);color:var(--lime)">CASH OUT</span>`
+            : (o.category === 'weapon_upgrade'
+                ? ` <span class="tag" style="background:rgba(78,224,255,0.16);color:#4ee0ff">WEAPON UPGRADE</span>`
+                : ''));
+      const reasonLine = o.favourReason ? ` · ${escHtml(o.favourReason)}` : '';
       return `
         <div class="offer-row">
           <div>
             <strong>Give ${escHtml(o.giveName)} → ${escHtml(o.getName)}</strong>${shieldTag}
-            <div style="font-size:11px;color:var(--muted)">${escHtml(o.counterpartyName)} · ${escHtml(o.getProduct)} · ${escHtml(cashLine)}</div>
+            <div style="font-size:11px;color:var(--muted)">${escHtml(o.counterpartyName)} · ${escHtml(o.getProduct)} · ${escHtml(cashLine)}${reasonLine}</div>
           </div>
           <button class="act-btn" data-offer="${escHtml(o.id)}" type="button">Swap</button>
         </div>
@@ -296,7 +305,8 @@
     $('offerList').querySelectorAll('button[data-offer]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const off = activeOffers.find((o) => o.id === btn.dataset.offer);
-        queueAction('swap', { offerId: btn.dataset.offer }, off ? off.cashDelta : null);
+        const payload = off ? { offerId: btn.dataset.offer, playerId: me, giveHoldingId: off.giveId, getHoldingId: off.getId } : { offerId: btn.dataset.offer };
+        queueAction('swap', payload, off ? off.cashDelta : null);
       });
     });
 
@@ -340,8 +350,11 @@
     $('standingsTitle').textContent = `${totalN}-Player Ledger`;
     const board = sortBoardLocal(engine.getLeaderboard(), ledgerSortBy);
     const q = ($('playerSearch') ? $('playerSearch').value.trim().toLowerCase() : '');
+    // 2026-12-30: Search full 1,000-player roster (not just Top 40 snap.players).
     const visible = q
-      ? board.filter((p) => p.name.toLowerCase().includes(q) || String(p.rank) === q.replace(/^#/, '')).slice(0, 35)
+      ? (engine.searchPlayers
+          ? engine.searchPlayers(q, 35, board)
+          : board.filter((p) => p.name.toLowerCase().includes(q) || String(p.rank) === q.replace(/^#/, '')).slice(0, 35))
       : board.slice(0, 25);
 
     const me = engine.getActivePlayerId();
@@ -453,6 +466,9 @@
   }
 
   function openPlayerLog(pid) {
+    if (!engine.players[pid] && engine.ensurePlayerFromRoster) {
+      engine.ensurePlayerFromRoster(pid);
+    }
     const p = engine.players[pid];
     if (!p) return;
     inspectedPlayerId = pid;
