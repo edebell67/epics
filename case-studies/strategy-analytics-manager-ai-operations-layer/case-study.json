@@ -1,0 +1,262 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "AI Operations Layer",
+    "what": "Self-service data and embedded AI that run the fintech's onboarding, support and compliance work across jurisdictions",
+    "journey": [
+      "Data from product, payments and support lands in one governed warehouse",
+      "Teams answer their own questions with self-service analytics",
+      "AI drafts onboarding checks and support replies for staff approval",
+      "Compliance rules are applied per jurisdiction",
+      "Leaders see adoption and impact weekly"
+    ],
+    "success": "Onboarding time down 60%; 70% of data questions answered without the data team"
+  },
+  "generated": "2026-12-31T09:57:24.746Z",
+  "slug": "strategy-analytics-manager-ai-operations-layer",
+  "title": "Business customers wait nine days to be onboarded because every check is manual",
+  "role": {
+    "title": "Strategy Analytics Manager - Approvals",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Analyse approval data and strategy performance."
+      },
+      {
+        "line": 5,
+        "text": "Recommend changes to approval rules."
+      },
+      {
+        "line": 6,
+        "text": "Work with risk and product teams."
+      },
+      {
+        "line": 7,
+        "text": "Track impact."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A lender using analytics to improve credit approval strategy."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "fintech",
+    "client": "A fast-growing international fintech",
+    "sector": "Financial services",
+    "problem": [
+      "Business customers wait nine days to be onboarded because every check is manual"
+    ],
+    "outcomes": [
+      [
+        "Time to onboard",
+        "9 days",
+        "2 days"
+      ],
+      [
+        "Applications needing follow-up",
+        "60%",
+        "25%"
+      ],
+      [
+        "Analyst hours per case",
+        "3",
+        "0.8"
+      ],
+      [
+        "Abandoned applications",
+        "22%",
+        "9%"
+      ]
+    ],
+    "process": "business customer onboarding"
+  },
+  "company": null,
+  "kase": {
+    "fit": {},
+    "process": "business customer onboarding",
+    "headline": "Business customers wait nine days to be onboarded because every check is manual",
+    "situation": "The fintech is expanding into new jurisdictions. Each business application is checked by hand against different rules, and the data team is a bottleneck for every question.",
+    "current": [
+      [
+        "Application submitted",
+        "Documents in different formats"
+      ],
+      [
+        "KYB checks",
+        "Analyst checks registries by hand"
+      ],
+      [
+        "Risk review",
+        "Rules differ per country"
+      ],
+      [
+        "Questions to customer",
+        "Back-and-forth by email"
+      ],
+      [
+        "Account opened",
+        "Nine days on average"
+      ]
+    ],
+    "role": [
+      [
+        "Document reading",
+        "Extracts company, owner and address details"
+      ],
+      [
+        "Registry checks",
+        "Runs the checks for that jurisdiction automatically"
+      ],
+      [
+        "Risk summary",
+        "Summarises the risk with each source cited"
+      ],
+      [
+        "Customer follow-up",
+        "Drafts precise requests for missing items"
+      ]
+    ],
+    "people": "Compliance approves every account and every risk decision.",
+    "outcomes": [
+      [
+        "Time to onboard",
+        "9 days",
+        "2 days"
+      ],
+      [
+        "Applications needing follow-up",
+        "60%",
+        "25%"
+      ],
+      [
+        "Analyst hours per case",
+        "3",
+        "0.8"
+      ],
+      [
+        "Abandoned applications",
+        "22%",
+        "9%"
+      ]
+    ]
+  },
+  "stack": [
+    "SQL",
+    "dbt",
+    "Snowflake",
+    "Python",
+    "Azure OpenAI",
+    "Looker",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Analyse approval data and strategy performance."
+      },
+      "id": "C1",
+      "key": 6,
+      "name": "Data and governance",
+      "does": "Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live.",
+      "proof": "Data inventory, quality rules and live dashboards."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Recommend changes to approval rules."
+      },
+      "id": "C2",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with risk and product teams."
+      },
+      "id": "C3",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Track impact."
+      },
+      "id": "C4",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Analyse approval data and strategy performance.",
+      "where": "05 C1 Data and governance"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Recommend changes to approval rules.",
+      "where": "05 C2 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with risk and product teams.",
+      "where": "05 C3 AI agents and workflows"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Track impact.",
+      "where": "05 C4 Benefits measurement and scale-out"
+    }
+  ],
+  "experience": [
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: AI Operations Layer in business customer onboarding\nGoal: Solve this problem for a fast-growing international fintech: Business customers wait nine days to be onboarded because every check is manual. The AI Operations Layer supports: Document reading; Registry checks; Risk summary; Customer follow-up. Success: Time to onboard 9 days → 2 days; Applications needing follow-up 60% → 25%; Analyst hours per case 3 → 0.8; Abandoned applications 22% → 9%.\nDeliverable 1: Data and governance for the AI Operations Layer. Data sources, owners and quality checks defined up front; dashboards show cost, quality and risk measures live. Acceptance: Data inventory, quality rules and live dashboards.\nDeliverable 2: Conversational experience for the AI Operations Layer. One set of agents serves chat, voice and email for operations, compliance and product teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 3: AI agents and workflows for the AI Operations Layer. A supervisor agent routes each request to specialist agents for the main onboarding, support and compliance tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 4: Benefits measurement and scale-out for the AI Operations Layer. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 5: Go-live of the AI Operations Layer in business customer onboarding (depends on D1–D4). Document reading: Extracts company, owner and address details; Registry checks: Runs the checks for that jurisdiction automatically; Risk summary: Summarises the risk with each source cited; Customer follow-up: Drafts precise requests for missing items. Acceptance: Time to onboard 2 days; Applications needing follow-up 25%; Analyst hours per case 0.8; Abandoned applications 9%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}

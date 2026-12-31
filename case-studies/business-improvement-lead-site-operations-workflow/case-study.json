@@ -1,0 +1,262 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Site Operations Workflow",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-31T09:57:38.004Z",
+  "slug": "business-improvement-lead-site-operations-workflow",
+  "title": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+  "role": {
+    "title": "Business Improvement Lead",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Map current processes and find improvements."
+      },
+      {
+        "line": 5,
+        "text": "Lead improvement projects end to end."
+      },
+      {
+        "line": 6,
+        "text": "Work with operational leaders."
+      },
+      {
+        "line": 7,
+        "text": "Measure benefits."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "An organisation improving processes and operating efficiency across teams."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "An organisation improving processes and operating efficiency across teams",
+    "sector": "Professional services",
+    "problem": [
+      "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late"
+    ],
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ],
+    "process": "site operations"
+  },
+  "company": "An organisation improving processes and operating efficiency across teams",
+  "kase": {
+    "fit": {},
+    "product": "Site Operations Workflow",
+    "process": "site operations",
+    "headline": "Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late",
+    "situation": "The business operates several logistics sites. Goods-in, picking exceptions and maintenance requests are recorded on paper or local spreadsheets, so central teams cannot see problems until they hit customers.",
+    "current": [
+      [
+        "Goods received",
+        "Checked on paper"
+      ],
+      [
+        "Exceptions",
+        "Shortages noted on spreadsheets"
+      ],
+      [
+        "Escalation",
+        "Phone and email between sites"
+      ],
+      [
+        "Reporting",
+        "Compiled weekly by hand"
+      ],
+      [
+        "Customer impact",
+        "Late deliveries found after the event"
+      ]
+    ],
+    "role": [
+      [
+        "Digital capture",
+        "Handheld forms replace paper at goods-in and picking"
+      ],
+      [
+        "Exception routing",
+        "Sends each exception to the owner with the evidence"
+      ],
+      [
+        "Daily summary",
+        "Drafts a site summary with trends"
+      ],
+      [
+        "Standard process",
+        "One process across all sites"
+      ]
+    ],
+    "people": "Site managers own every exception; central operations sets the standards.",
+    "outcomes": [
+      [
+        "Exceptions resolved same day",
+        "35%",
+        "90%"
+      ],
+      [
+        "Late deliveries",
+        "6%",
+        "2%"
+      ],
+      [
+        "Time spent on weekly reporting",
+        "2 days",
+        "none"
+      ],
+      [
+        "Sites on the standard process",
+        "1",
+        "all"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Map current processes and find improvements."
+      },
+      "id": "C1",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Lead improvement projects end to end."
+      },
+      "id": "C2",
+      "key": 4,
+      "name": "Delivery leadership",
+      "does": "Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added.",
+      "proof": "Gate reviews with evidence; weekly risk board."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with operational leaders."
+      },
+      "id": "C3",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Measure benefits."
+      },
+      "id": "C4",
+      "key": 16,
+      "name": "Benefits measurement and scale-out",
+      "does": "Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team.",
+      "proof": "Before-and-after measures per use case; reuse count across teams."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Map current processes and find improvements.",
+      "where": "05 C1 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Lead improvement projects end to end.",
+      "where": "05 C2 Delivery leadership"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with operational leaders.",
+      "where": "05 C3 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Measure benefits.",
+      "where": "05 C4 Benefits measurement and scale-out"
+    }
+  ],
+  "experience": [
+    "Programme management: 3 years; enterprise system replacement delivered"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Site Operations Workflow in site operations\nGoal: Solve this problem for an organisation improving processes and operating efficiency across teams: Each warehouse site runs its own paper and spreadsheet processes, so problems are found days late. The Site Operations Workflow supports: Digital capture; Exception routing; Daily summary; Standard process. Success: Exceptions resolved same day 35% → 90%; Late deliveries 6% → 2%; Time spent on weekly reporting 2 days → none; Sites on the standard process 1 → all.\nDeliverable 1: Requirements and process redesign for the Site Operations Workflow. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 2: Delivery leadership for the Site Operations Workflow. Four phases over nine months: discovery, pilot, scale, optimise. Each is gated on measured results before more volume or scope is added. Acceptance: Gate reviews with evidence; weekly risk board.\nDeliverable 3: Conversational experience for the Site Operations Workflow. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 4: Benefits measurement and scale-out for the Site Operations Workflow. Each change is measured against its baseline; proven patterns are packaged and rolled out to the next team. Acceptance: Before-and-after measures per use case; reuse count across teams.\nDeliverable 5: Go-live of the Site Operations Workflow in site operations (depends on D1–D4). Digital capture: Handheld forms replace paper at goods-in and picking; Exception routing: Sends each exception to the owner with the evidence; Daily summary: Drafts a site summary with trends; Standard process: One process across all sites. Acceptance: Exceptions resolved same day 90%; Late deliveries 2%; Time spent on weekly reporting none; Sites on the standard process all.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
