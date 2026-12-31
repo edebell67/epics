@@ -1,0 +1,263 @@
+{
+  "version": "ep056_role_case_study_v2",
+  "product": {
+    "name": "Operations Copilot",
+    "what": "An AI assistant on the firm's Microsoft 365 estate that runs four recurring workflows, each with a named approver",
+    "journey": [
+      "A bid, project, month-end or contract task starts",
+      "The copilot gathers the documents and data",
+      "It drafts the triage, set-up, close or contract pack",
+      "A named person reviews and approves",
+      "The result is filed, with an audit trail"
+    ],
+    "success": "Bid triage in 3 hours instead of 2 days; month-end close in 4 days instead of 8"
+  },
+  "generated": "2026-12-31T04:20:57.378Z",
+  "slug": "senior-product-owner-operations-copilot",
+  "title": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+  "role": {
+    "title": "Senior Product Owner - Finance, 0 to 1 Product Build",
+    "employer": "",
+    "location": "London",
+    "duties": [
+      {
+        "line": 4,
+        "text": "Own the backlog for a zero-to-one finance product."
+      },
+      {
+        "line": 5,
+        "text": "Turn finance stakeholder needs into stories and acceptance criteria."
+      },
+      {
+        "line": 6,
+        "text": "Work with engineering and design."
+      },
+      {
+        "line": 7,
+        "text": "Drive the first release."
+      }
+    ],
+    "reqs": [],
+    "intro": [
+      {
+        "line": 2,
+        "text": "A finance organisation building a new product from scratch."
+      }
+    ]
+  },
+  "scenario": {
+    "key": "ops",
+    "client": "A finance organisation building a new product from scratch",
+    "sector": "Professional services",
+    "problem": [
+      "Month-end close takes eight days because shared-services teams re-key and chase data by email"
+    ],
+    "outcomes": [
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ],
+    "process": "month-end close"
+  },
+  "company": "A finance organisation building a new product from scratch",
+  "kase": {
+    "fit": {},
+    "process": "month-end close",
+    "headline": "Month-end close takes eight days because shared-services teams re-key and chase data by email",
+    "situation": "Finance runs from a shared-services centre serving several business units, each with its own systems. Journals, accruals and reconciliations are prepared in spreadsheets and chased by email.",
+    "current": [
+      [
+        "Period ends",
+        "Data requested from each unit by email"
+      ],
+      [
+        "Data collected",
+        "Arrives late and in different formats"
+      ],
+      [
+        "Journals and accruals",
+        "Prepared in spreadsheets"
+      ],
+      [
+        "Reconciliations",
+        "Breaks investigated by hand"
+      ],
+      [
+        "Reporting pack",
+        "Ready on day eight"
+      ]
+    ],
+    "role": [
+      [
+        "Data collection",
+        "Pulls period data from each unit's system"
+      ],
+      [
+        "Draft journals",
+        "Prepares recurring journals and accruals for review"
+      ],
+      [
+        "Reconciliation",
+        "Matches balances and explains differences"
+      ],
+      [
+        "Close tracker",
+        "Shows what is done, late or blocked"
+      ]
+    ],
+    "people": "Accountants approve every journal; the financial controller signs off the close.",
+    "outcomes": [
+      [
+        "Month-end close",
+        "8 days",
+        "4 days"
+      ],
+      [
+        "Re-keyed entries",
+        "1,200 a month",
+        "150 a month"
+      ],
+      [
+        "Reconciliation breaks open at day 5",
+        "90",
+        "15"
+      ],
+      [
+        "Staff time on recurring admin",
+        "30%",
+        "15%"
+      ]
+    ]
+  },
+  "stack": [
+    "Python",
+    "Microsoft 365",
+    "Power Automate",
+    "Azure OpenAI",
+    "SharePoint",
+    "REST APIs"
+  ],
+  "named": [],
+  "components": [
+    {
+      "duty": {
+        "line": 4,
+        "text": "Own the backlog for a zero-to-one finance product."
+      },
+      "id": "C1",
+      "key": 0,
+      "name": "Conversational experience",
+      "does": "One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low.",
+      "proof": "Containment, satisfaction and safe-handoff rates tracked per channel."
+    },
+    {
+      "duty": {
+        "line": 5,
+        "text": "Turn finance stakeholder needs into stories and acceptance criteria."
+      },
+      "id": "C2",
+      "key": 5,
+      "name": "Requirements and process redesign",
+      "does": "Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work.",
+      "proof": "Traceable requirements, each with an acceptance test and named reviewer."
+    },
+    {
+      "duty": {
+        "line": 6,
+        "text": "Work with engineering and design."
+      },
+      "id": "C3",
+      "key": 3,
+      "name": "Solution design",
+      "does": "Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live.",
+      "proof": "Architecture decision records and signed-off design."
+    },
+    {
+      "duty": {
+        "line": 7,
+        "text": "Drive the first release."
+      },
+      "id": "C4",
+      "key": 1,
+      "name": "AI agents and workflows",
+      "does": "A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back.",
+      "proof": "Evaluation suite of 2,500 scored scenarios run before every release."
+    }
+  ],
+  "mapping": [
+    {
+      "kind": "Duty",
+      "line": 4,
+      "text": "Own the backlog for a zero-to-one finance product.",
+      "where": "05 C1 Conversational experience"
+    },
+    {
+      "kind": "Duty",
+      "line": 5,
+      "text": "Turn finance stakeholder needs into stories and acceptance criteria.",
+      "where": "05 C2 Requirements and process redesign"
+    },
+    {
+      "kind": "Duty",
+      "line": 6,
+      "text": "Work with engineering and design.",
+      "where": "05 C3 Solution design"
+    },
+    {
+      "kind": "Duty",
+      "line": 7,
+      "text": "Drive the first release.",
+      "where": "05 C4 AI agents and workflows"
+    }
+  ],
+  "experience": [
+    "Python, FastAPI, PostgreSQL and REST APIs: 5 years each",
+    "Business analysis and stakeholder management: 10 years",
+    "Product ownership: 5 years"
+  ],
+  "phases": [
+    [
+      "Discovery",
+      "Months 1–2",
+      "Analyse real cases, agree value case and target architecture",
+      "Executive sign-off"
+    ],
+    [
+      "Pilot",
+      "Months 3–4",
+      "One use case, 5% of volume",
+      "Agreed success rate on test cases; no safety misses"
+    ],
+    [
+      "Scale",
+      "Months 5–7",
+      "Full go-live of the product to all users",
+      "Outcome targets met; complaints no higher than baseline"
+    ],
+    [
+      "Optimise",
+      "Months 8–9",
+      "Cost and quality tuning, handover",
+      "Cost target met; owners run it unaided"
+    ]
+  ],
+  "label": "Illustrative case study · solution design, not client work",
+  "brief": "Project: Operations Copilot in month-end close\nGoal: Solve this problem for a finance organisation building a new product from scratch: Month-end close takes eight days because shared-services teams re-key and chase data by email. The Operations Copilot supports: Data collection; Draft journals; Reconciliation; Close tracker. Success: Month-end close 8 days → 4 days; Re-keyed entries 1,200 a month → 150 a month; Reconciliation breaks open at day 5 90 → 15; Staff time on recurring admin 30% → 15%.\nDeliverable 1: Conversational experience for the Operations Copilot. One set of agents serves chat, voice and email for bid, project, finance and contracts teams, with hand-off to a person when a risk rule fires or confidence is low. Acceptance: Containment, satisfaction and safe-handoff rates tracked per channel.\nDeliverable 2: Requirements and process redesign for the Operations Copilot. Current and future-state maps of the core operations process, built from real cases and agreed with the people who do the work. Acceptance: Traceable requirements, each with an acceptance test and named reviewer.\nDeliverable 3: Solution design for the Operations Copilot. Target architecture, build-or-buy choices and a design authority that approves every new tool and permission before it goes live. Acceptance: Architecture decision records and signed-off design.\nDeliverable 4: AI agents and workflows for the Operations Copilot. A supervisor agent routes each request to specialist agents for the main core operations tasks. Each agent acts only through permission-limited tools; multi-step tasks run as durable workflows that resume or roll back. Acceptance: Evaluation suite of 2,500 scored scenarios run before every release.\nDeliverable 5: Go-live of the Operations Copilot in month-end close (depends on D1–D4). Data collection: Pulls period data from each unit's system; Draft journals: Prepares recurring journals and accruals for review; Reconciliation: Matches balances and explains differences; Close tracker: Shows what is done, late or blocked. Acceptance: Month-end close 4 days; Re-keyed entries 150 a month; Reconciliation breaks open at day 5 15; Staff time on recurring admin 15%.\nConstraint: Personal data is masked before any model call and stays in the UK.\nConstraint: A person approves any action above the agreed limits; every AI action is logged for audit."
+}
